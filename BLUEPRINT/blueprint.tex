@@ -1,0 +1,635 @@
+% Blueprint: deterministic stopping-time counts past the Terras head.
+% leanblueprint-style source, kept as ONE self-contained file for now.
+% See LEAN_PORT_PLAN.md §5 for splitting it into content.tex / web.tex / print.tex.
+%
+% Status tags (one per node, in \status{...}):
+%   PROVED-LEAN   machine-checked in Lean 4 + Mathlib (also marked \leanok)
+%   PROVED-PAPER  complete written proof; file and section given. "(mod ST)" = given the
+%                 p-adic Subspace Theorem (ineffective constants)
+%   SKETCH        outline; the missing rigour is named in the source
+%   OPEN          hypothesis, not proved
+%   CITED         published theorem used without proof (extra tag, for honesty)
+%
+% \lean{...} names were read from the Lean sources, not checked by a build:
+% run `leanblueprint checkdecls` after the first build of the port.
+
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+% Fallbacks so the file typesets without the leanblueprint package.
+\providecommand{\lean}[1]{}
+\providecommand{\leanok}{}
+\providecommand{\uses}[1]{}
+\providecommand{\notready}{}
+\newcommand{\status}[1]{\par\noindent\textbf{Status:} \texttt{#1}.}
+\newcommand{\src}[1]{\par\noindent\textbf{Source:} #1.}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\CFA}{\mathrm{CF}_A}
+\newcommand{\CFAp}{\mathrm{CF}_{A'}}
+
+\title{Blueprint: a deterministic power saving for Collatz stopping times past the Terras head}
+\author{Nathan Humphrey\thanks{Produced with substantial use of Anthropic's Claude models under the author's direction; see the README for the full AI-use disclosure. Not yet checked by an independent human expert.}}
+\date{Local draft}
+
+\begin{document}
+\maketitle
+
+\noindent Notes are cited by file name in \texttt{docs/notes/}: REDUCTION = \texttt{REDUCTION\_LD\_2026\_11\_24.md}, CFA = \texttt{CFA\_HEAD}, ZU = \texttt{ZU\_DECAY}, A2D = \texttt{A2\_DENSITY}, SUB = \texttt{SUBSPACE\_LBEXP}, WHC = \texttt{WH\_CONSTANTS}, LE = \texttt{LARGE\_EPS\_2026\_11\_25}, RF = \texttt{ROUTE\_F}, DCB = \texttt{DCB\_KAPPA}. A1--A4 are the audit reports.
+
+\tableofcontents
+
+%======================================================================
+\section{The target}
+
+\begin{definition}[Target $T_c$]\label{def:Tc}
+\lean{CollatzVerify.Stopping.SigmaGT, CollatzVerify.Stopping.TcC}
+\leanok
+For $c>0$ and $C>0$, $T_c(C)$ is the statement: there is $N_0$ such that for every real $N\ge N_0$,
+\[\#\{n\in\Z\cap[N,2N):\ \sigma(n)>(1+c)\log_2N\}<C\,N^{1-r(1+c)} .\]
+Here $\sigma(n)>D$ means $n\le T^s(n)$ for every integer $1\le s\le D$.
+\uses{def:shortcut, def:constants}
+\status{definition (formalised)}
+\src{REDUCTION Cor 9.3b; Lean \texttt{Spine.lean}}
+\end{definition}
+
+%======================================================================
+\section{Lean layer: \texttt{CollatzVerify.Stopping}}
+
+\subsection{Definitions}
+
+\begin{definition}[Shortcut map, parities, correction term]\label{def:shortcut}
+\lean{CollatzVerify.Stopping.T, CollatzVerify.Stopping.e, CollatzVerify.Stopping.o, CollatzVerify.Stopping.C, CollatzVerify.Stopping.x}
+\leanok
+$T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$; $T(0)=0$. $e_i(n)=T^i(n)\bmod2$, $o_t(n)=\sum_{i<t}e_i(n)$. $C_0=0$, $C_{t+1}=3C_t+2^t$ if $e_t=1$ and $C_t$ otherwise. $x_t(n)=3^{o_t(n)}/2^t$.
+\status{definition (formalised)}
+\src{REDUCTION \S0; Lean \texttt{Defs.lean}}
+\end{definition}
+
+\begin{definition}[Window, survival, alive set]\label{def:window}
+\lean{CollatzVerify.Stopping.W, CollatzVerify.Stopping.Survives, CollatzVerify.Stopping.A}
+\leanok
+$W_l=[2^l,2^{l+1})$. $\mathrm{Survives}(k,n)$: $n\le T^s(n)$ for all $s\le k$ (equivalently $\sigma(n)>k$). $A_{l,k}=\{n\in W_l:\ 2^t<3^{o_t(n)}\ \forall\,1\le t\le k\}$; $A_l:=A_{l,l}$.
+\uses{def:shortcut}
+\status{definition (formalised)}
+\src{REDUCTION \S0--1; Lean \texttt{Defs.lean}}
+\end{definition}
+
+\begin{definition}[Gap condition]\label{def:gap}
+\lean{CollatzVerify.Stopping.Gap}
+\leanok
+$\mathrm{Gap}_{l,k}$: for all $1\le t\le k$ and all $o$ with $3^o<2^t$, $t\cdot2^t<2^{l+1}(2^t-3^o)$, i.e.\ $1-3^o/2^t>t/2^{l+1}$.
+\status{definition (formalised)}
+\src{REDUCTION Lemma 1.4; Lean \texttt{Defs.lean}}
+\end{definition}
+
+\begin{definition}[Cram\'er constants]\label{def:constants}
+\lean{CollatzVerify.Stopping.phi, CollatzVerify.Stopping.lamStar, CollatzVerify.Stopping.rho, CollatzVerify.Stopping.pStar, CollatzVerify.Stopping.H2, CollatzVerify.Stopping.rStar}
+\leanok
+$\varphi(\lambda)=(1+3^\lambda)/2^{1+\lambda}$, $\lambda^*=\log_3(\ln2/\ln\tfrac32)\approx0.48808$, $\rho=\varphi(\lambda^*)\approx0.96591$, $p^*=\log_32$, $H_2$ the binary entropy, $r=1-H_2(p^*)\approx0.050045$.
+\status{definition (formalised)}
+\src{REDUCTION \S0, Lemma 4.1; Lean \texttt{Constants.lean}}
+\end{definition}
+
+\begin{definition}[Running minimum]\label{def:runmin}
+\lean{CollatzVerify.Stopping.runMin}
+\leanok
+For $l<k$: $\mathrm{runMin}_{l,k,\lambda}(n)=\min_{l<t\le k}x_t(n)^\lambda$.
+\uses{def:shortcut}
+\status{definition (formalised)}
+\src{REDUCTION Prop 1.5; Lean \texttt{Chernoff.lean}}
+\end{definition}
+
+\begin{definition}[Baker-free head set $A'_l$]\label{def:Aprime}
+\lean{CollatzVerify.Stopping.A', CollatzVerify.Stopping.mem_A'_iff_real}
+\leanok
+$A'_l=\{n\in W_l:\ x_t(n)\ge1-t\,2^{-l}\ \forall\,1\le t\le l\}\supseteq A_l$.
+\uses{def:window}
+\status{definition (formalised)}
+\src{REDUCTION Prop 1.5(ii); Lean \texttt{BakerFree.lean}}
+\end{definition}
+
+\subsection{The Gap certificates}
+
+\begin{lemma}[Soundness of the certificate loop]\label{lem:gaploop-sound}
+\lean{CollatzVerify.Stopping.nextO, CollatzVerify.Stopping.gapLoop, CollatzVerify.Stopping.gapLoop_sound}
+\leanok
+If \texttt{gapLoop l fuel t o0 = true} then the Gap inequality holds for every $t'$ in the covered range and every admissible $o'$.
+\uses{def:gap}
+\status{PROVED-LEAN}
+\src{Lean \texttt{GapCheck.lean}; audited (STOPPING\_AUDIT \S1)}
+\end{lemma}
+\begin{proof}\leanok Induction on fuel. \end{proof}
+
+\begin{lemma}[$\mathrm{Gap}_{18,1538}$]\label{lem:gap-18-1538}
+\lean{CollatzVerify.Stopping.gapLoop_18_1538, CollatzVerify.Stopping.gap_18_1538}
+\leanok
+$\mathrm{Gap}_{18,1538}$ holds. It is sharp: $\mathrm{Gap}_{17,1538}$ and $\mathrm{Gap}_{18,1539}$ are false.
+\status{PROVED-LEAN}
+\src{REDUCTION Lemma 1.4(a); Lean \texttt{GapCheck.lean} (kernel \texttt{decide})}
+\end{lemma}
+\begin{proof}\leanok \uses{lem:gaploop-sound} Kernel evaluation of the loop. \end{proof}
+
+\begin{lemma}[Monotonicity]\label{lem:gap-mono}
+\lean{CollatzVerify.Stopping.gap_mono}
+\leanok
+$\mathrm{Gap}_{l,k}$, $l\le l'$, $k'\le k$ imply $\mathrm{Gap}_{l',k'}$.
+\uses{def:gap}
+\status{PROVED-LEAN}
+\src{Lean \texttt{GapCheck.lean}}
+\end{lemma}
+\begin{proof}\leanok Direct. \end{proof}
+
+\begin{lemma}[$\mathrm{Gap}_{20,2592}$]\label{lem:gap-20-2592}
+\lean{CollatzVerify.Stopping.gapLoop_20_2592, CollatzVerify.Stopping.gap_20_2592}
+\leanok
+$\mathrm{Gap}_{20,2592}$ holds.
+\status{PROVED-LEAN (built; not yet mutant-audited)}
+\src{REDUCTION Lemma 1.4(a); Lean \texttt{BakerFree.lean}}
+\end{lemma}
+\begin{proof}\leanok \uses{lem:gaploop-sound} Kernel evaluation. \end{proof}
+
+\subsection{Survival}
+
+\begin{lemma}[Affine form, Lemma 1.1]\label{lem:affine}
+\lean{CollatzVerify.Stopping.lemma_1_1}
+\leanok
+$2^tT^t(n)=3^{o_t(n)}n+C_t(n)$.
+\uses{def:shortcut}
+\status{PROVED-LEAN}
+\src{REDUCTION Lemma 1.1; Lean \texttt{Survival.lean}}
+\end{lemma}
+\begin{proof}\leanok Induction on $t$. \end{proof}
+
+\begin{lemma}[Direction, Lemma 1.2]\label{lem:direction}
+\lean{CollatzVerify.Stopping.lemma_1_2, CollatzVerify.Stopping.lemma_1_2_subset}
+\leanok
+$2^t<3^{o_t(n)}\Rightarrow n<T^t(n)$. Hence $A_{l,k}\subseteq\{n\in W_l:\sigma(n)>k\}$.
+\status{PROVED-LEAN}
+\src{REDUCTION Lemma 1.2; Lean \texttt{Survival.lean}}
+\end{lemma}
+\begin{proof}\leanok \uses{lem:affine} From the affine form. \end{proof}
+
+\begin{lemma}[Correction bound]\label{lem:C-bound}
+\lean{CollatzVerify.Stopping.C_bound}
+\leanok
+While alive at every $1\le j\le t$: $2C_t\le o_t3^{o_t}$.
+\status{PROVED-LEAN}
+\src{Lean \texttt{Survival.lean}}
+\end{lemma}
+\begin{proof}\leanok Induction. \end{proof}
+
+\begin{lemma}[Exactness of the survival criterion, Lemma 1.4]\label{lem:exactness}
+\lean{CollatzVerify.Stopping.lemma_1_4, CollatzVerify.Stopping.lemma_1_4_set}
+\leanok
+Under $\mathrm{Gap}_{l,k}$: $\{n\in W_l:\sigma(n)>k\}=A_{l,k}$.
+\status{PROVED-LEAN}
+\src{REDUCTION Lemma 1.4; Lean \texttt{Survival.lean}}
+\end{lemma}
+\begin{proof}\leanok \uses{def:gap, lem:affine, lem:direction, lem:C-bound} As in the source. \end{proof}
+
+\begin{corollary}[Survivors are alive]\label{cor:survivor-alive}
+\lean{CollatzVerify.Stopping.survivor_alive}
+\leanok
+For $l\ge18$ and $1\le t\le1538$, a survivor to time $t$ in $W_l$ is alive at $t$.
+\status{PROVED-LEAN}
+\src{Lean \texttt{Survival.lean}}
+\end{corollary}
+\begin{proof}\leanok \uses{lem:exactness, lem:gap-18-1538, lem:gap-mono} Direct. \end{proof}
+
+\subsection{Terras}
+
+\begin{lemma}[Terras shift, Lemma 2.1]\label{lem:terras-shift}
+\lean{CollatzVerify.Stopping.T_add_two_mul, CollatzVerify.Stopping.terras_shift_parity, CollatzVerify.Stopping.terras_shift, CollatzVerify.Stopping.terras_affine}
+\leanok
+For $j<t$, $e_j(n+2^tq)=e_j(n)$, and $T^t(n+2^tq)=T^t(n)+3^{o_t(n)}q$.
+\status{PROVED-LEAN}
+\src{REDUCTION Lemma 2.1; Lean \texttt{Terras.lean}}
+\end{lemma}
+\begin{proof}\leanok Induction on $t$. \end{proof}
+
+\begin{proposition}[Parity-vector bijection, Prop 2.2 and Cor 2.3(1)]\label{prop:terras-bij}
+\lean{CollatzVerify.Stopping.headVec, CollatzVerify.Stopping.head_inj, CollatzVerify.Stopping.terras_bijective, CollatzVerify.Stopping.cor_2_3_1}
+\leanok
+$n\bmod2^l\mapsto(e_0,\dots,e_{l-1})$ is a bijection $\Z/2^l\to\{0,1\}^l$. Hence $W_l\to\{0,1\}^l$ is a bijection.
+\status{PROVED-LEAN}
+\src{REDUCTION Prop 2.2, Cor 2.3; Lean \texttt{Terras.lean}}
+\end{proposition}
+\begin{proof}\leanok \uses{lem:terras-shift} Injectivity by induction on $l$, then counting. \end{proof}
+
+\subsection{Chernoff / running-minimum counts}
+
+\begin{lemma}[Counting by weights]\label{lem:card-weights}
+\lean{CollatzVerify.Stopping.card_le_sum_weights}
+\leanok
+$\#B\le\sum_{n\in S}w(n)$ if $B\subseteq S$, $w\ge0$ on $S$ and $w\ge1$ on $B$.
+\status{PROVED-LEAN}
+\src{Lean \texttt{Chernoff.lean}}
+\end{lemma}
+\begin{proof}\leanok Direct. \end{proof}
+
+\begin{proposition}[Prop 1.5(i)]\label{prop:chernoff-i}
+\lean{CollatzVerify.Stopping.prop_1_5_i, CollatzVerify.Stopping.prop_1_5_i_concrete}
+\leanok
+Under $\mathrm{Gap}_{l,k}$, $l<k$, $\lambda>0$:
+$\#\{n\in W_l:\sigma(n)>k\}\le\sum_{n\in A_l}\mathrm{runMin}_{l,k,\lambda}(n)\le\sum_{n\in W_l}\mathrm{runMin}_{l,k,\lambda}(n)$. Unconditional for $l\ge18$, $k\le1538$.
+\status{PROVED-LEAN}
+\src{REDUCTION Prop 1.5(i); Lean \texttt{Chernoff.lean}}
+\end{proposition}
+\begin{proof}\leanok \uses{lem:exactness, lem:card-weights, def:runmin, lem:gap-18-1538, lem:gap-mono} As in the source. \end{proof}
+
+\subsection{Constants}
+
+\begin{lemma}[Cram\'er identities]\label{lem:constants}
+\lean{CollatzVerify.Stopping.three_rpow_lamStar, CollatzVerify.Stopping.rho_pos, CollatzVerify.Stopping.rStar_eq, CollatzVerify.Stopping.rho_eq, CollatzVerify.Stopping.lamStar_mem, CollatzVerify.Stopping.rStar_pos, CollatzVerify.Stopping.rStar_lt_half}
+\leanok
+$r=-\log_2\rho$, $\rho=2^{-r}$, $0<\lambda^*<1$, $0<r<\tfrac12$.
+\uses{def:constants}
+\status{PROVED-LEAN (built; not yet mutant-audited)}
+\src{REDUCTION Lemma 4.1(4); Lean \texttt{Constants.lean}}
+\end{lemma}
+\begin{proof}\leanok Real analysis. \end{proof}
+
+\subsection{Baker-free reduction}
+
+\begin{lemma}[Lemma 1.3, Baker-free necessary condition]\label{lem:bakerfree-1-3}
+\lean{CollatzVerify.Stopping.C_le_half_alive, CollatzVerify.Stopping.lemma_1_3_step, CollatzVerify.Stopping.half_alive, CollatzVerify.Stopping.lemma_1_3, CollatzVerify.Stopping.lemma_1_3_real}
+\leanok
+If $\sigma(n)>k$ and $2k\le n$, then $x_t(n)\ge1-t/n$ for every $t\le k$.
+\status{PROVED-LEAN (built; not yet mutant-audited)}
+\src{REDUCTION Lemma 1.3; Lean \texttt{BakerFree.lean}}
+\end{lemma}
+\begin{proof}\leanok \uses{lem:affine} As in the source. \end{proof}
+
+\begin{lemma}[$A'_l=A_l$ in the certified range]\label{lem:Aprime-eq-A}
+\lean{CollatzVerify.Stopping.A_subset_A', CollatzVerify.Stopping.A'_eq_A, CollatzVerify.Stopping.A'_eq_A_range}
+\leanok
+$A_l\subseteq A'_l$. Under $\mathrm{Gap}_{l-1,l}$, $A'_l=A_l$. In particular $A'_l=A_l$ for $19\le l\le2592$.
+\status{PROVED-LEAN (built; not yet mutant-audited)}
+\src{REDUCTION \S9.3(ii); Lean \texttt{BakerFree.lean}}
+\end{lemma}
+\begin{proof}\leanok \uses{def:Aprime, lem:gap-18-1538, lem:gap-20-2592, lem:gap-mono} Direct. \end{proof}
+
+\begin{proposition}[Prop 1.5(ii), Baker-free]\label{prop:chernoff-ii}
+\lean{CollatzVerify.Stopping.prop_1_5_ii}
+\leanok
+For $1\le l<k\le2^{l-1}$, $\lambda>0$:
+$\#\{n\in W_l:\sigma(n)>k\}\le(1-k/2^l)^{-\lambda}\sum_{n\in A'_l}\mathrm{runMin}_{l,k,\lambda}(n)$. No Diophantine input.
+\status{PROVED-LEAN (built; not yet mutant-audited)}
+\src{REDUCTION Prop 1.5(ii); Lean \texttt{BakerFree.lean}}
+\end{proposition}
+\begin{proof}\leanok \uses{lem:bakerfree-1-3, lem:card-weights, def:Aprime} As in the source. \end{proof}
+
+\subsection{Hypotheses (definitions only)}
+
+\begin{definition}[$\CFAp(L,k)$]\label{def:CFAprime}
+\lean{CollatzVerify.Stopping.CFA'}
+\leanok
+$\sum_{n\in A'_L}\min_{L<t\le k}x_t(n)^{\lambda^*}\le2^{L-rk}$.
+\uses{def:Aprime, def:runmin, def:constants}
+\status{OPEN (hypothesis; definition formalised as a Prop, no axiom)}
+\src{REDUCTION \S9.2 (weak form); Lean \texttt{Hypotheses.lean}}
+\end{definition}
+
+\begin{definition}[$\CFAp[c]$]\label{def:CFAprime-c}
+\lean{CollatzVerify.Stopping.CFA'_c}
+\leanok
+There is $l_0$ such that for all $L\ge l_0$: $\CFAp(L,L+\lfloor cL\rfloor)$ and $\CFAp(L,L+\lfloor c(L-1)\rfloor-1)$.
+\uses{def:CFAprime}
+\status{OPEN (hypothesis; definition formalised)}
+\src{REDUCTION Cor 9.3b; Lean \texttt{Hypotheses.lean}}
+\end{definition}
+
+\subsection{The spine}
+
+\begin{lemma}[One window]\label{lem:window-bound}
+\lean{CollatzVerify.Stopping.gF, CollatzVerify.Stopping.two_mul_le_two_pow, CollatzVerify.Stopping.base_bounds, CollatzVerify.Stopping.window_bound, CollatzVerify.Stopping.gF_tendsto}
+\leanok
+For $4\le L<k\le2L$, $\CFAp(L,k)$ gives $\#\{n\in W_L:\sigma(n)>k\}\le g(L)\,2^{L-rk}$ with $g(L)=(1-2L/2^L)^{-\lambda^*}\to1$.
+\status{PROVED-LEAN (built; not yet mutant-audited)}
+\src{Lean \texttt{Spine.lean}}
+\end{lemma}
+\begin{proof}\leanok \uses{prop:chernoff-ii, def:CFAprime, lem:constants} Direct. \end{proof}
+
+\begin{theorem}[Spine: $\CFAp[c]\Rightarrow T_c$, Baker-free]\label{thm:spine}
+\lean{CollatzVerify.Stopping.cor_9_3b_bakerfree}
+\leanok
+For $0<c\le1$, $\CFAp[c]$ implies $T_c(C)$ for every $C>3\cdot2^r$.
+\status{PROVED-LEAN (built; not yet mutant-audited). Citation-free.}
+\src{REDUCTION Cor 9.3b (Option B); Lean \texttt{Spine.lean}}
+\end{theorem}
+\begin{proof}\leanok \uses{lem:window-bound, def:CFAprime-c, def:Tc, lem:constants} Two windows $W_l$, $W_{l+1}$ cover $[N,2N)$; sum the window bounds; $g(L)\to1$. \end{proof}
+
+%======================================================================
+\section{Pen-and-paper chain}
+
+\subsection{From $\CFA$ to the target}
+
+\begin{definition}[$\CFA(l,k)$ and $\CFA[c]$]\label{def:CFA}
+$\CFA(l,k)$: $\sum_{n\in A_l}\min_{l<t\le k}x_t(n)^{\lambda^*}\le2^{l-rk}$. $\CFA[c]$: $\CFA(L,L+m)$ for all $L\ge l_0$ and both $m\in\{\lfloor cL\rfloor,\lfloor c(L-1)\rfloor-1\}$.
+\uses{def:window, def:runmin, def:constants}
+\notready
+\status{OPEN at linear depth (hypothesis); not formalised (the Lean layer uses $\CFAp$)}
+\src{REDUCTION \S9.1--9.2, Cor 9.3b}
+\end{definition}
+
+\begin{theorem}[Ellison 1971]\label{thm:ellison}
+$|2^x-3^y|>2^xe^{-x/10}$ for $x\ge28$ and all $y$ (Ellison's statement: $x\ge12$, $x\notin\{13,14,16,19,27\}$).
+\status{CITED. Statement read in a secondary source (Waldschmidt, arXiv 0908.4031 \S2.2.2); primary not read. Lean target: OPEN\_PROBLEMS P3}
+\src{DCB \S``Ellison check''}
+\end{theorem}
+
+\begin{corollary}[Cor 9.3b, paper form: $\CFA[c]\Rightarrow T_c$ with $C=3\cdot2^r$]\label{cor:93b-paper}
+For $0<c\le1$, $\CFA[c]$ implies $T_c(3\cdot2^r)$, $3\cdot2^r=3.1059\ldots$.
+\uses{def:CFA, def:Tc}
+\status{PROVED-PAPER (uses Ellison above $(1+c)L>2592$)}
+\src{REDUCTION \S9.3, Cor 9.3b; audit A1 \S2}
+\end{corollary}
+\begin{proof}\uses{prop:chernoff-i, lem:gap-18-1538, lem:gap-20-2592, thm:ellison} Gap at the two depths (Lemma 1.4(a) or Ellison), Prop 1.5(i) in windows $W_l$, $W_{l+1}$, sum. \end{proof}
+
+\begin{lemma}[Bridge $\CFA[c]\Rightarrow\CFAp[c]$]\label{lem:bridge}
+For $L\ge19$, $A'_L=A_L$, so $\CFA(L,k)\iff\CFAp(L,k)$. In Lean this is proved for $19\le L\le2592$; above $2592$ it uses Ellison (head only, $t\le L$).
+\uses{def:CFA, def:CFAprime}
+\status{PROVED-PAPER (CITED input above 2592); Lean for $L\le2592$}
+\src{REDUCTION \S9.3(iv); A1 \S2(b)}
+\end{lemma}
+\begin{proof}\uses{lem:Aprime-eq-A, thm:ellison} $\mathrm{Gap}_{L-1,L}$ from Ellison for $28\le t\le L$, and from Lemma 1.4(a) for $t\le27$. \end{proof}
+
+\subsection{The head range}
+
+\begin{lemma}[Head sum, CFA Lemma 1.1]\label{lem:head-sum}
+$\sum_{n\in A_l}x_l(n)^{\lambda}=2^l\rho^lQ_l$, where $Q_l$ is the tilted ballot probability.
+\uses{prop:terras-bij, def:constants}
+\status{PROVED-PAPER}
+\src{CFA \S1, Lemma 1.1}
+\end{lemma}
+
+\begin{lemma}[Explicit ballot bound, CFA Lemma 1.3]\label{lem:ballot}
+$Q_N\le4.1446\,N^{-1/2}+0.585\,N^{-1}$.
+\status{PROVED-PAPER (reversal, ladder heights, Wald, Doob). Lean target: OPEN\_PROBLEMS P6(c)}
+\src{CFA \S1, Lemma 1.3}
+\end{lemma}
+
+\begin{theorem}[$\CFA$ on the head range, CFA Thm 1 and Cor 1.3]\label{thm:cfa-head}
+$\CFA(l,k)$ holds for all $l\ge1$ and $l<k\le l+m_0(l)$, $m_0(l)\ge\lfloor9.99\log_2l-46.7\rfloor$.
+\uses{lem:head-sum, lem:ballot}
+\status{PROVED-PAPER. No count gain over Terras (needs $m\gtrsim30\log_2l$; audit A2 \S5(b))}
+\src{CFA \S1}
+\end{theorem}
+
+\subsection{Plancherel: $\CFA$ $\Leftarrow$ COLL}
+
+\begin{theorem}[Exact factorisation, CFA Thm 2 and Thm 3]\label{thm:factorisation}
+$\CFA(l,l+m)\iff\mathbb E_\nu h_m\le\rho^m/Q_l$, where $\nu$ is the law of the tail-start variable $Y_u=3^o(2+Z_u)\bmod2^m$ under $\Q(\cdot\mid H_l)$, and $h_m=2^{\lambda^*\min_{s\le m}V_s}$.
+\uses{lem:head-sum, prop:terras-bij}
+\status{PROVED-PAPER}
+\src{CFA \S2}
+\end{theorem}
+
+\begin{lemma}[Variance bound, Lemma V]\label{lem:var}
+$\mathrm{Var}(h_m)\le\mathbb Eh_m^2\le(3/2)^{\lambda^*}\rho^m\le1.219\rho^m$ under the uniform measure on $\Z/2^m$.
+\status{PROVED-PAPER. Lean target: OPEN\_PROBLEMS P7}
+\src{CFA \S8.1; audit A2 \S5}
+\end{lemma}
+
+\begin{definition}[COLL$(l,m)$]\label{def:coll}
+$\varepsilon_{\rm coll}(l,m):=2^m\sum_y\nu(y)^2-1=\sum_{\xi\ne0}|\chi_l(\xi)|^2\le\rho^m/(4.88\,Q_l^2)$.
+\uses{thm:factorisation}
+\status{OPEN at linear $m$ (intermediate hypothesis)}
+\src{CFA \S8.1}
+\end{definition}
+
+\begin{proposition}[Plancherel + Cauchy--Schwarz: COLL $\Rightarrow\CFA(l,l+m)$]\label{prop:plancherel}
+$|\mathbb E_\nu h_m-\mu_m|\le\sqrt{\varepsilon_{\rm coll}\mathrm{Var}(h_m)}$; with Lemma V, COLL$(l,m)$ implies $\CFA(l,l+m)$.
+\uses{thm:factorisation, lem:var, def:coll}
+\status{PROVED-PAPER. Lean target: OPEN\_PROBLEMS P7 (reuse \texttt{Parseval.lean})}
+\src{CFA \S8.1; audit A2}
+\end{proposition}
+
+\begin{remark}[The $0.822\,l$ ``ceiling'']\label{rem:ceiling}
+CFA \S8.2's ``proved ceiling'' is WRONG as a proof (it drops a $-1$ and needs an unproved variance lower bound). $0.822\,l$ (or $0.861\,l$) is only the range of COLL under random-level collisions.
+\uses{prop:plancherel}
+\end{remark}
+
+\subsection{COLL $\Leftarrow$ (A) $\times$ (B**)$^2$}
+
+\begin{definition}[(B**)]\label{def:Bss}
+$\beta_{**}:=\sup_{\zeta\not\equiv0\,(2^m)}\big|\mathbb E_{p\mid o_p}e(\zeta\,\delta y_p/2^{2m})\big|\le2^{-bm}A^{-1/2}Q_l^{-1}/\mathrm{poly}(l)$ with $b=0.1815$, uniformly over $o_p\in[p^*L',p^*L'+0.44\sqrt{mL'}]$.
+\status{OPEN (intermediate hypothesis)}
+\src{ZU \S COLL-B.4; A2D T5; DCB \S Frozen (D)}
+\end{definition}
+
+\begin{definition}[(A), suffix fibre bound]\label{def:A}
+$2^m\sum_k\mathrm{Coll}_w(g_k)$ is at most the collision floor $2^{0.0957m}$ times an excess.
+\status{intermediate statement; see Theorem~\ref{thm:A}}
+\src{ZU \S COLL-S.4; A2D \S1}
+\end{definition}
+
+\begin{theorem}[COLL decomposition with borrow coupling]\label{thm:coll-decomp}
+$\varepsilon_{\rm coll}(l,m)\le C\,m^4\mathrm{poly}(l)\,\beta_{**}^2\,2^m\max_{o_p,k}\mathrm{Coll}(\tilde\nu^{\rm suf}_{o_p,k})+(\text{$o_p$ tail})$. The coupling is decoupled by an exact finite Fourier expansion of the half-line indicator.
+\uses{def:coll, def:Bss, def:A}
+\status{PROVED-PAPER (COLL-B.1--B.4); $o_p$-tail window constant PROVED (DCB \S Frozen (D), $C_w=0.44$)}
+\src{ZU \S COLL-B; audit A3}
+\end{theorem}
+
+\begin{remark}[Half-line alternative]\label{rem:halfline}
+The half-line form of (B) is a valid alternative road into COLL (rate $0.598$, no (A) input) for $m\le0.4306\,l$.
+\uses{thm:coll-decomp}
+\end{remark}
+
+\subsection{(A) via Theorem S}
+
+\begin{theorem}[$p$-adic Subspace Theorem]\label{thm:subspace}
+Schlickewei's $p$-adic Subspace Theorem (and Ridout's case), as stated in Bilu, \emph{The many faces of the Subspace Theorem}, Thm 2.3.
+\status{CITED (ineffective)}
+\src{SUB \S1}
+\end{theorem}
+
+\begin{theorem}[Theorem S]\label{thm:S}
+For every $\varepsilon>0$ there is an ineffective $K_0(\varepsilon)$ such that for all $o,K$ and $(x,y)\in\Lambda(3^o,K)$ with $x,y\ne0$, $x\ne3^oy$: $|xy|\ge2^{K-K_0}H^{-\varepsilon}$, $H=\max(3^o|y|,|x|)$.
+\status{PROVED-PAPER (mod ST). Lean target: OPEN\_PROBLEMS P6(b)}
+\src{SUB \S3; audit A4}
+\end{theorem}
+\begin{proof}\uses{thm:subspace} gcd reduction, then the Subspace step. \end{proof}
+
+\begin{lemma}[A2D T1, exact collision criterion]\label{lem:A2-T1}
+$g_k(s)=g_k(s')\Rightarrow C_s-C_{s'}\in X_o=\{D:|3^{-o}D\bmod2^{2m}|_c<2^m\}$; one lattice $\Lambda(3^{-o},2^{2m})$.
+\uses{lem:terras-shift}
+\status{PROVED-PAPER}
+\src{A2D \S1}
+\end{lemma}
+
+\begin{lemma}[A2D T2, Bohr separation]\label{lem:A2-T2}
+Points of $X_o\cap(-3^o,3^o)$ are $2^{m-1}/A$-separated, $A=2^{K_0}2^{2.585\varepsilon l}$.
+\uses{lem:A2-T1}
+\status{PROVED-PAPER (mod ST)}
+\src{A2D \S2}
+\end{lemma}
+\begin{proof}\uses{thm:S} Apply Theorem S to differences. \end{proof}
+
+\begin{lemma}[A2D T3, first moment]\label{lem:A2-T3}
+$\sum_s\Q(s)^2C_s/2^m\le1.53\cdot2^{-0.5881m}$.
+\status{PROVED-PAPER}
+\src{A2D \S3}
+\end{lemma}
+
+\begin{theorem}[(A) with explicit excess: T4 and the 3-adic sieve P1]\label{thm:A}
+$2^m\sum_k\mathrm{Coll}\le O(m)Z^{-2}\,2^{0.31295m}\cdot A$: excess $2^{0.2172m}$ over the floor. Gives (B**) rate $b=0.1815$.
+\uses{def:A, lem:A2-T2, lem:A2-T3}
+\status{PROVED-PAPER (mod ST)}
+\src{A2D \S4, \S A2-loc.1--3; audit A3}
+\end{theorem}
+
+\begin{theorem}[T5: COLL $\Leftarrow$ (B**) at rate $0.1815$]\label{thm:T5}
+(B**) at rate $b=0.1815$ implies COLL$(l,m)$, hence $\CFA(l,l+m)$, inside the Parseval cap $m\le0.7135\,l$.
+\uses{thm:coll-decomp, thm:A, prop:plancherel}
+\status{PROVED-PAPER (given its inputs)}
+\src{A2D \S5; ZU \S COLL-B.5}
+\end{theorem}
+
+\begin{remark}[Cross-class inequality]\label{rem:A2loc4}
+A2-loc.4 (OPEN\_PROBLEMS P5) would lower $b$ to $0.0729$.
+\uses{thm:A}
+\end{remark}
+
+\subsection{(B**) $\Leftarrow$ black-triangle coverage}
+
+\begin{proposition}[Shell reduction]\label{prop:shell}
+(B**) at conductor $2^{\mathfrak c}$, $\mathfrak c\in(m,2m]$, reduces to the clean prefix character $\psi_N(\eta\mid o_p)$ on shells $|\eta|\le2^{\mathfrak c+t_0}$, $N=L'+\mathfrak c$, $t_0=\lceil bm/0.332\rceil+O(\log l)$.
+\uses{def:Bss}
+\status{SKETCH (transcription of ZU Prop 2.4, which is VERIFIED)}
+\src{SUB \S5.1; ZU \S2, Prop 2.4}
+\end{proposition}
+
+\begin{lemma}[Triangle partition T1]\label{lem:T1}
+For every $\varepsilon<\tfrac12$ the black set $\{|\theta(a,j)|\le\varepsilon\}$ is a disjoint union of maximal box-truncated cones, on which $\theta$ is an exact real multiple.
+\status{PROVED-PAPER}
+\src{WHC \S2.1; audit A4 \S1}
+\end{lemma}
+
+\begin{lemma}[White exits T2]\label{lem:T2}
+For $\varepsilon<1/13$, every pair-walk exit from a maximal triangle is white.
+\uses{lem:T1}
+\status{PROVED-PAPER}
+\src{WHC \S2.2}
+\end{lemma}
+
+\begin{lemma}[Lemma B: white 4-neighbour layer]\label{lem:B}
+For $\varepsilon<\tfrac14$, every 4-neighbour of a maximal triangle that lies outside it is white. (The $\varepsilon>1/6$ contact of A4 is diagonal only.)
+\uses{lem:T1}
+\status{PROVED-PAPER}
+\src{LE \S1.1}
+\end{lemma}
+
+\begin{lemma}[Lemma E: conditional white exits]\label{lem:E}
+For $\varepsilon<\tfrac15$, at every pair step from a black pair-start, $\Pr(\text{white exit}\mid\mathcal F)\ge c_{\rm ex}\Pr(\text{exit}\mid\mathcal F)$, with $c_{\rm ex}=(1-p')^2$ uniformly (refined table in the source).
+\uses{lem:T1, lem:T2}
+\status{PROVED-PAPER for $\varepsilon<1/5$; $[1/5,1/4)$ SKETCH}
+\src{LE \S1.3}
+\end{lemma}
+
+\begin{lemma}[Exit supermartingale]\label{lem:supermart}
+$M_t=\exp(-\theta X_t+\psi(\theta)E_t)$, $\psi(\theta)=-\ln(1-c_{\rm ex}(1-e^{-\theta}))$, is a $\Q_{p'}$-supermartingale; with Ville's inequality this gives an LD bound on white exits.
+\uses{lem:E}
+\status{PROVED-PAPER}
+\src{LE \S2.2}
+\end{lemma}
+
+\begin{proposition}[Prop M: size-capped large deviation]\label{prop:M}
+For $0<\varepsilon<\tfrac15$, $S\ge0$, $A_S=\lfloor S/(2\ln2)\rfloor+1$, any odd $\eta$, $p'\in(0,1)$, and $\mu,\alpha$ with $\mu(1-\alpha)A_S\le\psi(\mu\alpha)$:
+\[\sum_u\Q_{p'}(u)\mathbf 1[B_{>S}+B_{\rm out}\le b_S]e^{-\mu W(u)}\le\exp\big(-\mu(1-\alpha)(\lfloor L'/2\rfloor-b_S-2A_S)\big).\]
+\uses{lem:supermart}
+\status{PROVED-PAPER (no arithmetic). Lean target: OPEN\_PROBLEMS P6(a)}
+\src{LE \S2.3, corrected in DCB \S Frozen F}
+\end{proposition}
+
+\begin{theorem}[Theorem R2: two triangles]\label{thm:R2}
+Any two black triangles met by a ballot path have total coverage $\le h+2\varepsilon_S\log_2H+C_2(\varepsilon_S)$, with no ordering assumption, for every $\varepsilon<\tfrac12$.
+\uses{lem:T1}
+\status{PROVED-PAPER (mod ST), after the span fix}
+\src{SUB \S8.1--8.2; audit A4 \S5}
+\end{theorem}
+\begin{proof}\uses{thm:subspace, thm:S} 3-variable Subspace system plus recursion on exceptional planes. \end{proof}
+
+\begin{proposition}[Bounded number of triangles]\label{prop:boundedR}
+For fixed $R$, $R$ triangles cover $\le h+O(R\varepsilon_Sl)$.
+\uses{thm:R2}
+\status{SKETCH (structure PROVED mod ST; bookkeeping SKETCH)}
+\src{SUB \S8.4}
+\end{proposition}
+
+\begin{definition}[$H_S$: the medium-triangle chain bound]\label{def:HS}
+For $\varepsilon<\tfrac15$, $S$, $\beta$, $\kappa_{\rm med}$, $I>b\,c_T\ln2/(1-c_T)$: there are $f=o(l)$ and $l_1$ such that for all $l\ge l_1$, $m\in\{\lfloor c_Tl\rfloor,\lfloor c_T(l-1)\rfloor-1\}$, $o_p\in[p^*L',p^*L'+0.44\sqrt{mL'}]$, $\mathfrak c\in(m,2m]$, odd $|\eta|\le2^{\mathfrak c+t_0}$:
+\[\mathbb P\Big(\#\{i<\lfloor L'/2\rfloor:\mathrm{InBig}_S(x_i)\}+B_{\rm out}>\tfrac12(\beta\log_2|\eta|+\kappa_{\rm med}L')+f(l)\Big)\le e^{-IL'},\]
+$\mathbb P=\Q(\cdot\mid H,o(u)=o_p)$.
+\uses{lem:T1}
+\status{OPEN --- the one open hypothesis. OPEN\_PROBLEMS P1}
+\src{DCB \S Frozen statement F; LE \S3.3}
+\end{definition}
+
+\begin{definition}[DCB$_\kappa(\varepsilon,\beta)$]\label{def:DCB}
+Outside an event of probability $e^{-c_*L'}$ (rate $I$ as in $H_S$), the number of black pair-starts is $\le\beta h/2+\varepsilon L'+o(l)$, uniformly over the $o_p$ window, conductors and $\eta$.
+\status{OPEN (stronger than $H_S$)}
+\src{DCB \S2}
+\end{definition}
+
+\begin{lemma}[DCB$_\kappa\Rightarrow H_S$]\label{lem:DCB-HS}
+DCB$_\kappa(\varepsilon,\beta)$ implies $H_S$ with $\kappa_{\rm med}=2\varepsilon$.
+\uses{def:DCB, def:HS}
+\status{PROVED-PAPER}
+\src{DCB \S Frozen F; LE \S3.3}
+\end{lemma}
+
+\begin{lemma}[Change of measure]\label{lem:change-measure}
+$|\psi|\le\mathrm{poly}(l)\,e^{-\lambda_rW_{\min}}\,\mathbb E[e^{r'\lambda_rU}]^{1/r'}+\mathbb P(\text{failure})$.
+\uses{lem:T1}
+\status{SKETCH (PROVED except the near-zero occupation moment (U))}
+\src{WHC \S4.1; ZU \S WH.4; audit A4 \S3}
+\end{lemma}
+
+\begin{theorem}[(B**) from coverage]\label{thm:Bss-from-HS}
+$H_S$ + Prop M (constant $c\approx0.03$--$0.04$), or DCB$_\kappa$ (constant $c\approx0.10$), imply (B**) at rate $b=0.1815$ for $m=\lfloor c_Tl\rfloor$ in the stated range.
+\uses{def:Bss, prop:shell, lem:change-measure, prop:M, def:HS, thm:S, thm:R2}
+\status{SKETCH (shell transcription, (U), constants)}
+\src{SUB \S5; WHC \S4--6; LE \S4; DCB \S3}
+\end{theorem}
+
+\subsection{Assembly}
+
+\begin{theorem}[Conditional main theorem]\label{thm:main-conditional}
+Assume $H_S$ with admissible parameters. Then $T_c$ holds (mod ST, ineffective $N_0$) with $c$ given by $c=\delta/(b+\delta(1+H\beta/(1-\kappa)))$: $c\approx0.032$--$0.043$ under $H_{1.39}$, $c\approx0.104$ under DCB$_\kappa$ ($\beta=1$, $\varepsilon=0.21$).
+\uses{thm:Bss-from-HS, thm:T5, cor:93b-paper, lem:bridge, thm:spine}
+\status{SKETCH (constants); conditional on OPEN $H_S$}
+\src{STATUS \S5--6; WHC \S6.2; LE \S4}
+\end{theorem}
+
+\subsection{Witnesses (statements about the method)}
+
+\begin{remark}[Staircase witness]\label{rem:staircase}
+$R\approx l^{0.4}$ triangles of size $\approx l^{0.6}$ on one slope-$p^*$ ladder trap the zero-drift ballot walk for a $1-o(1)$ fraction while satisfying T1, Lemma B, Lemma E, Theorem S, R2 and bounded $R$. Survives at every $\varepsilon<\tfrac12$. Hence $H_S$ needs arithmetic beyond those results. Realising it needs $R$ simultaneous near-coincidences $\eta\equiv3^{j_k}r_k\pmod{2^{K_k}}$; no such $\eta$ is known.
+\uses{lem:T1, lem:B, lem:E, thm:R2, prop:boundedR, def:HS}
+Status: PROVED (method). Source: SUB \S9.2; LE \S1.5, \S3.
+\end{remark}
+
+\begin{remark}[Carpet witness]\label{rem:carpet}
+A plane-filling recursive family of disjoint triangles with sizes in $[S_0,S]$ has white density $O((S_0/S)^{0.415})$ and traps every path, with no drift or alignment assumption. Capped at fixed $S$ it shows part (ii) of DCB$_\kappa$ at $\kappa=2\varepsilon$ is not probability-only.
+\uses{lem:T1, lem:B, def:DCB}
+Status: geometry PROVED (method); walk white-fraction SKETCH. Source: LE \S1.6, \S2.4.
+\end{remark}
+
+\end{document}
