@@ -1,5 +1,15 @@
 # Open problems
 
+*Updated 2026-11-30. Only the status note and the second-route list below are new; P1–P7 are unchanged.*
+
+**Status note (2026-11-29).** P1–P7 belong to the $H_S$ route. Since they were written, a second route (a port of Takagi's 2026 Z-number counting method; notes not yet in this repository) has given, on paper and with an ineffective $N_0$, a power saving past the Terras exponent: $\#\{n\le N:\sigma(n)=\infty\}\le C\,N^{0.9488094}$, and the same saving $\delta^*=1.146\cdot10^{-3}$ for $\#\{n\in[N,2N):\sigma(n)>(1+\eta)\log_2N\}$ when $\eta\ge1/26$ (every fixed $\eta>0$ gets some saving $\delta(\eta)\le r\eta$). It is checked so far only by internal AI red teams and hand checks; see [STATUS.md](STATUS.md) §0. So "no power saving past Terras is known" is no longer the situation. What P1 would still add is $T_c$ in its strong form: the independent-parity exponent $1-r(1+c)$, which the second route does not claim.
+
+Open problems of the second route (to be written out as self-contained problems with the notes):
+- **Effective $N_0$ with a useful $\delta$.** It is gated by two statements on the joint 2-adic / 3-adic closeness of $\{2,3\}$-numbers along a path:
+  - **ME-S1, straddling form** (updated 2026-11-30). It reduces to an event-exclusion lemma on each band row (see [README.md](README.md), "The effective side, in one statement"). The size half and exact per-row size tests are proved uniformly in $k$; every tested row is excluded. **Open problem:** on rows where the band-edge partial quotient $A$ of $\theta$ is large, show the event is still impossible. A sufficient pair: (a) $A\le 9F'^2(N-n)^2/(1+\varepsilon)$, a polynomial-in-$k$ bound on one partial quotient of an explicit ratio of Padé values; (b) the band-edge convergent misses at least one prime in $[N-n,N+n]$. Both hold on all rows measured (3,614 and 1,062 rows); neither is proved.
+  - **ME-S2, budget form.** Every operative path has enough good blocks, with the low-band excess paid from a fixed budget. Open, and ranked first.
+- Smaller items: an explicit $k_0$ for the Padé route to minimal ME-S1 (explicit under an effective $abc$ conjecture), and a recomputation of the effective theorem under the block-Hölder improvement.
+
 Each problem below can be read without the rest of the repository. It has a statement, its context, what is known, and what would count as a solution. Notation follows `docs/notes/` and is restated where it is needed. To claim a problem, open an issue (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 **Common notation.**

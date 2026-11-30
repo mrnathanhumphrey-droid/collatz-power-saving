@@ -2,12 +2,11 @@
 
 **Status: plan only.** Nothing in this file has been executed: no Lean files have been copied, nothing built, nothing downloaded, and no repository created. The steps marked **[GO]** need the project owner's explicit approval and a size check first.
 
-> Before publishing: this file names local source paths on the author's machine. Remove §1's source column, or this whole file, from the public tree.
+> Local source paths were removed from this file before publication (2026-11-30).
 
 ## 1. Source and what to copy
 
-Source project: `C:\Collatz\__lean_check\collatz_verify\` (Lake package `collatz_verify`).
-- That directory currently resolves to `R:\Archive\Collatz\__lean_check\collatz_verify\`.
+Source project: the author's private Lean workspace (Lake package `collatz_verify`).
 - The `Stopping/` and `StoppingAudit/` folders are **untracked** in its git repository. Their only record is the working tree, plus the SHA-256 values in `STOPPING_AUDIT.md`.
 
 | copy (byte-identical) | lines | purpose |

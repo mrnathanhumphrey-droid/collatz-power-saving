@@ -1,5 +1,7 @@
 # Status
 
+*Updated 2026-11-30. Section 0 is revised (effective side); §6 is revised. Sections 1–5 and 7 (the $H_S$ route) are unchanged.*
+
 This file is the canonical status ledger, rewritten for outside readers. It carries the same facts as `docs/notes/AUDIT_2026_11_24/LEDGER.md` and the follow-up notes of 2026-11-25 (LARGE_EPS, ROUTE_F, DCB_KAPPA §Frozen statement).
 - "Audit A1–A4" are four independent read-only audit reports, in `docs/notes/AUDIT_2026_11_24/`.
 - Every edit they caused is listed in `CHANGELOG.md` there.
@@ -13,6 +15,33 @@ This file is the canonical status ledger, rewritten for outside readers. It carr
 | SKETCH | argument outlined; the missing rigour is named |
 | OPEN | hypothesis, not proved |
 | CITED | published theorem, used and not re-proved |
+
+---
+
+## 0. Update 2026-11-29: the second route (Takagi port) and the effective side
+
+The rest of this file is the ledger of the $H_S$ route. Since 2026-11-26 a separate route has been worked out in notes that are **not yet in this repository**. All its checks so far are internal: adversarial reviews by AI agents ("red teams") and hand checks of the arithmetic. Nothing below has been checked by an independent human expert.
+
+**Proved on paper, ineffective $N_0$** (cited input: a two-dimensional Ridout / $p$-adic Subspace-type theorem, as in Takagi 2026, "A power saving in the count of generalized Z-numbers", Zenodo):
+- **Theorem T (port of Takagi's Theorem 1)** reduces the count to an exponential-sum bound; it gives, for every fixed $\eta>0$, $\#\{n\in[N,2N):\sigma(n)>(1+\eta)\log_2N\}\le C_\eta\,N^{1-r-\delta(\eta)}$ with $0<\delta(\eta)\le r\eta$ (the proof ties $\eta$ to the number $n$ of blocks, $\eta=1/(n-1)$ in the limit $B\to1^+$), and the full record gain for $\#\{n\le N:\sigma(n)=\infty\}$ (baseline: Lagarias 1985, Thm F).
+- **Current record:** $\delta^*=1.14614\cdot10^{-3}$, $\alpha=1-r-\delta^*=0.9488094$ (vs $1-r=0.9499555$). For the $\sigma>(1+\eta)\log_2N$ count this gain holds for every $\eta\ge1/26$; smaller $\eta$ gets a smaller gain $\delta(\eta)\le r\eta$, not the same $\alpha$. It comes from a block-Hölder step ("$n$ good blocks suffice", replacing a 65-block requirement that was an artefact of an AM–GM step), red-teamed and hand-checked on 2026-11-29.
+  - Earlier records, all superseded: $\alpha=0.9496519$, $0.9494287$, $0.9492834$ (2026-11-27).
+- **Numerical certificates** behind $\delta^*$: certified per-window decay constants ($\rho$) computed in 128-bit interval arithmetic, and a grid certificate that reproduces at mesh 200 and 400. These are machine-certified measurements, not Lean proofs.
+- This is a $T_c$-**type** saving. The target in §1 asks for the full independent-parity exponent $1-r(1+c)$; that is **not** claimed.
+
+**Proved on paper, effective** (explicit $N_0$):
+- **Theorem E:** $\#\{n\le N:\sigma(n)=\infty\}\le N^{1-r-\delta_E}$ with $\delta_E\approx10^{-470.4}$, $N_E\approx\exp(10^{940})$, with no Subspace/Ridout input. It is complete modulo a cited two-logarithm linear-forms bound (Bugeaud–Laurent 1996, Thm 3, checked against the original) and its constants. Red team: holds with two patches.
+- Also proved: the composition across scales is single-scale (a good level cannot pay for a bad one), and a counting no-go (per-line caps alone are consistent with every block being bad). Together they show that a useful explicit $\delta$ needs new Diophantine input.
+
+**Open (the effective side).** A useful explicit $\delta$ (for instance $\approx1.4\cdot10^{-4}$) is gated by two statements about the joint 2-adic / 3-adic closeness of $\{2,3\}$-numbers along a path:
+- **ME-S1** (closeness). The minimal form is proved effective by Bugeaud 2002 at grid size $M=350$ (red-teamed). The general ("straddling") form reduces to an **event-exclusion lemma** on each "band row": no primitive $(z,r)$, $3\nmid z$, $|z|<Z$, $|r|\le2^d$, with $2^kz\equiv r\pmod{3^a}$ (and the 2-adic mirror), uniformly in $k$. Status of that lemma (updated 2026-11-30; internal red teams and exact-integer checks; no human check):
+  - PROVED-PAPER, uniform in $k$: the **size half** (a reduced combination of two consecutive diagonal Padé vectors always meets the size/precision requirement; Minkowski constant $2/(3\cdot3^{1/4})\approx0.5066$); every event is parallel to the band-edge convergent vector of a ratio $\theta$ of Padé values; **size tests** (an event forces $A+2>9h^2\mu^2/(1+\varepsilon)$ for the band-edge partial quotient $A$ of $\theta$, an explicit lattice content $h$ and a positive integer deficit $\mu$), giving an exact finite test per row; $\varepsilon<2^{-50}$ on all rows checked.
+  - PROVED-PAPER, conditional: an effective $abc$ conjecture (exponent $21/20$) gives an explicit $k_0$.
+  - PROVED-PAPER (CITED Bugeaud 2002, base $-8$): exclusion on the strip $\mathrm{val}\approx0.370$–$0.382$ at grid parameter $M\in[253,300]$; nowhere above $\mathrm{val}\approx0.387$.
+  - OPEN: the uniform statement on rows where $A$ is large. Sufficient: a polynomial-in-$k$ bound on that partial quotient, plus one missed prime in $[N-n,N+n]$.
+- **ME-S2** (enough good blocks per path, in a budget form). Open; nothing proved toward it.
+
+**Measured, not proved:** no event on any tested row. On 1,062 band rows ($k\le76{,}800$) the size tests alone exclude all but 3, and each of those is excluded by one small prime power dividing $\mu$. On 3,614 rows the band-edge partial quotients follow the size-biased Gauss–Kuzmin law with no growth in $k$, and the polynomial bound above holds with a worst margin of 10.9 bits. Earlier: explicit Padé-vector certificates on individual rows, finite-row lattice checks, and a pre-registered pattern study (stages 0, 1a, 1b; descriptive only).
 
 ---
 
@@ -119,7 +148,9 @@ $c=\delta/\big(b+\delta(1+H\beta/(1-\kappa))\big)$.
 - Granting the stronger DCB$_\kappa$: $c\approx0.10$–$0.13$, exponent ≈ 0.945.
 - Granting only $H_{1.39}$: $c\approx0.03$–$0.04$.
 
-**Proved unconditionally today:** nothing that beats Terras's $N^{1-r}$.
+**Along the $H_S$ route, proved unconditionally today:** nothing that beats Terras's $N^{1-r}$.
+
+**Outside the $H_S$ route (see §0; updated 2026-11-29):** a power saving past $N^{1-r}$ is proved on paper with an ineffective $N_0$ ($\alpha=0.9488094$, given a cited Ridout/Subspace-type input), and a tiny effective one ($\delta_E\approx10^{-470.4}$, given a cited Baker-type bound). Both have only internal checks so far.
 
 ## 7. Other inputs the route still carries
 

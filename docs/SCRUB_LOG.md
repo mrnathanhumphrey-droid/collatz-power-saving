@@ -38,7 +38,7 @@ The notes in `docs/notes/` were copied (not moved) from the private working fold
 | LIT_largedev | "listed in \`<private path>\\bibliography.md\`" | "listed in a private bibliography file" |
 | LIT_LATTICE3 | "read from local text \`scratchpad\\v7\\tao_v7.txt\`" | "read from a local text extract" |
 | LIT_LATTICE3 | "(VP) Tao v7 local text: <private path>\\<session id>\\scratchpad\\v7\\tao_v7.txt (lines 984–997)" | "(VP) Tao v7: local text extract of arXiv 1909.03562v7 (lines 984–997)" |
-| AUDIT/CHANGELOG | "in \`<private path>\\collatz_transfer\\\`" | "in \`docs/notes/\`" |
+| AUDIT/CHANGELOG | "in \`<private path>\`" | "in \`docs/notes/\`" |
 | AUDIT/A4_arith_wh | "This uses the agent's formula" | "This uses the source file's formula" |
 
 ## Deliberately kept
