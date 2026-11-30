@@ -1,6 +1,6 @@
 # Lean port plan: a standalone public Lake project
 
-**Status: plan only.** Nothing in this file has been executed: no Lean files have been copied, nothing built, nothing downloaded, and no repository created. The steps marked **[GO]** need the project owner's explicit approval and a size check first.
+**Status: executed 2026-11-30.** The nine `Stopping` files and `StoppingAudit/Sanity.lean` were copied byte-identically (SHA-256 checked against the source and against the audit record), with `lake-manifest.json` (name field only changed), `lean-toolchain` (v4.30.0) and a new `lakefile.toml`. The identical sources build with no axioms beyond `propext`, `Classical.choice`, `Quot.sound`. To build from a fresh clone: `lake exe cache get` then `lake build`.
 
 > Local source paths were removed from this file before publication (2026-11-30).
 

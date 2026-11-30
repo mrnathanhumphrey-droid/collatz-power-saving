@@ -97,7 +97,8 @@ The route cannot exceed $c\approx0.28$. $c\approx0.4$ would need two new ideas (
 | [BLUEPRINT/DEPENDENCY_GRAPH.md](BLUEPRINT/DEPENDENCY_GRAPH.md) | Mermaid graph, colour-coded by status |
 | [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md) | P1–P7, self-contained problems |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | how to claim and submit work; Lean rules |
-| [LEAN_PORT_PLAN.md](LEAN_PORT_PLAN.md) | plan for the standalone Lake project (not built yet) |
+| [CollatzVerify/](CollatzVerify) | the Lean 4 library (`CollatzVerify.Stopping`); build: `lake exe cache get && lake build` |
+| [LEAN_PORT_PLAN.md](LEAN_PORT_PLAN.md) | how the Lean library was ported (executed 2026-11-30) |
 | [docs/](docs/README.md) | the math notes and audits (scrubbed copies), with an index and scrub log |
 
 **Companion note** (separate topic): *A shorter route to Tao's almost-bounded-orbits theorem via a polylogarithmic Fourier input*, N. Humphrey, 2026. It simplifies Tao's proof and is not part of this project's chain.
