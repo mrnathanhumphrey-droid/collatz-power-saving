@@ -1,2 +1,5 @@
 import CollatzVerify.Stopping.Spine
 import CollatzVerify.StoppingAudit.Sanity
+import CollatzVerify.Effective.AxiomCheck
+import CollatzVerify.EffectiveAudit.Witness
+import CollatzVerify.EffectiveAudit.Semantics

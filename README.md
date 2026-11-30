@@ -30,15 +30,17 @@ with C = 3·2^r ≈ 3.106 (or any C > 3·2^r in the citation-free Lean form). Th
 
 ### The effective side, in one statement (updated 2026-11-30)
 
-The ineffective input can be replaced by an **event-exclusion lemma**. For each large k and each "band row" val ∈ [≈0.37, 0.60], put a = ⌈val·k/log₂3⌉, q = 3^a, R = 2^⌈k/235⌉, and let Z be an explicit box size (defined from two consecutive diagonal Padé approximants of (1−x)^N at x = 9, N = ⌊k/3⌋). The lemma says: there is no primitive (z, r) with 3 ∤ z, |z| < Z, |r| ≤ R and 2^k·z ≡ r (mod q) (and the mirror statement with the roles of 2 and 3 exchanged). It is needed for every k ≥ k₀.
+An explicit N₀ needs two inputs on this route: an effective form of the closeness statement ME-S1, which reduces to the **event-exclusion lemma** below, and the block-budget statement ME-S2 (open; see [STATUS.md](STATUS.md) §0). For each large k and each "band row" val ∈ [≈0.37, 0.60], put a = ⌈val·k/log₂3⌉, q = 3^a, R = 2^⌈k/235⌉, and let Z be an explicit box size (defined from two consecutive diagonal Padé approximants of (1−x)^N at x = 9, N = ⌊k/3⌋). The lemma says: there is no primitive (z, r) with 3 ∤ z, |z| < Z, |r| ≤ R and 2^k·z ≡ r (mod q) (and the mirror statement with the roles of 2 and 3 exchanged). It is needed for every k ≥ k₀.
 
 - **Proved, uniformly in k** (internal checks only):
   - *Size half.* A reduced combination of the two Padé vectors always has the right size and precision (a Minkowski bound, constant ≈ 0.5066). Every hypothetical event must be parallel to one explicit vector per row: the band-edge convergent of a ratio θ of Padé values.
   - *Size tests.* An event forces the band-edge partial quotient A of θ to satisfy A + 2 > 9h²μ²/(1+ε), where h is an explicit lattice content of the row and μ a positive integer content deficit. This gives an exact, finite test per row.
   - *Conditional explicit k₀:* an effective form of the abc conjecture (exponent 21/20) would give an explicit k₀.
+  - *Machine-checked:* the lemmas above that do not depend on Padé specifics (Lemma T, the Hermite/Minkowski size bound, the Theorem C identity, the size tests JB and U1, the exact single-candidate test, the two-vector exclusion, and the lattice-content facts) are proved in Lean 4: 50 theorems in `CollatzVerify/Effective/`, no `sorry`, standard axioms only, with an independent mutant and vacuity audit ([EFFECTIVE_AUDIT.md](EFFECTIVE_AUDIT.md): sound with notes; 38/38 mutants killed).
   - *A classical route for part of the band:* Bugeaud's 2002 p-adic two-logarithm bound, with base −8 = 1−9, excludes events on the strip val ≈ 0.370–0.382 (at grid parameter M ∈ [253, 300]).
 - **Measured (exact integers).** No event on any tested row. On 1,062 rows (k up to 76,800), the size tests alone exclude all but 3; each of those 3 is excluded by one small prime power dividing μ. On 3,614 rows the band-edge partial quotients follow the size-biased Gauss–Kuzmin law and show no growth with k.
-- **Open:** a proof uniform in k on the rows where A is large. A sufficient pair: a polynomial-in-k bound on that one partial quotient, and one missed prime in [N−n, N+n] (n = ⌈a/4⌉). Both hold on every row measured; neither is proved.
+- **Open:** a proof uniform in k on the rows where A is large. A density version may suffice: the multiscale composition absorbs a small explicit rate of bad levels, so it is enough to bound how often events can occur, given a cap on the band-edge partial quotient on event rows and a bound on how fast the box size Z can drop between nearby levels (both under study; the second involves the polynomial content).
+- **A sufficient pair for the uniform version:** a polynomial-in-k bound on that one partial quotient, and one missed prime in [N−n, N+n] (n = ⌈a/4⌉). Both hold on every row measured; neither is proved.
 
 The notes for this section are not yet in this repository.
 
@@ -103,6 +105,7 @@ The route cannot exceed c ≈ 0.28. c ≈ 0.4 would need two new ideas (OPEN_PRO
 | [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md) | P1–P7, self-contained problems |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | how to claim and submit work; Lean rules |
 | [CollatzVerify/](CollatzVerify) | the Lean 4 library (`CollatzVerify.Stopping`); build: `lake exe cache get && lake build` |
+| [CollatzVerify/Effective/](CollatzVerify/Effective) | Lean: the level-2 lemmas (50 theorems); audit in [EFFECTIVE_AUDIT.md](EFFECTIVE_AUDIT.md) |
 | [LEAN_PORT_PLAN.md](LEAN_PORT_PLAN.md) | how the Lean library was ported (executed 2026-11-30) |
 | [docs/](docs/README.md) | the math notes and audits (scrubbed copies), with an index and scrub log |
 

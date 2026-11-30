@@ -39,6 +39,8 @@ The rest of this file is the ledger of the H_S route. Since 2026-11-26 a separat
   - PROVED-PAPER, conditional: an effective abc conjecture (exponent 21/20) gives an explicit k₀.
   - PROVED-PAPER (CITED Bugeaud 2002, base −8): exclusion on the strip val ≈ 0.370–0.382 at grid parameter M ∈ [253, 300]; nowhere above val ≈ 0.387.
   - OPEN: the uniform statement on rows where A is large. Sufficient: a polynomial-in-k bound on that partial quotient, plus one missed prime in [N−n, N+n].
+  - PROVED-LEAN: the Padé-independent part of the above (Lemma T, Hermite/Minkowski size bound, Theorem C identity, JB, U1, exact single-candidate test, two-vector exclusion, lattice-content lemmas): 50 theorems in `CollatzVerify/Effective/`, standard axioms only; mutant/vacuity audit SOUND WITH NOTES (EFFECTIVE_AUDIT.md).
+  - Note: an explicit N₀ on this route also needs ME-S2 (next item); event exclusion alone is not enough.
 - **ME-S2** (enough good blocks per path, in a budget form). Open; nothing proved toward it.
 
 **Measured, not proved:** no event on any tested row. On 1,062 band rows (k ≤ 76,800) the size tests alone exclude all but 3, and each of those is excluded by one small prime power dividing μ. On 3,614 rows the band-edge partial quotients follow the size-biased Gauss–Kuzmin law with no growth in k, and the polynomial bound above holds with a worst margin of 10.9 bits. Earlier: explicit Padé-vector certificates on individual rows, finite-row lattice checks, and a pre-registered pattern study (stages 0, 1a, 1b; descriptive only).
