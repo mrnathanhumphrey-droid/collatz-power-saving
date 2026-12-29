@@ -1,123 +1,89 @@
-# Deterministic stopping-time counts past the Terras head
+# An effective power saving for Collatz stopping times
 
-*Updated 2026-11-30. Status sections are in line with the current research ledger. A full write-up is in preparation.*
+**Nathan Humphrey**, with **Claude** (Anthropic) and **Astra**. *December 2026.*
 
-*Status: public working repository. Nothing here has been checked by an independent human expert; every "proved" below means proved on paper and checked internally (AI red teams, exact-integer computation), unless it says Lean.*
+Let T be the Collatz shortcut map, T(n) = n/2 for even n and (3n+1)/2 for odd n. Let σ(n) be the first time the orbit of n drops below n.
 
-## The project in plain terms
+## The result
 
-Let T be the Collatz shortcut map (T(n) = n/2 for even n, (3n+1)/2 for odd n), and let σ(n) = min{ t ≥ 1 : T^t(n) < n } be the first-descent (stopping) time. Put r = 1 − H₂(log₃2) = D(log₃2 ‖ ½) ≈ 0.050045.
+> **Theorem.** For every η ≥ 1/26 and every N with log₂N ≥ 114,400,000,
+>
+> #{ n ∈ [N, 2N) : σ(n) > (1+η)·log₂N } ≤ N^0.9488094.
 
-Terras and Lagarias give, in effect, #{ n ∈ [N, 2N) : σ(n) > log₂N } ≪ N^(1−r). Past depth log₂N, the only thing known is monotonicity: the same N^(1−r). The *independent-parity model* predicts that the count keeps falling at the same rate, to N^(1 − r(1+c)) at depth (1+c)·log₂N.
+- **What it improves.** The Terras–Lagarias density argument gives the exponent 1 − r = H₂(1/log₂3) = 0.9499555… for this count. The theorem saves δ* = 1.146·10⁻³ below that.
+- **What is new is effectiveness.** The threshold is explicit (N₀ = 2^114,400,000) and so is the constant (C = 1). An earlier version of this saving, recorded in this repository, had an ineffective N₀ coming from a p-adic Subspace-type theorem.
+- **Classical tools only:**
+  - Fourier analysis of parity words over 2-adic and 3-adic residues;
+  - integer-certified fourth moments of the two residue laws;
+  - a degree-sensitive large sieve on four-block layouts of the word;
+  - interpolation determinants (in the style of Laurent) at the primes 2 and 3.
 
-**Target theorem T_c.** There are an explicit c > 0 and an (ineffective) N₀ such that for every real N ≥ N₀
+  No Subspace Theorem and no counts of exceptional points are used.
 
-> #{ n ∈ ℤ ∩ [N, 2N) : σ(n) > (1+c)·log₂N } < C · N^(1 − r(1+c)),
+## How the proof goes
 
-with C = 3·2^r ≈ 3.106 (or any C > 3·2^r in the citation-free Lean form). That is a deterministic power saving past the Terras head, at exactly the independent-parity rate.
+```
+σ(n) > (1+η)·log₂N
+  ⇒  the parity word of n survives K = T + m steps          (one integer per residue mod 2^K)
+  ⇒  count words by Fourier analysis over block layouts      (Fejér interval bound, block factorization)
 
-**Status of T_c (2026-11-29).** Two routes, at different stages.
-- **The H_S route (this repository).** T_c in the form above is reduced to one open hypothesis, H_S. It is not proved along this route for any c > 0.
-- **A second route: a port of Takagi's Z-number counting method** (Takagi 2026, "A power saving in the count of generalized Z-numbers", Zenodo). It gives, on paper and with an **ineffective** N₀, a power saving past the Terras exponent:
+Words with a "clean cut" in some layout
+  ⇒  fourth moments  D₂(n) ≤ 3·2^(0.00000233 n),  D₃(n) ≤ 4·3^(0.00055 n)   (integer certificates)
+  +  degree-sensitive large sieve with separation 2^(−W)
+  ⇒  counted at exponent ≤ 0.948806677 (layout IV) or 0.948803222 (shifted layout III)
 
-  > #{ n ∈ [N, 2N) : σ(n) > (1+η)·log₂N } ≤ C·N^(1 − r − δ*),  and  #{ n ≤ N : σ(n) = ∞ } ≤ C·N^α,
+Words with no clean cut in any layout
+  ⇒  small-height rational approximations: 3^s ≈ U/V 2-adically, 2^B ≈ −e/X 3-adically
+  ⇒  excluded by interpolation determinants (explicit certified surplus)
+     or forced into an alternative layout that accepts them
 
-  with δ* = 1.14614·10^(−3) and α = 1 − r − δ* = 0.9488094 (against 1 − r = 0.9499555). The gain satisfies δ ≤ rη, so this is a T_c-type saving; the full independent-parity exponent 1 − r(1+c) of the target above is **not** claimed.
-  - Inputs: a cited two-dimensional Ridout / p-adic Subspace-type theorem (the source of the ineffective N₀), and numerical certificates computed in interval arithmetic.
-  - Checks so far: internal adversarial reviews (AI red teams) and a hand check of the record value; a finer-mesh rerun of the certificate reproduced it. No independent human check.
-  - These notes are **not yet in this repository**.
-- **Effective versions** (explicit N₀). A fully effective saving for the count of n with σ(n) = ∞ is proved on paper, but it is tiny: δ_E ≈ 10^(−470.4) with N_E ≈ exp(10^940), modulo a cited linear-forms-in-two-logarithms bound (Bugeaud–Laurent 1996). A useful explicit δ is gated by open Diophantine statements about {2,3}-numbers. Progress on the main one is summarised next (see also [STATUS.md](STATUS.md) §0 and [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md), status note).
+Ledger: every alternative fits under N^0.9488094; the binding margin is 23.8 bits at layout IV.
+```
 
-### The effective side, in one statement (updated 2026-11-30)
-
-An explicit N₀ needs two inputs on this route: an effective form of the closeness statement ME-S1, which reduces to the **event-exclusion lemma** below, and the block-budget statement ME-S2 (open; see [STATUS.md](STATUS.md) §0). For each large k and each "band row" val ∈ [≈0.37, 0.60], put a = ⌈val·k/log₂3⌉, q = 3^a, R = 2^⌈k/235⌉, and let Z be an explicit box size (defined from two consecutive diagonal Padé approximants of (1−x)^N at x = 9, N = ⌊k/3⌋). The lemma says: there is no primitive (z, r) with 3 ∤ z, |z| < Z, |r| ≤ R and 2^k·z ≡ r (mod q) (and the mirror statement with the roles of 2 and 3 exchanged). It is needed for every k ≥ k₀.
-
-- **Proved, uniformly in k** (internal checks only):
-  - *Size half.* A reduced combination of the two Padé vectors always has the right size and precision (a Minkowski bound, constant ≈ 0.5066). Every hypothetical event must be parallel to one explicit vector per row: the band-edge convergent of a ratio θ of Padé values.
-  - *Size tests.* An event forces the band-edge partial quotient A of θ to satisfy A + 2 > 9h²μ²/(1+ε), where h is an explicit lattice content of the row and μ a positive integer content deficit. This gives an exact, finite test per row.
-  - *Conditional explicit k₀:* an effective form of the abc conjecture (exponent 21/20) would give an explicit k₀.
-  - *Machine-checked:* the lemmas above that do not depend on Padé specifics (Lemma T, the Hermite/Minkowski size bound, the Theorem C identity, the size tests JB and U1, the exact single-candidate test, the two-vector exclusion, and the lattice-content facts) are proved in Lean 4: 50 theorems in `CollatzVerify/Effective/`, no `sorry`, standard axioms only, with an independent mutant and vacuity audit ([EFFECTIVE_AUDIT.md](EFFECTIVE_AUDIT.md): sound with notes; 38/38 mutants killed).
-  - *A classical route for part of the band:* Bugeaud's 2002 p-adic two-logarithm bound, with base −8 = 1−9, excludes events on the strip val ≈ 0.370–0.382 (at grid parameter M ∈ [253, 300]).
-- **Measured (exact integers).** No event on any tested row. On 1,062 rows (k up to 76,800), the size tests alone exclude all but 3; each of those 3 is excluded by one small prime power dividing μ. On 3,614 rows the band-edge partial quotients follow the size-biased Gauss–Kuzmin law and show no growth with k.
-- **Open:** a proof uniform in k on the rows where A is large. A density version may suffice: the multiscale composition absorbs a small explicit rate of bad levels, so it is enough to bound how often events can occur, given a cap on the band-edge partial quotient on event rows and a bound on how fast the box size Z can drop between nearby levels (both under study; the second involves the polynomial content).
-- **A sufficient pair for the uniform version:** a polynomial-in-k bound on that one partial quotient, and one missed prime in [N−n, N+n] (n = ⌈a/4⌉). Both hold on every row measured; neither is proved.
-
-The notes for this section are not yet in this repository.
-
-The rest of this README describes the H_S route.
-
-## What is proved (Lean 4, Mathlib)
-
-The `CollatzVerify.Stopping` library (9 files) proves the following with no axioms beyond `propext`, `Classical.choice` and `Quot.sound`:
-- the survival criterion and its exactness under a Diophantine gap condition. Gap_{18,1538} and Gap_{20,2592} are certified by kernel computation (`decide +kernel`, not `native_decide`);
-- Terras's parity-vector bijection on each dyadic window;
-- the Chernoff/running-minimum count (REDUCTION Prop 1.5(i) and the Baker-free form (ii));
-- the Cramér constants (λ*, ρ, r = −log₂ρ, 0 < r < ½);
-- **the spine `cor_9_3b_bakerfree`: T_c ⇐ CF_A′[c]**, for every 0 < c ≤ 1 and every C > 3·2^r. It is citation-free, and the only hypothesis is passed as an explicit `Prop`.
-
-The first five files have an independent mutant/vacuity audit (21 mutants, none weak-spec). The last four (Constants, BakerFree, Hypotheses, Spine) are built, but they have not had that audit yet. See [STATUS.md](STATUS.md).
-
-## What is reduced (pen and paper)
-
-> T_c ⇐ CF_A′[c] (**Lean**);  CF_A[c] ⇐ COLL ⇐ (A) × (B**)² ⇐ ⋯ ⇐ H_S + Prop M.
-
-- CF_A at depth l+m ⇐ COLL, a collision bound, via Plancherel and Cauchy–Schwarz (CFA_HEAD §8.1).
-- COLL ⇐ (A) × (B**)², with the borrow coupling decoupled at O(m⁴) loss (ZU_DECAY §COLL-B).
-- (A) is PROVED modulo the p-adic Subspace Theorem (Theorem S plus A2_DENSITY T1–T4 and the 3-adic sieve). It costs the (B**) rate 0.1815.
-- (B**) ⇐ a coverage bound for "black triangles" in a ×2×3 phase field along a ballot path. Its small-triangle part is **Prop M (PROVED)**; the large-triangle part is **H_S (OPEN)**.
-- Two seams are cited rather than formalised:
-  - the CF_A → CF_A′ bridge for L > 2592 uses Ellison (1971);
-  - several links carry SKETCH-level constants.
-
-  Both are listed in [STATUS.md](STATUS.md).
-
-## The one open hypothesis
-
-**H_S, the medium-triangle chain bound** (frozen in `docs/notes/DCB_KAPPA_2026_11_24.md` §Frozen statement). Along a ballot-conditioned random path, the number of pair-starts that fall in black triangles of size > S is at most ½(β·log₂|η| + κ_med·L′) + o(l), except with probability e^(−IL′), uniformly over the frequency η and the large-deviation window. Single triangles and pairs are controlled by the Subspace Theorem. Unboundedly many medium triangles on one ladder (the "staircase") are not. See [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md) P1.
-
-## The conditional constant
-
-Every value below is conditional and SKETCH-level.
-
-| hypothesis | c | exponent 1 − r(1+c) |
-|---|---|---|
-| none (H_S route alone) | none beyond Terras | 1 − r ≈ 0.9500 |
-| DCB_κ (stronger, implies H_S) | ≈ 0.10 (0.104; 0.1055 re-optimised; β = 1) | ≈ 0.945 |
-| H_1.39 + Prop M (weaker) | ≈ 0.03–0.04 | ≈ 0.948 |
-
-The route cannot exceed c ≈ 0.28. c ≈ 0.4 would need two new ideas (OPEN_PROBLEMS P4).
-
-## Novelty, relative to prior work
-
-- **Terras (1976) / Lagarias (1985, Thm D).** These are density bounds over full periods mod 2^k. They give N^(1−r) at depth ≤ log₂N and nothing better beyond it.
-- **Inselmann, arXiv 2402.03276, Thm 2.18.** It gives a power saving with an exponent D that is never stated. It concerns the total stopping time, not first descent, and D does not grow with depth. Our reconstruction of its parameters gives D ≲ 7.5·10^(−4) at depth log₂N (our estimate, not the paper's claim).
-- **Lagarias (1985, Thm F)** bounds the count of n ≤ x with infinite stopping time by x^(1−r). This is the baseline the second route improves.
-- **Nashida (2026, Zenodo; AI-assisted, not peer-reviewed)** claims a saving ε = 5.84·10^(−11) over the same baseline by a Baker-type (effective) method. So the question is **partially anticipated**. The Takagi-port saving δ* = 1.146·10^(−3) is larger by a factor of about 2·10^7, by a different method, and its N₀ is ineffective.
-- **Our claim for the H_S route.** We found no published explicit exponent at the independent-parity rate 1 − r(1+c). The literature search was not exhaustive. The claim is moot until H_S is proved: it is "explicit exponent, ineffective threshold", conditional.
-
-## Layout
-
-| path | contents |
+| Quantity | Value |
 |---|---|
-| [STATUS.md](STATUS.md) | canonical status ledger, for outside readers |
-| [BLUEPRINT/blueprint.tex](BLUEPRINT/blueprint.tex) | leanblueprint-style node list (Lean layer + pen chain) |
-| [BLUEPRINT/DEPENDENCY_GRAPH.md](BLUEPRINT/DEPENDENCY_GRAPH.md) | Mermaid graph, colour-coded by status |
-| [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md) | P1–P7, self-contained problems |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | how to claim and submit work; Lean rules |
-| [CollatzVerify/](CollatzVerify) | the Lean 4 library (`CollatzVerify.Stopping`); build: `lake exe cache get && lake build` |
-| [CollatzVerify/Effective/](CollatzVerify/Effective) | Lean: the level-2 lemmas (50 theorems); audit in [EFFECTIVE_AUDIT.md](EFFECTIVE_AUDIT.md) |
-| [LEAN_PORT_PLAN.md](LEAN_PORT_PLAN.md) | how the Lean library was ported (executed 2026-11-30) |
-| [docs/](docs/README.md) | the math notes and audits (scrubbed copies), with an index and scrub log |
+| Target exponent | 0.9488094 (δ* = 1.14614·10⁻³) |
+| Threshold | log₂N₀ = 114,400,000 |
+| Constant | C = 1 |
+| Depth parameter | η ≥ 1/26 |
+| Binary moment rate | ρ₂ = 0.00000233, from J₂(27) on a 2²⁷-point convolution |
+| Ternary moment rate | ρ₃ = 0.00055, from J₃(25) at level 3²⁵ |
+| Least margin | 23.8 bits (layout IV) |
 
-**Companion note** (separate topic): *A shorter route to Tao's almost-bounded-orbits theorem via a polylogarithmic Fourier input*, N. Humphrey, 2026. It simplifies Tao's proof and is not part of this project's chain.
+## How it was checked
+
+Every input the theorem depends on has been checked **twice, independently, at the level of its proof**. Each check is a hand derivation from the source text plus fresh code of our own.
+
+- **The certificates are reproduced bit for bit by independently written code:**
+  - the binary convolution integers for J₂(27);
+  - the ternary fixed-point integers for J₃(24) and J₃(25), about 4.3·10¹¹ updates.
+- **Two complete audit passes:**
+  - one audit per round of the argument;
+  - then a second, separate pass over every determinant statement and every foundation, done without consulting the first.
+- **One CPU core, a 1 GB cap,** and a dry run before every full run. All the logs are kept.
+
+Everything is in [`effective/`](effective/):
+- [`effective/VERIFICATION.md`](effective/VERIFICATION.md): every script, what it checks, its sha256, its logs, and how to rerun it.
+- [`effective/audits/`](effective/audits/): the round audits (R104–R110) and the two second-pass audits. Start with [`REAUDIT_R106_R108`](effective/audits/REAUDIT_R106_R108_2026_12_29.md) and [`REAUDIT_FOUNDATIONS`](effective/audits/REAUDIT_FOUNDATIONS_2026_12_29.md); each ends with a summary table.
+- [`effective/code/`](effective/code/) and [`effective/logs/`](effective/logs/).
+
+## Status
+
+- **The proof is not yet written as one self-contained document.** It is spread across the round texts (not in this repository, available on request) and the audits here. An announcement note and a full proof in LaTeX are in preparation.
+- **No independent human expert has checked it yet.** Questions, objections and errors are very welcome. Please open an issue.
+- **A Lean 4 formalisation** of the finite and combinatorial parts is planned. The certificates themselves are checked by the reproduction code.
 
 ## Disclosure of AI use
 
-Author: **Nathan Humphrey**.
+AI systems did most of the work, and are credited by name:
+- **Astra** proposed the arguments round by round.
+- **Claude** (Anthropic) audited every step by hand, re-derived the proofs, wrote and ran all the verification code, and drafted this text.
 
-This project was produced with substantial use of AI systems (mainly Anthropic's Claude models; a second AI assistant was used as a blind external reviewer on the effective side), working under the author's direction:
-- AI agents developed the arguments, checked them numerically, red-teamed them, and audited them;
-- the Lean formalisation was written by AI agents;
-- the text was drafted by AI.
+Nathan Humphrey directed the work and made the decisions along the way. As stated above, no independent human expert has checked the result yet.
 
-No independent human expert has checked the work yet. The author is responsible for any errors. Contributors are asked to disclose AI use in the same way ([CONTRIBUTING.md](CONTRIBUTING.md)).
+## Also in this repository
+
+- [`CollatzVerify/`](CollatzVerify/): Lean 4 (Mathlib) libraries from the earlier, ineffective route. They include the survival criterion, Terras's parity-vector bijection, and 50 level-2 lemmas. See [`STATUS.md`](STATUS.md) and [`EFFECTIVE_AUDIT.md`](EFFECTIVE_AUDIT.md).
+- [`docs/README_2026_11_30.md`](docs/README_2026_11_30.md): the previous front page (the H_S route, and the T_c target).
+
+License: Apache-2.0.

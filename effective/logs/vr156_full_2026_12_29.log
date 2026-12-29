@@ -1,0 +1,31 @@
+﻿[capped_run] per-core load at launch: idlest [(4, 0)], busy>50%: 3/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [4], below-normal priority, 1 BLAS thread/process
+vr156 R109 Sec.15-16 + R104 Sec.6 check  mode=FULL
+
+== S1 (70) on random words
+PASS (70) identities and inequalities on 50000 random words  violations 0
+
+== S2 (71)-(73), Sec.15 table, Sec.16 prefactor
+PASS .042L + .0131(1-p) = .07140324525850246  0.0714032452585024672
+PASS (71): a_u + a_l + a_x* + 3 < .072T at T >= 1.1e8 (constants (1-p)(32+L)+3)  slack 65627.626 bits
+PASS Sec.15 available (1-h)r = .00192478741583  0.00192478741583343712
+PASS Sec.15 ternary charge = .000137822593573647  0.000137822593573646627
+PASS Sec.15 binary charge = .000000064343846154  6.43438461538461538e-8
+PASS Sec.15 baseline alpha_0 = .948168626709917  0.948168626709916998
+PASS Sec.15 Q_A = .02536153846153846  0.0253615384615384615
+PASS Sec.15 kappa = .02502194515583468  0.0250219451558346826
+PASS Sec.15 binary projection charge = .000634595024452208  0.000634595024452207296
+PASS Sec.15 alpha_new = .948803221734369  0.948803221734369205
+PASS alpha_new < .948803222 and reserve vs .9488094 = .000006178
+PASS Sec.16 constants (K<2T, 3 alternatives, pi^2, (12*26)^(3/4), 4^(1/4)3^(1/2), 2^(z/L), floors 4) < 2^80  lg = 15.8826
+PASS 8*pi*(T+1) + 1 <= 26(T+2) (so 12(1+8piT) <= 12*26 (T+2))
+PASS 2^80 (T0+2)^16 2^{.948803222 T0} margin = 198.45 bits (R110 audit / vr144 W3)  198.45101
+
+== S3 base reduction
+PASS m = 14 floor(T/364) <= T/26 and K = T + m <= (1+1/26) T <= (1+eta) lg N
+PASS j lg(1 + 1/(3N)) < 1 for j <= K at lg N >= 1.1e8 (bound K/(3N ln 2))
+PASS survivors (sigma(n) > K) satisfy s_j >= p(j-1) for all j <= K (N = 2^T, small T)  survivors 33557, violations 0
+PASS distinct survivors in [N,2N) have distinct parity words of length K  duplicates 0
+
+SUMMARY 19/19 PASS  (FULL, 1.4s)
+[capped_run] peak job memory 0.03 GB, peak single process 0.03 GB, CPUs [4], wall 0.0 min

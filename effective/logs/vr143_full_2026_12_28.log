@@ -1,0 +1,75 @@
+﻿[capped_run] per-core load at launch: idlest [(4, 2)], busy>50%: 6/32
+[capped_run] job memory cap 2.0 GB, pinned to 1 CPU(s) [4], below-normal priority, 1 BLAS thread/process
+vr143 R108 check  mode=FULL
+
+== X1 constants, kappas, ledgers (Theorems 9, 11; Sec.15-16)
+PASS X1.1 nu = lg(2(p^2+q^2))  got 0.09568196136392 want 0.09568196136392 diff -2.78e-17
+PASS X1.2 kappa_joint = nu/2 - rho2/4  got 0.04784039818196 want 0.04784039818196 diff 2.48e-15
+PASS X1.3 (1-h) - kappa_joint > .00220407  0.0022040746
+PASS X1.4 kappa_eff = (1-h)/2  got 0.02502223640583 want 0.02502223640583 diff -1.73e-17
+PASS X1.5 alpha_ad(1/26,0)  got 0.9485149437182 want 0.9485149437182 diff 8.88e-16
+PASS X1.6 alpha joint .0341 <= 0.948804973  0.948804972667
+PASS X1.6 alpha adaptive .0341 <= 0.948805277  0.948805276111
+PASS X1.6 alpha joint 1/26 <= 0.948805096  0.948805095733
+PASS X1.6 alpha adaptive 1/26 <= 0.948806203  0.948806202550
+PASS X1.7 adaptive prefactor < 340.556 and margin > 11.11  pf 340.55513 margin 11.11486
+PASS X1.8 joint prefactor < 393.981 and margin > 79.45
+PASS X1.9 adaptive + entropy discard < 2^{.9488094T}, T in [1.1e8,1.1e15]  least margin 11.115 bits
+PASS X1.10 threshold coefficient 1-h-rho2/4
+PASS X1.11 coefficient needed to pay Q=r at 1/26  got 0.007655863325737 want 0.0076558633257 diff 3.70e-14
+PASS X1.12 Q_sup = .011644056.. and Q=.01164 below it  0.0116440561
+PASS X1.13 Lemma 1 saving > .00126173 > h-.9488094  0.0012617305
+PASS X1.14 .0065 + .021L < .04  0.039784212515
+PASS X1.15 reverse-3 margin .084-2/26-.0065 > .00057692  0.0005769230
+PASS X1.16 two-layout left: (1-1/26+.218) > (1+2/26+.0065); right .084-2/26 > 0
+PASS X1.17 Sec.22 b2, x_L = x_R, deficit, zeta*
+PASS X1.18 17434/650000 = 1/26 - .01164
+
+== X2 Theorem 2 template margins at r = 1/26 (vr141 template code)
+PASS X2.1 E: m/D < .049185 < .0494  0.04918412
+PASS X2.2 E: s_T/D < .808718 < .81; lower > .60
+PASS X2.3 U: m/D < .03847 at D = T-999  0.0384618877
+PASS X2.4 U: .084/(1-999/T) < .084001 < .0843
+PASS X2.5 U band at latest cut: [0.59945, 0.62320] inside [.59,.6305]
+PASS X2.6 E raw surplus > 0.00011086 and certified > 0.00008586  0.0001108693
+PASS X2.6 U raw surplus > 0.00020293 and certified > 0.00018293  0.0002029329
+PASS X2.7 E P2/Q2 rationals
+PASS X2.7 U P2/Q2 rationals
+
+== X3 Lemma 5 injectivity, (12), (14); Theorem 10 (27) and tail moment
+PASS X3.1 A mod 2^d injective at fixed count; -3^{-s}A bijective over all words  violations 0
+PASS X3.2 (12) complete-grid second moment = 2^d sum w^2 (88 cases)  violations 0
+PASS X3.3 (14) fourth moment <= 3*2^{rho2 d}  violations 0
+PASS X3.4 (27) 2^d sum w^2 <= 2^{(1-h)d + z delta}  violations 0
+PASS X3.5 Thm 10 tail: uniform-weight fourth moment <= 1 at fixed count  violations 0
+
+== X4 Lemma 4 (two digit intervals) on random injective rectangles
+PASS X4.1 Lemma 4: digit agreement, conditional agreement, injectivity, 2^{d1+d2} <= 8MN (4000 rectangles, 3188 two-interval)  violations 0
+
+== X5 (25) v2(u_A) = A_1 by lattice enumeration; Theorem 8 chain and (17),(18), Lemma 7 on actual blocks
+PASS X5.1 (25) v2(u_A) = (T-B)_+ = A_1, e odd (165 left directions)  violations 0
+PASS X5.2 terminal polynomial = S * R0 (subblock factorization, Lemma 6) on 60 instances  violations 0
+PASS X5.3 Theorem 8 chain F <= (G_A G_B/(M_A M_B))^{1/4} Smax^{1/4} Lam_L^{1/4} R^{1/4} (57 with digit intervals)  violations 0, max ratio 0.761
+PASS X5.4 (17) rectangle second moment <= 2^{nu d}  violations 0
+PASS X5.5 (18) sum |R0|^4|S|^2 <= 3^{#comp} 2^{rho2(m-d)+nu d}, #comp <= 3  violations 0
+PASS X5.6 Lemma 7 sliding-max bound on actual clustered blocks (120 cases)  violations 0
+
+== X6 Sec.22 actual-beta k values
+PASS X6.C E  got -0.4233519075477 want -0.423351907548 diff 3.47e-13
+PASS X6.C mu0  got 0.1147911017993 want 0.114791101799 diff 3.33e-13
+PASS X6.C B0  got 0.231905186653 want 0.231905186653 diff -4.05e-14
+PASS X6.C Q  got 3.625967044725e-05 want 3.625967e-05 diff 4.47e-13
+PASS X6.C k  got 0.02641720506818 want 0.026417205068 diff 1.78e-13
+PASS X6.B E  got -0.1448283017748 want -0.144828301775 diff 2.08e-13
+PASS X6.B mu0  got 0.4813010371923 want 0.481301037192 diff 2.76e-13
+PASS X6.B B0  got 0.1970942782976 want 0.197094278298 diff -4.35e-13
+PASS X6.B Q  got 5.622124249302e-06 want 5.622124e-06 diff 2.49e-13
+PASS X6.B k  got 0.02953731075115 want 0.029537310751 diff 1.55e-13
+PASS X6.1 height margins .020-.718k_C > .00103244, .010-b2 k_B > .00157659
+PASS X6.2 layout IV tests on the new pair: .718 k_C(1.0402/.718) < .020, b2 k_B(.63255/b2) < .010
+
+== X7 Theorem 13 (39): ||A B^t||_F >= lam(A) lam(B)/sqrt(s)
+PASS X7.1 (39) on random integer factorizations  violations 0
+
+SUMMARY 55/55 PASS  (FULL, 3.2s)
+[capped_run] peak job memory 0.19 GB, peak single process 0.19 GB, CPUs [4], wall 0.1 min

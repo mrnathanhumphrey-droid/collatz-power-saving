@@ -1,0 +1,47 @@
+﻿[capped_run] per-core load at launch: idlest [(2, 0)], busy>50%: 3/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [2], below-normal priority, 1 BLAS thread/process
+vr151 R107 D4 check  mode=DRY  dps=30
+PASS h = H2(1/L) = .94995552718833063481  0.9499555271883306348139
+PASS z = lg(p/(1-p)) = .77358395182831292807  0.7735839518283129280779
+
+== X1 alpha(r,Q), banked rho3 = .0019321
+PASS ternary charge rho3*L*.63241/4 = .0004841582418975  0.000484158241897532089
+PASS layout I alpha <= Astra outward .948805713 (within 3e-9)  0.9488057120706
+PASS layout I reserve at 1.1e8 with outward alpha = 405.57 bits  405.57
+    exact-alpha reserve at 1.1e8 405.67223; at T0 421.89912
+PASS layout II alpha <= Astra outward .948804720 (within 3e-9)  0.94880471997086
+PASS layout II reserve at 1.1e8 with outward alpha = 514.80 bits  514.8
+    exact-alpha reserve at 1.1e8 514.80321; at T0 535.39533
+PASS layout III alpha <= Astra outward .948806026 (within 3e-9)  0.94880602571155
+PASS layout III reserve at 1.1e8 with outward alpha = 371.14 bits  371.14
+    exact-alpha reserve at 1.1e8 371.17173; at T0 386.0186
+PASS layout IV alpha <= Astra outward .948806677 (within 3e-9)  0.94880667650158
+PASS layout IV reserve at 1.1e8 with outward alpha = 299.53 bits  299.53
+    exact-alpha reserve at 1.1e8 299.58483; at T0 311.56822
+
+== X2 layout IV with R109 Theorem 1 rho3 = .00055 (constant 4)
+PASS alpha_IV(.00055) < alpha_IV(.0019321) - .000345  alpha 0.94846034085325, drop 0.00034633565
+
+== X3 constants
+PASS pi^2*2*2*(3*3*18^2)^(1/4)*32 < 2^14  9283.39
+PASS pi^2*2*2*(4*3*24^2)^(1/4)*32 < 2^14 (D3 <= 4*3^(.00055n); mixed 3*4 = 12, 2J*12 = 24)  11518.89
+PASS 8*pi < 32 and 8*pi*(T+1) >= 2 + 8*pi*T
+PASS floor in m: 14(1-h) < 1 bit  0.70062262
+PASS final-block factor: z/L > 1/4 and 2^(z/L) < 2  z/L 0.4880771321
+
+== X4 discards and allowance
+PASS (21) saving (2/ln2)(.006/L)^2/.0341 > .00121259  0.001212591929
+PASS (21) saving at layout IV larger  0.001267142216
+PASS R109 a_m discard (2/ln2)(.0065p)^2*26 > .00126173  0.001261730533
+PASS (22) saving 2(.021)^2/ln2 > .00127245  0.001272457026
+PASS H2(.63241) = .948803640827858 < .948803641  0.948803640827858028
+PASS min saving .00121259 exceeds h - .9488094 by > .00006646  6.646281167e-5
+PASS moment allowance: .006 + .021L < .04 (R107) and .0065 + .021L < .04 (R109)  0.03928421252, 0.03978421252
+
+== X5 R109 ledger row, layout IV
+PASS T = 1.1e+8: reserve 299.53 - prefactor lg(2^20 (T+2)^10) 287.1293 > 12.4  margin 12.400717
+PASS T = 1.144e+8: reserve 311.5112 - prefactor lg(2^20 (T+2)^10) 287.6951 > 23.81  margin 23.816082
+  with our 2^14 recount at T0: margin 29.816082 bits
+
+SUMMARY 26/26 PASS  (DRY, 0.0s)
+[capped_run] peak job memory 0.02 GB, peak single process 0.02 GB, CPUs [2], wall 0.0 min

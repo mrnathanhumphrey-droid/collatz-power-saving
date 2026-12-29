@@ -1,0 +1,186 @@
+﻿[capped_run] per-core load at launch: idlest [(11, 2)], busy>50%: 4/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [11], below-normal priority, 1 BLAS thread/process
+vr148 R106 D1 check  mode=DRY  dps=25  beta samples=5
+
+== Z1 Sec.10 tables recomputed at the upper band endpoint (dps 25)
+PASS U P2  got 0.28921184197628  Astra .2892118420
+PASS U Q2  got 0.33496716008234  Astra .3349671601
+PASS U V(1)  got 0.44301343705799  Astra .4430134371
+PASS U E  got -2.5970165173122  Astra -2.5970165173
+PASS U mu0  got -2.3320079906087  Astra -2.3320079906
+PASS U B0  got 0.15304881829932  Astra .1530488183
+PASS U Q  got 0.00059320710828642  Astra .0005932071
+PASS U B0-Q  got 0.15245561119103  Astra .1524556112
+PASS U Omega  got 0.0066462348779557  Astra .0066462349
+PASS U first b  got 0.14898647506779  Astra .14898647507
+PASS U first M1  got 0.027623071701925  Astra .02762307170
+PASS U first M2  got 0.053621949158061  Astra .05362194916
+PASS U dual b  got 0.1299997304557  Astra .12999973046
+PASS U dual M1  got 0.025528173501933  Astra .02552817350
+PASS U dual M2  got 0.047812683919056  Astra .04781268392
+PASS U J_1  got 0.1509900990099  Astra .150990099010
+PASS U J_2  got 0.31683168316832  Astra .316831683168
+PASS U I0  got 0.21773618512382  Astra .217736185124
+PASS U I_P  got 0.19773806184584  Astra .197738061846
+PASS U J0  got 1.2376237623762  Astra 1.237623762376
+PASS U combined  got 0.2837086581383  Astra .283708658138
+PASS U mean-zero scores  intS 0.0 0.0
+PASS U raw surplus > Astra floor (and within 1e-8)  got 0.000202932850709072
+PASS E P2  got 0.27835646594539  Astra .2783564659
+PASS E Q2  got 0.33462643292437  Astra .3346264329
+PASS E V(1)  got 0.4378106957809  Astra .4378106958
+PASS E E  got -2.3758149293194  Astra -2.3758149293
+PASS E mu0  got -1.9705824531649  Astra -1.9705824532
+PASS E B0  got 0.16029835742096  Astra .1602983574
+PASS E Q  got 0.00031106154211551  Astra .0003110615
+PASS E B0-Q  got 0.15998729587884  Astra .1599872959
+PASS E Omega  got 0.0069561629292593  Astra .0069561629
+PASS E first b  got 0.13630677506202  Astra .13630677506
+PASS E first M1  got 0.028404088338701  Astra .02840408834
+PASS E first M2  got 0.051180738575748  Astra .05118073858
+PASS E dual b  got 0.12305860800491  Astra .12305860800
+PASS E dual M1  got 0.026008115220211  Astra .02600811522
+PASS E dual M2  got 0.046505626097725  Astra .04650562610
+PASS E J_1  got 0.16580310880829  Astra .165803108808
+PASS E J_2  got 0.31865284974093  Astra .318652849741
+PASS E I0  got 0.2159778305063  Astra .215977830506
+PASS E I_P  got 0.19704371307629  Astra .197043713076
+PASS E J0  got 1.300518134715  Astra 1.300518134715
+PASS E combined  got 0.27075636764622  Astra .270756367646
+PASS E mean-zero scores  intS 0.0 0.0
+PASS E raw surplus > Astra floor (and within 1e-8)  got 0.000110869326580825
+PASS E+ P2  got 0.27835646594539  Astra .2783564659
+PASS E+ Q2  got 0.33462643292437  Astra .3346264329
+PASS E+ V(1)  got 0.4378106957809  Astra .4378106958
+PASS E+ E  got -2.3295442305031  Astra -2.3295442305
+PASS E+ mu0  got -1.9010415199118  Astra -1.9010415199
+PASS E+ B0  got 0.16291150211423  Astra .1629115021
+PASS E+ Q  got 0.00028247401769133  Astra .0002824740
+PASS E+ B0-Q  got 0.16262902809654  Astra .1626290281
+PASS E+ Omega  got 0.0069561629292593  Astra .0069561629
+PASS E+ first b  got 0.13630677506202  Astra .13630677506
+PASS E+ first M1  got 0.028404088338701  Astra .02840408834
+PASS E+ first M2  got 0.051180738575748  Astra .05118073858
+PASS E+ dual b  got 0.1235675932227  Astra .12356759322
+PASS E+ dual M1  got 0.026111534961732  Astra .02611153496
+PASS E+ dual M2  got 0.04670204627936  Astra .04670204628
+PASS E+ J_1  got 0.16580310880829  Astra .165803108808
+PASS E+ J_2  got 0.31865284974093  Astra .318652849741
+PASS E+ I0  got 0.2159778305063  Astra .215977830506
+PASS E+ I_P  got 0.19785023240565  Astra .197850232406
+PASS E+ J0  got 1.300518134715  Astra 1.300518134715
+PASS E+ combined  got 0.26810340969432  Astra .268103409694
+PASS E+ mean-zero scores  intS 0.0 0.0
+PASS E+ raw surplus > Astra floor (and within 1e-8)  got 0.000122095060789452
+PASS A P2  got 0.29831501318584  Astra .2983150132
+PASS A Q2  got 0.33557375901421  Astra .3355737590
+PASS A V(1)  got 0.44271238785369  Astra .4427123879
+PASS A E  got -2.7082735686797  Astra -2.7082735687
+PASS A mu0  got -2.5108270335969  Astra -2.5108270336
+PASS A B0  got 0.14903509305  Astra .1490350930
+PASS A Q  got 0.00082793738848895  Astra .0008279374
+PASS A B0-Q  got 0.14820715566151  Astra .1482071557
+PASS A Omega  got 0.0064856978036089  Astra .0064856978
+PASS A first b  got 0.15743960840497  Astra .15743960840
+PASS A first M1  got 0.026717210076569  Astra .02671721008
+PASS A first M2  got 0.055048733811279  Astra .05504873381
+PASS A dual b  got 0.13852127262557  Astra .13852127263
+PASS A dual M1  got 0.024037944393372  Astra .02403794439
+PASS A dual M2  got 0.048605920403949  Astra .04860592040
+PASS A J_1  got 0.14009661835749  Astra .140096618357
+PASS A J_2  got 0.31400966183575  Astra .314009661836
+PASS A I0  got 0.21696630792883  Astra .216966307929
+PASS A I_P  got 0.19336361838139  Astra .193363618381
+PASS A J0  got 1.1884057971014  Astra 1.188405797101
+PASS A combined  got 0.28793742692322  Astra .287937426923
+PASS A mean-zero scores  intS 0.0 0.0
+PASS A raw surplus > Astra floor (and within 1e-8)  got 8.21074653491775e-5
+PASS B P2  got 0.16397902166454  Astra .1639790217
+PASS B Q2  got 0.17074306440545  Astra .1707430644
+PASS B V(1)  got 0.54811468646865  Astra .5481146865
+PASS B E  got 0.37696122268574  Astra .3769612227
+PASS B mu0  got 1.1056780778945  Astra 1.1056780779
+PASS B B0  got 0.21481561241542  Astra .2148156124
+PASS B Q  got 2.3500061687382e-6  Astra .0000023500
+PASS B B0-Q  got 0.21481326240925  Astra .2148132624
+PASS B Omega  got 0.0  Astra 0
+PASS B cut 1  got -0.097475193794351  Astra -.09747519379435
+PASS B M1  got 0.0069842314156159  Astra .00698423141562
+PASS B cut 2  got -0.062870179195273  Astra -.06287017919527
+PASS B M2  got 0.018073411090113  Astra .01807341109011
+PASS B cut 3  got -0.022189475010096  Astra -.02218947501010
+PASS B M3  got 0.026179343483446  Astra .02617934348345
+PASS B J_1  got 0.16089108910891  Astra .160891089109
+PASS B J_2  got 0.43935643564356  Astra .439356435644
+PASS B J_3  got 0.63613861386139  Astra .636138613861
+PASS B I0  got 0.2049479439567  Astra .204947943957
+PASS B I_P  got 0.2049479439567  Astra .204947943957
+PASS B J0  got 4.9455445544554  Astra 4.945544554455
+PASS B combined  got 0.33323536969927  Astra .333235369699
+PASS B mean-zero scores  intS 0.0 0.0
+PASS B raw surplus > Astra floor (and within 1e-8)  got 6.60543601234168e-5
+PASS C P2  got 0.12819155639572  Astra .1281915564
+PASS C Q2  got 0.25319470699433  Astra .2531947070
+PASS C V(1)  got 0.55289969380549  Astra .5528996938
+PASS C E  got -0.34343011208748  Astra -.3434301121
+PASS C mu0  got 0.21816118709516  Astra .2181611871
+PASS C B0  got 0.23557798992359  Astra .2355779899
+PASS C Q  got 3.126024993534e-5  Astra .0000312602
+PASS C B0-Q  got 0.23554672967365  Astra .2355467297
+PASS C Omega  got 0.0  Astra 0
+PASS C cut 1  got -0.0805  Astra -.0805
+PASS C M1  got 0.0039648550724638  Astra .00396485507246
+PASS C cut 2  got -0.06325  Astra -.06325
+PASS C M2  got 0.010242210144928  Astra .01024221014493
+PASS C cut 3  got -0.04075  Astra -.04075
+PASS C M3  got 0.01702481884058  Astra .01702481884058
+PASS C cut 4  got -0.01425  Astra -.01425
+PASS C M4  got 0.021249456521739  Astra .02124945652174
+PASS C J_1  got 0.067391304347826  Astra .067391304348
+PASS C J_2  got 0.2  Astra .2
+PASS C J_3  got 0.3536231884058  Astra .353623188406
+PASS C J_4  got 0.4304347826087  Astra .430434782609
+PASS C I0  got 0.20992536231884  Astra .209925362319
+PASS C I_P  got 0.20992536231884  Astra .209925362319
+PASS C J0  got 4.2057971014493  Astra 4.205797101449
+PASS C combined  got 0.31696289855072  Astra .316962898551
+PASS C mean-zero scores  intS 0.0 0.0
+PASS C raw surplus > Astra floor (and within 1e-8)  got 0.000390065581108083
+
+== Z2 beta sweep (double precision, 5 points per band)
+PASS U surplus > 0 on band, min at upper endpoint  min 0.0002029329 at i=4 of 4; endpoint 0.0002029329; lower end 0.0045813966
+PASS E surplus > 0 on band, min at upper endpoint  min 0.0001108693 at i=4 of 4; endpoint 0.0001108693; lower end 0.0190427221
+PASS E+ surplus > 0 on band, min at upper endpoint  min 0.0001220951 at i=4 of 4; endpoint 0.0001220951; lower end 0.0220989397
+PASS A surplus > 0 on band, min at upper endpoint  min 0.0000821075 at i=4 of 4; endpoint 0.0000821075; lower end 0.0034997271
+PASS B surplus > 0 on band, min at upper endpoint  min 0.0000660544 at i=4 of 4; endpoint 0.0000660544; lower end 0.0714715608
+PASS C surplus > 0 on band, min at upper endpoint  min 0.0003900656 at i=4 of 4; endpoint 0.0003900656; lower end 0.0257015555
+
+== Z3 side conditions
+PASS Z3 max|P'| on [-1,1] <= .267 (critical values + endpoints)  values ['0.18935141', '0.24241717', '0.141', '0.267']
+PASS Z3 grid max|P'| <= .267
+PASS Z3 max|P| on [-1,1] <= .047 (= sum|c_k|)
+PASS Z3 four-row score monotonicity 2L - .267/(.63*.53) > 2.36  2.3702844
+PASS Z3 U zeta*n in [1,2.4], disjoint starts, shifts >= 0, support  zeta*n 1.414, start gap 0.157 D, min shift 3.852 D, support 0.359 <= R 0.3717 at band low end
+PASS Z3 U J0 > 1/2  1.2376238
+PASS Z3 E zeta*n in [1,2.4], disjoint starts, shifts >= 0, support  zeta*n 1.351, start gap 0.1685 D, min shift 3.86 D, support 0.3615 <= R 0.378 at band low end
+PASS Z3 E J0 > 1/2  1.3005181
+PASS Z3 E+ zeta*n in [1,2.4], disjoint starts, shifts >= 0, support  zeta*n 1.351, start gap 0.1685 D, min shift 3.86 D, support 0.3615 <= R 0.378 at band low end
+PASS Z3 E+ J0 > 1/2  1.3005181
+PASS Z3 A zeta*n in [1,2.4], disjoint starts, shifts >= 0, support  zeta*n 1.449, start gap 0.123 D, min shift 3.846 D, support 0.33 <= R 0.3339 at band low end
+PASS Z3 A J0 > 1/2  1.1884058
+PASS Z3 B zeta*n in [1,2.4], disjoint starts, shifts >= 0  zeta*n 1.515, start gap 0.217 D, min shift 3.922 D
+PASS Z3 B J0 > 1/2  4.9455446
+PASS Z3 C zeta*n in [1,2.4], disjoint starts, shifts >= 0  zeta*n 1.45817, start gap 0.708 D, min shift 1.904 D
+PASS Z3 C J0 > 1/2  4.2057971
+
+== Z4 explicit finite-error allowance (units of 1/D)
+  smoothing per point: |E lg|1+Z|| = 0.16404256, tail 0.10338258; A1 = 0.53485027
+PASS Z4 U allowance < 4000 (R106 Sec.8.6 claim) and raw - Cerr/Dmin > 0  A1 0.53 A2 48.2 A3 0.000 A4 182.7 A5 2.00 -> Cerr 233.4/D; tolerance raw*Dmin 20293; certified surplus 0.0002005986
+PASS Z4 E allowance < 4000 (R106 Sec.8.6 claim) and raw - Cerr/Dmin > 0  A1 0.53 A2 50.7 A3 0.000 A4 171.0 A5 2.00 -> Cerr 224.2/D; tolerance raw*Dmin 8870; certified surplus 0.00010806725
+PASS Z4 E+ allowance < 4000 (R106 Sec.8.6 claim) and raw - Cerr/Dmin > 0  A1 0.53 A2 51.1 A3 0.000 A4 170.0 A5 2.00 -> Cerr 223.6/D; tolerance raw*Dmin 9768; certified surplus 0.00011929944
+PASS Z4 A allowance < 4000 (R106 Sec.8.6 claim) and raw - Cerr/Dmin > 0  A1 0.53 A2 47.0 A3 0.000 A4 176.4 A5 2.00 -> Cerr 226.0/D; tolerance raw*Dmin 8211; certified surplus 7.9847209e-5
+PASS Z4 B allowance < 4000 (R106 Sec.8.6 claim) and raw - Cerr/Dmin > 0  A1 0.53 A2 131.8 A3 0.064 A4 1181.7 A5 2.81 -> Cerr 1316.8/D; tolerance raw*Dmin 6605; certified surplus 5.2885959e-5
+PASS Z4 C allowance < 4000 (R106 Sec.8.6 claim) and raw - Cerr/Dmin > 0  A1 0.53 A2 54.0 A3 0.060 A4 504.8 A5 3.17 -> Cerr 562.6/D; tolerance raw*Dmin 27305; certified surplus 0.00038202822
+
+SUMMARY 171/171 PASS  (DRY, 8.7s)
+[capped_run] peak job memory 0.03 GB, peak single process 0.03 GB, CPUs [11], wall 0.1 min

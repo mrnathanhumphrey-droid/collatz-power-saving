@@ -1,0 +1,36 @@
+﻿[capped_run] per-core load at launch: idlest [(12, 12)], busy>50%: 17/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [12], below-normal priority, 1 BLAS thread/process
+vr154 R109 Theorem 1 check  mode=FULL  ternary n <= 11
+
+== U1 scalar recursion (16) vs FFT
+PASS f_n(i) by (16) = phi_n(2^i) by FFT, n <= 11  max diff 3.6e-16
+
+== U2 half period and (17)
+PASS ord(2 mod 3^n) = 2*3^(n-1), 2^(3^(n-1)) = -1, f(i+3^(n-1)) = conj f(i)
+PASS J_3(n) = 2 sum_{i<3^(n-1)} |f_n(i)|^4  max diff 1.5e-15
+  J_3: 0.335027 0.186727 0.144228 0.109172 0.083120 0.063410 0.048683 0.037461 0.028764 0.022059 0.016914
+
+== U3 primitive-increment inequality (18)
+PASS J_3(n) <= J_3(k) D_3(n-k) for all 1<=k<=n<=11 (66 cases; k=n is an identity)  least relative slack over k<n 0.4214 at n=3 k=2
+
+== U4 rounding ledger arithmetic
+PASS |P/Q - p| < 1/(2Q)  0.415687 /Q
+PASS Q - P = 396286160
+PASS coefficient error pieces sum < 7.2 (units 1/Q)  7.0317
+PASS per-level increment < 16/Q (so e_n <= 16n/Q)  14.4457 /Q
+PASS 1-p < .37 (warm-up decay)  0.36907025
+PASS e_25 = 400/Q < 5e-7  3.72529e-7
+PASS (2*3^24)^(1/4) * 5e-7 < .000434  0.00043346599
+PASS 2*3^24 = 564859072962 primitive residues; 3^24 = 282429536481; 3^25 = 847288609443
+PASS 2*SUM/2^120 = .00059536993179429697807700846608  0.0005953699317942969780770085
+PASS (20): J_3(25) < (J_int^(1/4) + .000434)^4 < .000602015  0.000602014234836
+
+== U5 rate passage
+PASS b3 = 3^.00055 = 1.00060441934657135234  1.000604419346571352342
+PASS (b3-1) b3^24 > .00061324830  0.00061324830651676
+PASS surplus over (20) > .0000112333  1.123330652e-5
+PASS base: D_3(24) ~ 2.1312 < 2.2 < 4 (AUDIT_ASTRA_R109 §6); here D_3(11) = 2.075563 < 2.2
+PASS induction step reduces exactly to J_3(25) <= (b3-1) b3^24
+
+SUMMARY 19/19 PASS  (FULL, 1.2s)
+[capped_run] peak job memory 0.06 GB, peak single process 0.06 GB, CPUs [12], wall 0.0 min

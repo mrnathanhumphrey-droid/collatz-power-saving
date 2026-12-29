@@ -1,0 +1,41 @@
+﻿[capped_run] per-core load at launch: idlest [(6, 0)], busy>50%: 4/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [6], below-normal priority, 1 BLAS thread/process
+vr147 R110 check  mode=DRY
+
+== Y1 Sec.8.7 sweep (our implementation)
+PASS Y1.0 no rounding ambiguity in ceil(px), floor(px+.010X)  ambiguous 0
+PASS Y1.m minimum > 0 (dry subsample; Astra min 892.58 at 110014996)  min 892.820000 at 110006994
+PASS Y1.v minimum > 0 (dry subsample; Astra min 47657.132526 at 110000989)  min 47658.131320 at 110000980
+PASS Y1.lo minimum > 0 (dry subsample; Astra min 1341800.0 at 110000010)  min 1341800.000000 at 110000010
+PASS Y1.hi minimum > 0 (dry subsample; Astra min 2012593.0 at 110000999)  min 2012605.000000 at 110000980
+
+== Y2 Lemma 1: J > 2^q  <=>  A+P+E+q <= m  (D = floor(2^(m-A-P-E)))
+PASS Y2.1 rejection gate equivalence (random, with equality edges)  mismatches 0
+
+== Y3 Theorem 4: occupied indices of every short arc form h0 + k u0, k <= D_I
+PASS Y3.1 every short arc: consecutive progression of step u0, length <= D_I+1  boxes 1484 with-short-vectors 581 arcs 49665 wrapped 682 multi 11796 longest 21 bad 0
+PASS Y3.2 all short vectors collinear when W >= m  non-collinear 0
+
+== Y4 R110 Sec.13-15 margins at T0 = 114400000 (exact)
+PASS Y4 (c) conservative .218T-3m-.0065T-3 (N-R110-a; Astra text says >11e6) = 10995627  got 10995627.0000
+PASS Y4 (c) sharpened .218T-m-.0065T-d0-mIV-3 = 14563867  got 14563867.0000
+PASS Y4 (c) IV height slack 1.0401T-(T+.0065T+mIV) = 110740  got 110740.0000
+PASS Y4 (d) .084T-2m-2 = 809618  got 809618.000
+PASS Y4 (e) .00025697T-2000 = 27397.368  got 27397.36800000
+PASS Y4 (f) .00025697T-2034-L = 27361.783037499278  got 27361.7830374992
+PASS Y4 (f) independent l-3m-.0065T-2 = 928428  got 928428.0000
+PASS Y4 (g) .218T-l-m-.021LT-3 = 1859493.08  got 1859493.08826749
+PASS Y4 (g) .218T-3m-.021LT-3 = 7931513.08  got 7931513.08826749
+PASS Y4 (h) numerator .005T-L-4 = 571994.41  got 571994.415037499
+PASS Y4 (h) denominator case 1 = 187659  got 187659.000000000
+PASS Y4 (i) Lb-d0 = 32.387294394275  got 32.3872943942754
+PASS Y4 Sec.14.1 .026456971324T-2000-2d0 = 27397.5194656  got 27397.5194656000
+PASS Y4 Sec.14.2 tolerance .000256971324T-34-L = 29361.93450309927  got 29361.9345030992
+PASS Y4 (26) a_u slack .0065T-(1-p)(.0131T+32+L) > 190484  190484.17068
+PASS Y4 Q4 alpha_I,II (11.2) = 0.94880320309436920546  got 0.94880320309436
+PASS Y4 .0065+.021L < .04 (58)  0.0397842125151442
+PASS Y4 perturbation rate (h-1)(1+1/26)+1/26 < -.0135  -0.013507721
+PASS Y4 Q3 closure: archived c0 < 2000 < tolerance 29361
+
+SUMMARY 27/27 PASS  (DRY, 0.5s)
+[capped_run] peak job memory 0.02 GB, peak single process 0.02 GB, CPUs [6], wall 0.0 min

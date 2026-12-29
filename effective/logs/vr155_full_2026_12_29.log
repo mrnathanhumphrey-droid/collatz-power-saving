@@ -1,0 +1,31 @@
+﻿[capped_run] per-core load at launch: idlest [(8, 0)], busy>50%: 4/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [8], below-normal priority, 1 BLAS thread/process
+vr155 R109 Sec.4-8 check  mode=FULL  u <= 16  random 3000
+
+== T1 Lemma 2
+PASS A_I distinct for fixed (u,b), u <= 16
+PASS 0 <= A_I <= 2u 3^b
+PASS fibers mod 3^b have size <= 2u+1
+PASS retained counts and largest fibers equal Astra's table (u in [4, 5, 6, 8, 10, 12, 14, 16])  4:(8, 1) 5:(13, 2) 6:(19, 2) 8:(64, 2) 10:(196, 2) 12:(674, 2) 14:(1994, 2) 16:(7105, 2)
+PASS residue masses of 2^-u A_I dominated by nu_{3,b} pointwise (b <= 10)
+PASS (21): translated unit grid sum of |P_I|^4 <= D_3(b)  max ratio 0.356086
+PASS (22): translated grid sum of |P_I|^2 <= (2u+1) 3^b sum w^2  max ratio 0.333333
+PASS T2 example: A(011011) = 170, A(111001) = 89, both 8 mod 81  170 89
+
+== T3 Lemma 3
+PASS mixed injectivity on 3000 random progressions of length = capacity  collisions 0
+PASS capacity is exact: one more term collides in every instance  3000 of 3000
+
+== T4 smallest step (25)-(26), T5 D_I (27)
+PASS T4: smallest admissible multiplier t = 2^{(M-B)+} 3^{(s-C)+}; v2, v3 of u_I as (26) (3000 cases)  mismatches 0
+PASS T5: D_I by enumeration = floor(2^min(gates)) (3000 cases)  mismatches 0
+
+== T6 nested complete-grid bound (34)
+PASS T6: sum over 2^m grid |P_R0|^4 |P_S|^2 |P_V|^4 <= D2(m-a-d) 2^X_S min(D2(a), 2^{4X_V}) (120 cases)  max ratio 0.062779
+
+== T7 (35) <= (36)
+PASS T7: (35) <= (36) on 30000 random admissible cases  violations 0
+PASS kappa = .02502194515583468, kappa_d = .02502165390583468  0.02502194515583479 0.02502165390583479
+
+SUMMARY 15/15 PASS  (FULL, 5.4s)
+[capped_run] peak job memory 0.04 GB, peak single process 0.04 GB, CPUs [8], wall 0.1 min

@@ -55,3 +55,11 @@ The notes in `docs/notes/` were copied (not moved) from the private working fold
 - A search for currency and billing patterns: **no hits.** No spend figures appeared in these notes.
 
 **Re-run these checks on the whole tree before publishing.** LEAN_PORT_PLAN.md deliberately contains local source paths until the port is done.
+
+## 2026-12-29: the `effective/` bundle
+
+The audits, code and logs in `effective/` were copied from the private working folder and scrubbed by a script with literal and regular-expression replacements. The script asserts that no first name, machine path, private folder name or local tool name remains in the audits.
+- **Audits:** each reference to a round text's private path now reads "Astra round RNN text (not in this repository; available on request)". Lines and clauses recording workflow approvals ("<first name>'s go …", "at <first name>'s request", "<first name>'s ruling …") were removed or neutralised. Internal script paths now read `effective/code/`. The mathematics, verdicts and numbers are unchanged.
+- **Code:** byte-identical, except the first comment line of `vr145_run.py` and `vr146_run.py`, which named a local tool. `vr139_r104_check.py` keeps an internal folder name in its first comment line, so that it stays byte-identical to its audited hash; that folder name is not personal information.
+- **Logs:** byte-identical. `effective/.gitattributes` stores code and logs byte-for-byte (`-text`), so the hashes in `effective/VERIFICATION.md` match the repository.
+- **Not published:** the round texts themselves, and the compiled `.exe` files.

@@ -1,0 +1,96 @@
+﻿[capped_run] per-core load at launch: idlest [(6, 0)], busy>50%: 3/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [6], below-normal priority, 1 BLAS thread/process
+vr144 R109 check  mode=FULL
+
+== W1 constants, kappa, alpha (Sec.8, 15, 20)
+PASS W1.1 h  got 0.949955527188331 want 0.949955527188331 diff 0.00e+00
+PASS W1.2 z  got 0.773583951828313 want 0.773583951828313 diff 0.00e+00
+PASS W1.3 kappa (37)  got 0.0250219451558347 want 0.0250219451558347 diff 3.47e-18
+PASS W1.4 kappa_d  got 0.0250216539058347 want 0.0250216539058347 diff 3.47e-18
+PASS W1.5 kappa_B (44)  got 0.147284700990045 want 0.147284700990045 diff 0.00e+00
+PASS W1.6 ternary charge  got 0.000137822593573647 want 0.000137822593573647 diff -3.79e-19
+PASS W1.7 binary charge  got 6.43438461538462e-08 want 6.4343846154e-08 diff -1.54e-19
+PASS W1.8 alpha_0(1/26)  got 0.948168626709917 want 0.948168626709917 diff 0.00e+00
+PASS W1.9 alpha_new (73)  got 0.948803221734369 want 0.948803221734369 diff 1.11e-16
+PASS W1.10 alpha_new <= .948803222 and reserve >= .000006178
+PASS W1.11 alpha_ord example < .948798611 (not used by (76))  0.948798610333
+PASS W1.12 H2(.63241) < .948803641  0.94880364082785
+PASS W1.13 deviation losses > .00127245 and > .00126173
+PASS W1.14 h - .94880938 > .00114614
+PASS W1.15 Sec.15 coefficient .042L+.0131(1-p)  got 0.0714032452585025 want 0.0714032452585025 diff 1.39e-17
+PASS W1.16 (71) a_u+a_l+a_x*+3 < .072T at T>=1.1e8
+
+== W2 layout parameters (Sec.19.1)
+PASS W2.16 table at T=110000000  all 13 entries match
+PASS W2 T=110000000: block B' length > m, u <= Lb+1 < m, Lb-d0 in [32,32+L)
+PASS W2.18 table at T=114400000  all 13 entries match
+PASS W2 T=114400000: block B' length > m, u <= Lb+1 < m, Lb-d0 in [32,32+L)
+
+== W3 geometric surpluses (leading coefficients) and final margins
+PASS W3 left common coefficient 0.09611538 >= stated 0.09611538
+PASS W3 right common coefficient 0.00707692 >= stated 0.00707692
+PASS W3 L0 indep coefficient 0.00811538 >= stated 0.00811538
+PASS W3 A' indep B'<=B1 coefficient 0.01625425 >= stated 0.01625424
+PASS W3 A' indep B'>B1 coefficient 0.06933117 >= stated 0.06933117
+PASS W3 13.3 v case 1 coefficient 0.00164038 >= stated 0.00164038
+PASS W3 13.3 v case 2 coefficient 0.00741716 >= stated 0.00741716
+PASS W3 13.3 u case 2 coefficient 0.00500000 >= stated 0.00500000
+PASS W3 B' > m slack coefficient 0.00207692 >= stated 0.00207000
+PASS W3.(12) weak tangents  got 0.026456971324 want 0.026456971324 diff 0.00e+00
+PASS W3.(12) R107 tangents  got 0.026705957806 want 0.026705957806 diff 0.00e+00
+PASS W3 gate margin .02645697-2*.0131  got 0.00025697 want 0.00025697 diff 0.00e+00
+PASS W3 Sec.13.1 margin with N-R109-a (-2000) > 0 on [1.1e8,1.144e15]  least 26231.1 bits at T=110000000
+PASS W3 margins at 1.1e8 > 172.17, 12.40, 547.35  172.173, 12.4007, 547.351
+PASS W3 margins at 1.144e8 > 198.45, 23.81, 572.52  198.451, 23.8160, 572.521
+PASS W3 least margin on [1.144e8,1.144e15] is at the threshold (monotone)  least 23.81608
+PASS W3 (75) ratio sum < 1 at 1.144e8 (C=1)  6.7709e-08
+PASS W3 exponent .94880938 variant: least margin > 21.52  21.52808
+
+== W4 Theorem 1 numerics
+PASS W4.1 normalized (19)  got 0.000595369931794297 want 0.000595369931794297 diff 0.00e+00
+PASS W4.2 normalized level 24  got 0.000727487101213408 want 0.000727487101213408 diff -3.25e-19
+PASS W4.3 fourth-root perturbation < .000434  0.0004334659
+PASS W4.4 (20) J3(25) < .000602015  0.000602006025
+PASS W4.5 b3  got 1.00060441934657 want 1.00060441934657 diff 0.00e+00
+PASS W4.6 (b3-1)b3^24 > .00061324830  0.000613248306
+PASS W4.7 surplus > .0000112333  0.0000112333
+PASS W4.8 base: 3*3^(.0019321*24) < 4
+PASS W4.9 recursion D(n)<=D(n-1)+J*D(n-25) stays below 4 b3^n  n<3000
+PASS W4.10 e_25 <= 16n/Q < 5e-7  3.7253e-07
+PASS W4.11 per-level increment * 25 + .37^41*25 <= 16*25/Q  3.3634e-07
+PASS W4.12 |P/Q - p| < 1/(2Q)  0.415687
+PASS W4.13 Q-P = 396286160
+PASS W4.14 3^25 = 847288609443, half period 282429536481, primitives 564859072962
+PASS W4.15 128-bit headroom: 2*Q^4 < 2^128
+
+== W6 exact D3(n), J3(n) by residue-space iteration + FFT
+PASS W6.0 truncation tail (1-p)^80 < 1e-30  2.3e-35
+PASS W6.1 (14) D3(n) = D3(n-1)+J3(n)
+PASS W6.2 (18) J3(n) <= J3(k) D3(n-k) for all k<=n  max ratio 1.0000
+PASS W6.3 (17) J3(n) = 2 sum_{i<3^(n-1)} |f_n(i)|^4
+PASS W6.4 (16) recursion with lower index i-1 on random points  bad 0
+PASS W6.5 D3(n) <= 3*3^(.0019321 n) (old (6)) for n<=14
+PASS W6.6 D3(n) <= 4*3^(.00055 n) (13) for n<=14
+   J3(n): 1:0.335027, 2:0.186727, 3:0.144228, 4:0.109172, 5:0.0831199, 6:0.0634103, 7:0.0486832, 8:0.0374608, 9:0.0287636, 10:0.0220592, 11:0.0169136, 12:0.0129788, 13:0.00997411, 14:0.00768142
+   J3 ratio last levels: 0.7667, 0.7674, 0.7685, 0.7701   (R109: J3(25)/J3(24) = 0.8184)
+
+== W7 fixed-point port (Sec.3.5 arithmetic, no chunking) vs W6
+PASS W7.1 table witness sums (8)  near-half rechecks 38
+PASS W7.2 every fixed-point value within e_n = 16n/Q of the exact f_n(i), n<=13  max err*Q/n = 2.021 (bound 16)
+PASS W7.3 exact J3(n)^(1/4) <= fixed J^(1/4) + perturbation (the (20) step), n<=13
+   fixed/exact J3: 10:0.0221/0.0221, 11:0.0169/0.0169, 12:0.013/0.013, 13:0.00997/0.00997
+
+== W8 Lemma 2: retained prefix words, fibers of (s_u, A mod 3^s_u)
+PASS W8.1 A_I injective, A_I <= 2u 3^b, fiber <= 2u+1
+PASS W8.2 fiber table matches Sec.4 table  4:8/1; 5:13/2; 6:19/2; 8:64/2; 10:196/2; 12:674/2; 14:1994/2; 16:7105/2
+PASS W8.3 011011 -> 170, 111001 -> 89, both 8 mod 81
+
+== W9 Lemma 3: mixed binary-ternary progression injectivity
+PASS W9.1 injective on every interval of length 3^(b-t)+ 2^d  violations 0
+PASS W9.2 capacity is sharp (next index always collides)  sharp in 2991 cases
+
+== W10 Sec.8: (35) <= (36) on random admissible data
+PASS W10.1 (35) <= (36)  max lhs-rhs -4.949e-01
+
+SUMMARY 69/69 PASS  (FULL, 6.7s)
+[capped_run] peak job memory 0.41 GB, peak single process 0.41 GB, CPUs [6], wall 0.1 min

@@ -1,0 +1,12 @@
+﻿[capped_run] per-core load at launch: idlest [(5, 0)], busy>50%: 4/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [5], below-normal priority, 1 BLAS thread/process
+gcc vr146_j2cert.exe rc 0 
+gcc vr146_j2cert_ld.exe rc 0 
+PASS A1 Part A (double) J2(w), D2(w) = direct enumeration+FFT, w=2..20  max rel 4.18e-15 []
+PASS A2 double vs long double agree, w<=20  max rel 5.12e-15
+PASS B1 Part B exact = Python exact convolution (sumA, sumA2, maxB, all B_x, S, U)  w4:ok w6:ok w8:ok w9:ok
+PASS B2 Part B (nS-(n/2)U)/Q^4 = float FFT primitive 4th moment  w12 5.947112957e-05/5.947112957e-05 w16 1.909696731e-05/1.909696731e-05 w20 6.955530487e-06/6.955530487e-06
+B check omega^(2^27) = 1, omega^(2^26) = 18446744069414584320 (want 1, 18446744069414584320)
+
+SUMMARY 4/4 PASS (DRY, 1.3s)
+[capped_run] peak job memory 0.11 GB, peak single process 0.11 GB, CPUs [5], wall 0.0 min

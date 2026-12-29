@@ -1,0 +1,300 @@
+﻿[capped_run] per-core load at launch: idlest [(6, 0)], busy>50%: 2/32
+[capped_run] job memory cap 2.0 GB, pinned to 1 CPU(s) [6], below-normal priority, 1 BLAS thread/process
+vr141 R106 check  mode=DRY
+
+== Z1 Chebyshev polynomial (26), |P'|, Phi, H2 Taylor
+PASS Z1.1 (26) power form from T1,T3,T5,T7  [ 0.     0.141  0.    -1.096  0.     1.92   0.    -0.96 ]
+PASS Z1.2 max|P'| on [-1,1] = .267 (at endpoints)  max 0.267000000
+PASS Z1.3 interior critical P' values  [0.242417, -0.189351]
+PASS Z1.4 Phi' = P
+PASS Z1.5 Omega coefficient sum k c_k^2 = .003099
+PASS Z1.6 h = H2(p)  got 0.9499555271883 want 0.9499555271883 diff -1.11e-16
+PASS Z1.7 H2(p+w) <= h - z w - (2/ln2) w^2 on grid
+
+== Z2 template tables at band top (Â§10.2-10.5) and band sweep (Â§10.6)
+PASS Z2.U P2  got 0.2892118419763 want 0.289211842 diff -2.37e-11
+PASS Z2.U Q2  got 0.3349671600823 want 0.3349671601 diff -1.77e-11
+PASS Z2.U V(1)  got 0.443013437058 want 0.4430134371 diff -4.20e-11
+PASS Z2.U E(beta_top)  got -2.597016517312 want -2.5970165173 diff -1.22e-11
+PASS Z2.U mu0  got -2.332007990609 want -2.3320079906 diff -8.68e-12
+PASS Z2.U B0  got 0.1530488182993 want 0.1530488183 diff -6.84e-13
+PASS Z2.U Q  got 0.0005932071082864 want 0.0005932071 diff 8.29e-12
+PASS Z2.U Omega  got 0.006646234877956 want 0.0066462349 diff -2.20e-11
+PASS Z2.U I0  got 0.2177361851238 want 0.217736185124 diff -1.78e-13
+PASS Z2.U IP  got 0.1977380618458 want 0.197738061846 diff -1.58e-13
+PASS Z2.U J0  got 1.237623762376 want 1.237623762376 diff 2.38e-13
+PASS Z2.U J0 (north-west transport, independent)  got 1.237623762376 want 1.237623762376 diff 2.37e-13
+PASS Z2.U combined assignment  got 0.2837086581383 want 0.283708658138 diff 2.97e-13
+PASS Z2.U raw surplus > 0.00020293  surplus 0.0002029329
+PASS Z2.U certified = raw - 4000/Dmin > 0.00016293  0.0001629329
+PASS Z2.U I0 by discretized sort (independent)  got 0.217736184907 want 0.2177361851238 diff -2.17e-10
+PASS Z2.U IP by discretized sort (independent)  got 0.1977380616566 want 0.1977380618458 diff -1.89e-10
+PASS Z2.U dual score has mean zero  -6.94e-18
+PASS Z2.U omega <= zeta n <= 3 omega for omega in [.8,1]  zeta n = 1.414000
+PASS Z2.U band sweep: min surplus at top, > 4000/Dmin  min 0.0002029329 at beta 0.6305
+PASS Z2.U supports inside [-R,R], R=.63 beta, whole band
+PASS Z2.U scores increasing (2L - .267/R > 2.36), whole band
+PASS Z2.E P2  got 0.2783564659454 want 0.2783564659 diff 4.54e-11
+PASS Z2.E Q2  got 0.3346264329244 want 0.3346264329 diff 2.44e-11
+PASS Z2.E V(1)  got 0.4378106957809 want 0.4378106958 diff -1.91e-11
+PASS Z2.E E(beta_top)  got -2.375814929319 want -2.3758149293 diff -1.94e-11
+PASS Z2.E mu0  got -1.970582453165 want -1.9705824532 diff 3.51e-11
+PASS Z2.E B0  got 0.160298357421 want 0.1602983574 diff 2.10e-11
+PASS Z2.E Q  got 0.0003110615421155 want 0.0003110615 diff 4.21e-11
+PASS Z2.E Omega  got 0.006956162929259 want 0.0069561629 diff 2.93e-11
+PASS Z2.E I0  got 0.2159778305063 want 0.215977830506 diff 3.01e-13
+PASS Z2.E IP  got 0.1970437130763 want 0.197043713076 diff 2.94e-13
+PASS Z2.E J0  got 1.300518134715 want 1.300518134715 diff 2.58e-14
+PASS Z2.E J0 (north-west transport, independent)  got 1.300518134715 want 1.300518134715 diff 2.58e-14
+PASS Z2.E combined assignment  got 0.2707563676462 want 0.270756367646 diff 2.20e-13
+PASS Z2.E raw surplus > 0.00011086  surplus 0.0001108693
+PASS Z2.E certified = raw - 4000/Dmin > 0.00006086  0.0000608693
+PASS Z2.E I0 by discretized sort (independent)  got 0.2159778302742 want 0.2159778305063 diff -2.32e-10
+PASS Z2.E IP by discretized sort (independent)  got 0.1970437128477 want 0.1970437130763 diff -2.29e-10
+PASS Z2.E dual score has mean zero  -6.94e-18
+PASS Z2.E omega <= zeta n <= 3 omega for omega in [.8,1]  zeta n = 1.351000
+PASS Z2.E band sweep: min surplus at top, > 4000/Dmin  min 0.0001108693 at beta 0.8100
+PASS Z2.E supports inside [-R,R], R=.63 beta, whole band
+PASS Z2.E scores increasing (2L - .267/R > 2.36), whole band
+PASS Z2.E+ P2  got 0.2783564659454 want 0.2783564659 diff 4.54e-11
+PASS Z2.E+ Q2  got 0.3346264329244 want 0.3346264329 diff 2.44e-11
+PASS Z2.E+ V(1)  got 0.4378106957809 want 0.4378106958 diff -1.91e-11
+PASS Z2.E+ E(beta_top)  got -2.329544230503 want -2.3295442305 diff -3.08e-12
+PASS Z2.E+ mu0  got -1.901041519912 want -1.9010415199 diff -1.18e-11
+PASS Z2.E+ B0  got 0.1629115021142 want 0.1629115021 diff 1.42e-11
+PASS Z2.E+ Q  got 0.0002824740176913 want 0.000282474 diff 1.77e-11
+PASS Z2.E+ Omega  got 0.006956162929259 want 0.0069561629 diff 2.93e-11
+PASS Z2.E+ I0  got 0.2159778305063 want 0.215977830506 diff 3.01e-13
+PASS Z2.E+ IP  got 0.1978502324056 want 0.197850232406 diff -3.53e-13
+PASS Z2.E+ J0  got 1.300518134715 want 1.300518134715 diff 2.58e-14
+PASS Z2.E+ J0 (north-west transport, independent)  got 1.300518134715 want 1.300518134715 diff 2.58e-14
+PASS Z2.E+ combined assignment  got 0.2681034096943 want 0.268103409694 diff 3.16e-13
+PASS Z2.E+ raw surplus > 0.00012209  surplus 0.0001220951
+PASS Z2.E+ certified = raw - 4000/Dmin > 0.00007209  0.0000720951
+PASS Z2.E+ I0 by discretized sort (independent)  got 0.2159778302742 want 0.2159778305063 diff -2.32e-10
+PASS Z2.E+ IP by discretized sort (independent)  got 0.197850232273 want 0.1978502324056 diff -1.33e-10
+PASS Z2.E+ dual score has mean zero  -6.94e-18
+PASS Z2.E+ omega <= zeta n <= 3 omega for omega in [.8,1]  zeta n = 1.351000
+PASS Z2.E+ band sweep: min surplus at top, > 4000/Dmin  min 0.0001220951 at beta 0.8500
+PASS Z2.E+ supports inside [-R,R], R=.63 beta, whole band
+PASS Z2.E+ scores increasing (2L - .267/R > 2.36), whole band
+PASS Z2.A P2  got 0.2983150131858 want 0.2983150132 diff -1.42e-11
+PASS Z2.A Q2  got 0.3355737590142 want 0.335573759 diff 1.42e-11
+PASS Z2.A V(1)  got 0.4427123878537 want 0.4427123879 diff -4.63e-11
+PASS Z2.A E(beta_top)  got -2.70827356868 want -2.7082735687 diff 2.03e-11
+PASS Z2.A mu0  got -2.510827033597 want -2.5108270336 diff 3.14e-12
+PASS Z2.A B0  got 0.14903509305 want 0.149035093 diff 5.00e-11
+PASS Z2.A Q  got 0.0008279373884889 want 0.0008279374 diff -1.15e-11
+PASS Z2.A Omega  got 0.006485697803609 want 0.0064856978 diff 3.61e-12
+PASS Z2.A I0  got 0.2169663079288 want 0.216966307929 diff -1.68e-13
+PASS Z2.A IP  got 0.1933636183814 want 0.193363618381 diff 3.86e-13
+PASS Z2.A J0  got 1.188405797101 want 1.188405797101 diff 4.49e-13
+PASS Z2.A J0 (north-west transport, independent)  got 1.188405797101 want 1.188405797101 diff 4.49e-13
+PASS Z2.A combined assignment  got 0.2879374269232 want 0.287937426923 diff 2.25e-13
+PASS Z2.A raw surplus > 0.00008210  surplus 0.0000821075
+PASS Z2.A certified = raw - 4000/Dmin > 0.00004210  0.0000421075
+PASS Z2.A I0 by discretized sort (independent)  got 0.2169663077512 want 0.2169663079288 diff -1.78e-10
+PASS Z2.A IP by discretized sort (independent)  got 0.1933636181111 want 0.1933636183814 diff -2.70e-10
+PASS Z2.A dual score has mean zero  0.00e+00
+PASS Z2.A omega <= zeta n <= 3 omega for omega in [.8,1]  zeta n = 1.449000
+PASS Z2.A band sweep: min surplus at top, > 4000/Dmin  min 0.0000821075 at beta 0.5570
+PASS Z2.A supports inside [-R,R], R=.63 beta, whole band
+PASS Z2.A scores increasing (2L - .267/R > 2.36), whole band
+PASS Z2.B P2  got 0.1639790216645 want 0.1639790217 diff -3.55e-11
+PASS Z2.B Q2  got 0.1707430644055 want 0.1707430644 diff 5.45e-12
+PASS Z2.B V(1)  got 0.5481146864686 want 0.5481146865 diff -3.14e-11
+PASS Z2.B E(beta_top)  got 0.3769612226857 want 0.3769612227 diff -1.43e-11
+PASS Z2.B mu0  got 1.105678077895 want 1.1056780779 diff -5.46e-12
+PASS Z2.B B0  got 0.2148156124154 want 0.2148156124 diff 1.54e-11
+PASS Z2.B Q  got 2.350006168738e-06 want 2.35e-06 diff 6.17e-12
+PASS Z2.B Omega  got 0 want 0 diff 0.00e+00
+PASS Z2.B I0  got 0.2049479439567 want 0.204947943957 diff -3.00e-13
+PASS Z2.B IP  got 0.2049479439567 want 0.204947943957 diff -3.00e-13
+PASS Z2.B J0  got 4.945544554455 want 4.945544554455 diff 4.45e-13
+PASS Z2.B J0 (north-west transport, independent)  got 4.945544554455 want 4.945544554455 diff 4.45e-13
+PASS Z2.B combined assignment  got 0.3332353696993 want 0.333235369699 diff 2.74e-13
+PASS Z2.B raw surplus > 0.00006605  surplus 0.0000660544
+PASS Z2.B certified = raw - 4000/Dmin > 0.00002605  0.0000260544
+PASS Z2.B I0 by discretized sort (independent)  got 0.2049479436185 want 0.2049479439567 diff -3.38e-10
+PASS Z2.B omega <= zeta n <= 3 omega for omega in [.8,1]  zeta n = 1.515000
+PASS Z2.B band sweep: min surplus at top, > 4000/Dmin  min 0.0000660544 at beta 3.4220
+PASS Z2.C P2  got 0.1281915563957 want 0.1281915564 diff -4.28e-12
+PASS Z2.C Q2  got 0.2531947069943 want 0.253194707 diff -5.67e-12
+PASS Z2.C V(1)  got 0.5528996938055 want 0.5528996938 diff 5.49e-12
+PASS Z2.C E(beta_top)  got -0.3434301120875 want -0.3434301121 diff 1.25e-11
+PASS Z2.C mu0  got 0.2181611870952 want 0.2181611871 diff -4.84e-12
+PASS Z2.C B0  got 0.2355779899236 want 0.2355779899 diff 2.36e-11
+PASS Z2.C Q  got 3.126024993534e-05 want 3.12602e-05 diff 4.99e-11
+PASS Z2.C Omega  got 0 want 0 diff 0.00e+00
+PASS Z2.C I0  got 0.2099253623188 want 0.209925362319 diff -1.59e-13
+PASS Z2.C IP  got 0.2099253623188 want 0.209925362319 diff -1.59e-13
+PASS Z2.C J0  got 4.205797101449 want 4.205797101449 diff 2.74e-13
+PASS Z2.C J0 (north-west transport, independent)  got 4.205797101449 want 4.205797101449 diff 2.76e-13
+PASS Z2.C combined assignment  got 0.3169628985507 want 0.316962898551 diff -2.75e-13
+PASS Z2.C raw surplus > 0.00039006  surplus 0.0003900656
+PASS Z2.C certified = raw - 4000/Dmin > 0.00033291  0.0003329227
+PASS Z2.C I0 by discretized sort (independent)  got 0.209925361804 want 0.2099253623188 diff -5.15e-10
+PASS Z2.C omega <= zeta n <= 3 omega for omega in [.8,1]  zeta n = 1.458166
+PASS Z2.C band sweep: min surplus at top, > 4000/Dmin  min 0.0003900656 at beta 1.5000
+PASS Z2.U first cut b  got 0.1489864750678 want 0.14898647507 diff -2.21e-12
+PASS Z2.U first M1  got 0.02762307170192 want 0.0276230717 diff 1.92e-12
+PASS Z2.U first M2  got 0.05362194915806 want 0.05362194916 diff -1.94e-12
+PASS Z2.U dual cut b  got 0.1299997304557 want 0.12999973046 diff -4.30e-12
+PASS Z2.U dual M1  got 0.02552817350193 want 0.0255281735 diff 1.93e-12
+PASS Z2.U dual M2  got 0.04781268391906 want 0.04781268392 diff -9.44e-13
+PASS Z2.U dual cut list symmetric (-b,0,b), contributions (M1,M2,M1)  k1+k3 0.00e+00  M1-M3 0.00e+00  k2 -6.04e-17
+PASS Z2.U first/central dual cut lengths  [0.0057545027, 0.02839393346, 0.02685156384] [0.05488732596, 0.074, 0.07311267404]
+PASS Z2.E first cut b  got 0.136306775062 want 0.13630677506 diff 2.02e-12
+PASS Z2.E first M1  got 0.0284040883387 want 0.02840408834 diff -1.30e-12
+PASS Z2.E first M2  got 0.05118073857575 want 0.05118073858 diff -4.25e-12
+PASS Z2.E dual cut b  got 0.1230586080049 want 0.123058608 diff 4.91e-12
+PASS Z2.E dual M1  got 0.02600811522021 want 0.02600811522 diff 2.11e-13
+PASS Z2.E dual M2  got 0.04650562609773 want 0.0465056261 diff -2.27e-12
+PASS Z2.E dual cut list symmetric (-b,0,b), contributions (M1,M2,M1)  k1+k3 -2.78e-17  M1-M3 0.00e+00  k2 -7.63e-17
+PASS Z2.E first/central dual cut lengths  [0.02427523193, 0.02768574931, 0.01203901876] [0.06929606836, 0.07, 0.05370393164]
+PASS Z2.E+ first cut b  got 0.136306775062 want 0.13630677506 diff 2.02e-12
+PASS Z2.E+ first M1  got 0.0284040883387 want 0.02840408834 diff -1.30e-12
+PASS Z2.E+ first M2  got 0.05118073857575 want 0.05118073858 diff -4.25e-12
+PASS Z2.E+ dual cut b  got 0.1235675932227 want 0.12356759322 diff 2.70e-12
+PASS Z2.E+ dual M1  got 0.02611153496173 want 0.02611153496 diff 1.73e-12
+PASS Z2.E+ dual M2  got 0.04670204627936 want 0.04670204628 diff -6.40e-13
+PASS Z2.E+ dual cut list symmetric (-b,0,b), contributions (M1,M2,M1)  k1+k3 0.00e+00  M1-M3 0.00e+00  k2 -8.50e-17
+PASS Z2.E+ first/central dual cut lengths  [0.02439152774, 0.02767171825, 0.01193675401] [0.06925071476, 0.07, 0.05374928524]
+PASS Z2.A first cut b  got 0.157439608405 want 0.1574396084 diff 4.97e-12
+PASS Z2.A first M1  got 0.02671721007657 want 0.02671721008 diff -3.43e-12
+PASS Z2.A first M2  got 0.05504873381128 want 0.05504873381 diff 1.28e-12
+PASS Z2.A dual cut b  got 0.1385212726256 want 0.13852127263 diff -4.43e-12
+PASS Z2.A dual M1  got 0.02403794439337 want 0.02403794439 diff 3.37e-12
+PASS Z2.A dual M2  got 0.04860592040395 want 0.0486059204 diff 3.95e-12
+PASS Z2.A dual cut list symmetric (-b,0,b), contributions (M1,M2,M1)  k1+k3 0.00e+00  M1-M3 0.00e+00  k2 -1.00e-16
+PASS Z2.A first/central dual cut lengths  [0.0191395387, 0.02799979406, 0.01086066723] [0.07324194202, 0.077, 0.05675805798]
+PASS Z2.B negative cuts
+PASS Z2.B boundary integrals
+PASS Z2.C negative cuts exact
+PASS Z2.C boundary integrals
+PASS Z2.U J_k list
+PASS Z2.E J_k list
+PASS Z2.A J_k list
+PASS Z2.B J_k list
+PASS Z2.C J_k list
+PASS Z2.mono Â§10.6: 2(.63)(.53)(.25-.09)/ln2 > 1.5(.267)(.36)  0.154149 vs 0.144180
+PASS Z2.fin potential bound lg34 + 2/(.38 ln2) < 13  12.6806
+PASS Z2.fin diameter < 34 at B beta=13 and C beta=4.21
+PASS Z2.fin allowance total 3474 < 4000
+PASS Z2.fin Laplace lg 9 < 4
+PASS Z2.fin j0(r0-1) <= 36 all templates
+
+== Z3 Theorems 6, 7, 8 (exact integer roundings, Decimal)
+PASS Z3.6a m/D < .03847  0.038461538
+PASS Z3.6b (K-x-g)/D < .0843  0.083866000
+PASS Z3.6c beta lower > .59  0.599446309
+PASS Z3.6d beta upper < .6305 (Astra <.630421)  0.630415100
+PASS Z3.6e D >= 1e8  110000000
+PASS Z3.6f inclusion 2m + .00035T < .084T  0.077273077
+PASS Z3.6g N-R105-a asymptote p(.9659)+.021 = .630415048974
+PASS Z3.7a (39) m/D < .049185 < .0494  0.049183553
+PASS Z3.7b (39) beta < .81, > .60  0.809462916 0.653204010
+PASS Z3.7c (39) D > 8e7  86020000
+PASS Z3.7d (40) m/D < .045773 < .04705, beta < .85, D > 8e7  0.045771812 0.849664430 81950000
+PASS Z3.8a m/D < .041  0.040000008
+PASS Z3.8b .60 < beta < .66 (inside E band)  0.653204010 0.658321436
+
+== Z4 exact reach (Lemmas 1, 2), covering (Lemma 3), identity (45)
+PASS Z4.1 Lemma 1 exact left set = brute force (150 cases, 68 nonempty)  mismatches 0
+PASS Z4.2 Lemma 1 (3): 0 <= e_L - eps < tau-1+L  violations 0
+PASS Z4.3 Lemma 2 exact right suffix = brute force (150 cases, 17 nonempty)  mismatches 0
+PASS Z4.4 Lemma 2 (13): 0 <= theta_R < tau+L-1 when c <= T  violations 0
+PASS Z4.5 Lemma 3 cover <=> gate (15) and (16) (43 covering cases)  mismatches 0
+PASS Z4.6 identity (45) on 2000 random instances
+
+== Z5 Theorem 10
+PASS Z5.1 t endpoint .084-1/26  got 0.04553846153846 want 0.04553846153846 diff 5.41e-16
+PASS Z5.2 u_min > .00454957  0.0045495744
+PASS Z5.3 regime: u_min <= z t/(2c*)  0.004550 vs 0.006105
+PASS Z5.4 saving c* u^2/t > .0013114  0.0013114983
+PASS Z5.5 other regime z^2 t/(4c*) > .0023  0.002361
+PASS Z5.6 grid over (r,t): min saving >= .00130 (incl. dropped 1/(1-t) term)  0.0013740714
+PASS Z5.7 closed-form min over v matches numeric
+PASS Z5.8 h - .0013 < .948656  0.9486555271883305
+PASS Z5.9 discard reserve at 1.1e8 > 16000 bits  16843.87
+
+== Z6 Theorem 11
+PASS Z6.C E  got -0.3493485968061 want -0.349348596806 diff -6.32e-14
+PASS Z6.C mu0  got 0.210497402096 want 0.210497402096 diff -4.03e-14
+PASS Z6.C B0  got 0.2353059538792 want 0.235305953879 diff 2.22e-13
+PASS Z6.C Q  got 3.160558359744e-05 want 3.1605584e-05 diff -4.03e-13
+PASS Z6.C k  got 0.02560750806403 want 0.025607508064 diff 2.64e-14
+PASS Z6.C f  got 0.01838619078997 want 0.01838619079 diff -2.90e-14
+PASS Z6.C f' formula  got 0.03739705172624 want 0.037397051726 diff 2.45e-13
+PASS Z6.C f' numeric (independent)  got 0.03739705172964 want 0.03739705172624 diff 3.40e-12
+PASS Z6.C intercept  got -0.008464892349473 want -0.00846489235 diff 5.27e-13
+PASS Z6.B E  got -0.09269208947714 want -0.092692089477 diff -1.43e-13
+PASS Z6.B mu0  got 0.5435880008377 want 0.543588000838 diff -2.56e-13
+PASS Z6.B B0  got 0.1988645351987 want 0.198864535199 diff -2.57e-13
+PASS Z6.B Q  got 5.152859796527e-06 want 5.15286e-06 diff -2.03e-13
+PASS Z6.B k  got 0.02917926602097 want 0.029179266021 diff -3.30e-14
+PASS Z6.B f  got 0.007995118889745 want 0.00799511889 diff -2.55e-13
+PASS Z6.B f' formula  got 0.03739543981684 want 0.037395439817 diff -1.63e-13
+PASS Z6.B f' numeric (independent)  got 0.03739543981505 want 0.03739543981684 diff -1.79e-12
+PASS Z6.B intercept  got -0.002251231620068 want -0.00225123162 diff -6.84e-14
+PASS Z6.1 f3(t) >= .0373954 t - .0084650 on t in [.2544,1.19]  min gap 1.294e-06
+PASS Z6.2 f2(y) >= .0373954 y - .0022513 on y in [.0487,1.073]  min gap 7.944e-08
+PASS Z6.3 f3 convex (second differences)
+PASS Z6.4 f2 convex (second differences)
+PASS Z6.5 sup k_C, sup k_B < .05  0.031561 0.040392
+PASS Z6.6 bands cover 1.0711/.2549 and .6332/.04989
+PASS Z6.7 (58) finite loss < 2000  1860.88
+PASS Z6.8 (53) t+y > .99227192  0.99227192367646921884456174236214763758471735765840
+PASS Z6.9 (69) t+y > .9922822  0.99228229326973920548478575730886804405464091902324
+PASS Z6.10 tangent intercept sum .0084650+.0022513 = .0107163, 1-.0373954 = .9626046
+PASS Z6.11 rounded slopes below both exact slopes
+PASS Z6.12 R105 pair: .02545*.698 - .008 = .009764 margin
+
+== Z7 Â§20 formal pair
+PASS Z7.1 x_L = .731966  got 0.731966 want 0.731966 diff 0.00e+00
+PASS Z7.2 x_R = .731966  got 0.731966 want 0.731966 diff 0.00e+00
+PASS Z7.3 V1 = .013966 > 0, U1 > 0, e_R2 <= m
+PASS Z7.4 B2 <= 1 - m (N-R106-d), B1 > B2, c1 < c2
+PASS Z7.5 reverse-prime tests pass: .020134 > f3(.718), .010134 > f2(.278168)  0.018386 0.008151
+PASS Z7.6 sum .996168 > .99228
+PASS Z7.7 deficit = r - gamma = .033966  got 0.033966 want 0.033966 diff 1.67e-16
+PASS Z7.8 (59) holds
+PASS Z7.9 (64) coefficients -.02, -.01  got -0.03 want -0.03 diff -2.78e-17
+PASS Z7.10 heights in EF range [.9625,1.071)
+
+== Z8 Theorem 13 random tests
+PASS Z8.1 (60) O2+O3 <= S_Q under (59), 400 random polynomials (26 near-tight)  violations 0
+
+== Z9 Â§23 ledger
+PASS Z9.1 J^{1/2} charge = .000005/2 = .0000025; exponent .948806141
+PASS Z9.2 reserve .000003259
+PASS Z9.3 reserve 358.49 bits, prefactor < 343.843  358.490000000 343.84221139987619508815441804472357034683227539062
+PASS Z9.4 margin after .5-bit coloring > 14.14  14.14778860012380491184558195527642965316772460938
+PASS Z9.5 margin increasing: .000003259 > 11/((T+2) ln2) at 1.1e8
+PASS Z9.6 q* window: .000005T - 1 < lg floor(2^{.000005T}) <= .000005T at 1.1e8
+
+== Z10 Q3 (Â§24-25)
+PASS Z10.A (414, 58, 130) at 0.557  got 0.06971909042816 want 0.0697190904282 diff -4.05e-14
+PASS Z10.A (412, 58, 130) at 0.557  got 0.06971716973769 want 0.0697171697377 diff -9.73e-15
+PASS Z10.A (414, 57, 130) at 0.530  got 0.07261823306127 want 0.0726182330613 diff -3.37e-14
+PASS Z10.B (404, 26, 57, 77, 53, 71) at 3.422  got 0.02595335633708 want 0.0259533563371 diff -1.80e-14
+PASS Z10.B (402, 26, 56, 77, 53, 70) at 3.422  got 0.02595276032702 want 0.025952760327 diff 1.73e-14
+PASS Z10.B (416, 24, 54, 79, 51, 73) at 0.590  got 0.04194998946811 want 0.0419499894681 diff 1.09e-14
+PASS Z10.A runner V(1)  got 0.4418092926491 want 0.441809292649 diff 9.85e-14
+PASS Z10.A runner B0  got 0.1486393298797 want 0.14863932988 diff -3.19e-13
+PASS Z10.A runner Q  got 0.0008106497731526 want 0.000810649774 diff -8.47e-13
+PASS Z10.A runner I0  got 0.2160114103329 want 0.216011410333 diff -8.71e-14
+PASS Z10.A runner IP  got 0.1924064827054 want 0.192406482705 diff 4.42e-13
+PASS Z10.A runner J0  got 1.194174757282 want 1.194174757282 diff -4.47e-13
+PASS Z10.A runner Omega  got 0.006517181773529 want 0.006517181774 diff -4.71e-13
+PASS Z10.B runner V(1)  got 0.5460002072968 want 0.546000207297 diff -1.51e-13
+PASS Z10.B runner B0  got 0.2141901120739 want 0.214190112074 diff -1.07e-13
+PASS Z10.B runner Q  got 2.314988560423e-06 want 2.314989e-06 diff -4.40e-13
+PASS Z10.B runner I0  got 0.2035980271034 want 0.203598027103 diff 4.16e-13
+PASS Z10.B runner J0  got 4.940298507463 want 4.940298507463 diff -3.14e-13
+PASS Z10 product .0259533563371(.0697190904282+.000134)  got 0.001812922147131 want 0.0018129221471 diff 3.07e-14
+PASS Z10 certified product .02594(.06965+.000134)  got 0.00181019696 want 0.00181019696 diff 0.00e+00
+PASS Z10 favourable-endpoint product < .003052
+
+SUMMARY 274/274 PASS  (DRY, 1.0s)
+[capped_run] peak job memory 0.08 GB, peak single process 0.08 GB, CPUs [6], wall 0.0 min

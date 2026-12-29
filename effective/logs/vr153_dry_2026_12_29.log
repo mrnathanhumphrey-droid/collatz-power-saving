@@ -1,0 +1,19 @@
+﻿[capped_run] per-core load at launch: idlest [(5, 0)], busy>50%: 4/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [5], below-normal priority, 1 BLAS thread/process
+vr153 R104 Lemma 3 check  mode=DRY  d <= 9
+PASS ternary laws: mass 1 and compatible
+PASS D_3(n), n <= 8, agrees with vr152 (independent construction) to 1e-6  1.000000 1.335027 1.521754 1.665981 1.775153 1.858273 1.921683 1.970366 2.007827 2.036591
+  D_2: 1.000000 1.004702 1.007386 1.009004 1.010204 1.010922 1.011357 1.011651 1.011869 1.012022
+
+== argmin rule: first
+PASS [first] Y1: W = t + Lr = d + L(a_d - a_k) >= d on every word, d <= 9  violations 0
+PASS [first] Y2: monomials <= 2^(W-1), A <= d 2^(W-1)  violations 0
+PASS [first] Y3: energy <= 2^-t D2(t) 3^-r D3(r) on all 201 strata  violations 0; max ratio 0.356086 at (d,k,s_k,s_d) = (1, 0, 0, 1)
+
+== argmin rule: last
+PASS [last] Y1: W = t + Lr = d + L(a_d - a_k) >= d on every word, d <= 9  violations 0
+PASS [last] Y2: monomials <= 2^(W-1), A <= d 2^(W-1)  violations 0
+PASS [last] Y3: energy <= 2^-t D2(t) 3^-r D3(r) on all 201 strata  violations 0; max ratio 0.356086 at (d,k,s_k,s_d) = (1, 0, 0, 1)
+
+SUMMARY 8/8 PASS  (DRY, 0.0s)
+[capped_run] peak job memory 0.02 GB, peak single process 0.02 GB, CPUs [5], wall 0.0 min

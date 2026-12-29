@@ -1,0 +1,141 @@
+﻿[capped_run] per-core load at launch: idlest [(5, 0)], busy>50%: 3/32
+[capped_run] job memory cap 2.0 GB, pinned to 1 CPU(s) [5], below-normal priority, 1 BLAS thread/process
+vr142 R107 check  mode=FULL
+
+== Y1 constants, Lemma 3, Theorem 4 alpha table, Sec.22 ledger
+PASS Y1.1 z exact vs Astra .7735839518283129  got 0.7735839518283 want 0.7735839518283 diff 1.11e-16
+PASS Y1.2 packet z=.773587 differs from exact (N-R107-c)  diff -3.048e-06
+PASS Y1.3 h = H2(p)  got 0.9499555271883 want 0.9499555271883 diff 0.00e+00
+PASS Y1.4 H2(.63241) < .948803641  0.94880364082785802764
+PASS Y1.5 (21) saving > .00121259  0.001212591929
+PASS Y1.6 (22) saving > .00127245  0.001272457026
+PASS Y1.7 min saving - (h-.9488094) > .00006646  0.0000664647
+PASS Y1.8 z/L > 1/4 and z/L < 1 (terminal weight)  0.48807713
+PASS Y1.9 discard const 2*2^{zp}*4 < 32  11.221
+PASS Y1.10 pi^2*2*2*(3^2 18^2)^{1/4}*32 < 2^14  9283.4
+PASS Y1.11 2+8 pi T <= 32 (T+2) (reading of the 32)
+PASS Y1.12 (24) binomial-entropy bound on random instances  violations 0
+PASS Y1.13 ternary charge rho3 L .63241/4  got 0.0004841582418975 want 0.0004841582418975 diff 3.21e-17
+PASS Y1.14 alpha(I) <= Astra 0.948805713  0.948805712070
+PASS Y1.15 reserve(I) at 1.1e8 = 405.57  405.5700
+PASS Y1.14 alpha(II) <= Astra 0.948804720  0.948804719970
+PASS Y1.15 reserve(II) at 1.1e8 = 514.80  514.8000
+PASS Y1.14 alpha(III) <= Astra 0.948806026  0.948806025711
+PASS Y1.15 reserve(III) at 1.1e8 = 371.14  371.1400
+PASS Y1.14 alpha(IV) <= Astra 0.948806677  0.948806676501
+PASS Y1.15 reserve(IV) at 1.1e8 = 299.53  299.5300
+PASS Y1.16 R107-ledger r_inf(Q=0) in (.03257, .03259), below layout IV r  0.032577577803
+PASS Y1.17 main prefactor 20+10lg(T+2) < 287.130 at 1.1e8  287.129283
+PASS Y1.18 main margin > 12.40 bits  12.40071
+PASS Y1.19 Sec.22 sum of both contributions < 2^{.9488094T}, T in [1.1e8, 1.1e15]  least margin 12.401 bits
+PASS Y1.20 margin derivative .000002723 - 10/((T+2)ln2) > 0 from 1.1e8
+
+== Y2 Theorem 1 (1100/D)
+PASS Y2.1 E0 table U/E/E+/A=9, B=36, C=32; max 36  {'U': 9, 'E': 9, 'E+': 9, 'A': 9, 'B': 36, 'C': 32}
+PASS Y2.2 n >= .38 all templates  0.386
+PASS Y2.3 C_j/(2D) <= .1  0.096
+PASS Y2.4 r0<=9, j0<=6, |t-tb|<=4, |j-jb|<=5/2
+PASS Y2.5 max|P| <= .047  0.034146
+PASS Y2.6 max|P'| <= 1.215 (Markov bound)
+PASS Y2.7 four-row outer endpoint (beta=.53) <= beta/2+.0675  0.3300
+PASS Y2.8 .63*.53 - .265 - .0675 >= .0014  0.001400
+PASS Y2.9 |S_0| < .33  0.2441
+PASS Y2.10 |u-v| < .05 and u+v <= .17  0.0458 0.1393
+PASS Y2.11 |S_P| < .60  0.4057
+PASS Y2.12 unmatched < 1027/D  1026.95
+PASS Y2.13 Lipschitz < 9.98; matched 4*9.98*1.5 < 60  9.9787
+PASS Y2.14 1027+60 < 1100 and ledger 20+400+50+1100+4 = 1574 < 2000
+
+== Y3 Sec.4 (10)-(12)
+PASS Y3.1 J0 C  got 4.205797101449 want 4.205797101449 diff -8.88e-16
+PASS Y3.2 J0 B  got 4.945544554455 want 4.945544554455 diff -8.88e-16
+PASS Y3.3 (10) 100+2000/J0C+2000/J0B+6 < 1000  985.94
+PASS Y3.4 lambda1/T < 1.067251  1.0672502125
+PASS Y3.5 endpoint 1.0676 covers rounding
+PASS Y3.6 (11) gain k_C(1.0676/t)-k_C(1.0711/t) > .0000321 on t in [.2549,1]  0.000038551
+PASS Y3.7 (11) closed-form lower bound > .0000321  0.000032141
+PASS Y3.8 (12) bound > .99230025  0.9923002563
+PASS Y3.9 (13) leading .0341-.000134-.00001 = .033956
+
+== Y4 Theorem 9 (14.3) witnesses, tangents, (60)
+PASS Y4.C P2 rational  got 0.1281915563957 want 0.1281915563957 diff 0.00e+00
+PASS Y4.C Q2 rational  got 0.2531947069943 want 0.2531947069943 diff 0.00e+00
+PASS Y4.C V(1)  got 0.5528996938055 want 0.5528996938055 diff 3.33e-16
+PASS Y4.C E  got -0.3718465792214 want -0.3718465792214 diff -4.44e-16
+PASS Y4.C mu0  got 0.1813777558951 want 0.1813777558951 diff -1.94e-16
+PASS Y4.C B0  got 0.2342719363193 want 0.2342719363193 diff -1.11e-16
+PASS Y4.C Q  got 3.295347758638e-05 want 3.29534775864e-05 diff -1.66e-17
+PASS Y4.C I0  got 0.2099253623188 want 0.2099253623188 diff -4.16e-16
+PASS Y4.C k  got 0.02585368386113 want 0.02585368386113 diff -4.82e-16
+PASS Y4.C (57) derivative  got 0.0376425060705 want 0.0376425060705 diff 2.29e-16
+PASS Y4.C (57) vs numeric derivative (independent)  got 0.03764250606879 want 0.0376425060705 diff -1.71e-12
+PASS Y4.C intercept  got -0.00839364141307 want -0.00839364141307 diff 1.93e-16
+PASS Y4.B P2 rational  got 0.1639790216645 want 0.1639790216645 diff 0.00e+00
+PASS Y4.B Q2 rational  got 0.1707430644055 want 0.1707430644055 diff 0.00e+00
+PASS Y4.B V(1)  got 0.5481146864686 want 0.5481146864686 diff -1.11e-16
+PASS Y4.B E  got -0.1283509691001 want -0.1283509691001 diff -1.11e-16
+PASS Y4.B mu0  got 0.5009837207551 want 0.5009837207551 diff -2.22e-16
+PASS Y4.B B0  got 0.1976537455623 want 0.1976537455623 diff -1.39e-16
+PASS Y4.B Q  got 5.469372582179e-06 want 5.4693725822e-06 diff -2.13e-17
+PASS Y4.B I0  got 0.2049479439567 want 0.2049479439567 diff -5.55e-17
+PASS Y4.B k  got 0.02942415435143 want 0.02942415435143 diff -3.23e-16
+PASS Y4.B (57) derivative  got 0.03764011704398 want 0.03764011704398 diff -9.71e-17
+PASS Y4.B (57) vs numeric derivative (independent)  got 0.03764011704405 want 0.03764011704398 diff 6.67e-14
+PASS Y4.B intercept  got -0.002316901479298 want -0.002316901479298 diff -3.69e-17
+PASS Y4.C cut 1: kappa, M, J  -0.080500000000 0.00396485507246 0.06739130434783
+PASS Y4.C cut 2: kappa, M, J  -0.063250000000 0.01024221014493 0.20000000000000
+PASS Y4.C cut 3: kappa, M, J  -0.040750000000 0.01702481884058 0.35362318840580
+PASS Y4.C cut 4: kappa, M, J  -0.014250000000 0.02124945652174 0.43043478260870
+PASS Y4.B cut 1: kappa, M, J  -0.097475193794 0.00698423141562 0.16089108910891
+PASS Y4.B cut 2: kappa, M, J  -0.062870179195 0.01807341109011 0.43935643564356
+PASS Y4.B cut 3: kappa, M, J  -0.022189475010 0.02617934348345 0.63613861386139
+PASS Y4.cuts reflect (C: 8 boundaries, B: 6)
+PASS Y4.C fixed-height 0.02580 raw surplus > 0.00022578  0.0002257834
+PASS Y4.C finite allowance 2000/D at tangent < raw
+PASS Y4.B fixed-height 0.02935 raw surplus > 0.00036673  0.0003667336
+PASS Y4.B finite allowance 2000/D at tangent < raw
+PASS Y4.1 (58) f_C(t) >= .0376401 t - .00839365 on t in [.2471,1.156]  min gap 1.722e-06
+PASS Y4.2 (59) f_B(y) >= .0376401 y - .00231691 on y in [.0487,1.072]  min gap 1.333e-08
+PASS Y4.3 f_C, f_B convex (second differences)
+PASS Y4.4 intercept sum .00839365+.00231691 = .01071056
+PASS Y4.5 (54) endpoint ratios
+PASS Y4.6 (60) layout I t+y > 0.99284  0.9928409829
+PASS Y4.6 (60) layout II t+y > 0.99298  0.9929864586
+PASS Y4.6 (60) layout III t+y > 0.99404  0.9940473923
+PASS Y4.6 (60) layout IV t+y > 0.99406505  0.9940650572
+
+== Y5 Theorems 7, 8
+PASS Y5.1 left uniqueness margin (.9659+.255)-(1.0401+.0341) = .1467 > .1466
+PASS Y5.2 right uniqueness margin .0499-.0341 = .0158
+PASS Y5.3 reverse-3 margin .0499-.0401 = .0098
+PASS Y5.4 domain: K-.084T <= .9501T and T-x >= .0499T at r=.0341; .255T at earliest
+PASS Y5.5 identity (46) on random instances  violations 0
+PASS Y5.6 (49)/(50) => Phi >= tau-(L-1)+P2 and 1+omega-Phi < L-P2  violations 0
+
+== Y6 Lemma 5 exact reach vs direct short-vector enumeration; Lemma 2 single line
+PASS Y6.1 Lemma 2: all short vectors on one line (W >= m)  violations 0
+PASS Y6.2 Lemma 5 left (33)-(35) = direct cluster>J (3000 cases, 105 failing)  mismatches 0
+PASS Y6.3 Lemma 5 right (36)-(38) = direct cluster>J (3000 cases, 421 with failures)  mismatches 0
+PASS Y6.4 right failures form a suffix  violations 0
+
+== Y7 (18) large-sieve inequality, random nonnegative polynomials
+PASS Y7.1 sum |P|^4 <= (1/Delta + 8 pi D0) int |P|^4  violations 0
+
+== Y8 Sec.19 formal pair, actual-beta tests, (75)
+PASS Y8.1 leading reach layout I  0.731955 0.730777
+PASS Y8.1 leading reach layout II  0.731795 0.730757
+PASS Y8.1 leading reach layout III  0.7306495 0.7306325
+PASS Y8.1 leading reach layout IV  0.730632 0.730632
+PASS Y8.2 integer version T=1.12e8: x_R <= x_L+1 in all four layouts (worst-case offsets)
+PASS Y8.3 (68) .279368+.718 = .997368 < 1; deficit 1.030-.997368 = .032632
+PASS Y8.4 k_C(1.0402/.718)  got 0.02595261040496 want 0.025952610405 diff -4.27e-14
+PASS Y8.5 k_B(.63255/.279368) < .02936  0.0293471116
+PASS Y8.6 endpoint tests .718 k_C < .020, .279368 k_B < .010  0.018634 0.008199
+PASS Y8.7 N-R107-g actual beta: .718 k_C(1/.718) < .020  value 0.018968 (k 0.0264172)
+PASS Y8.8 N-R107-g actual beta: .279368 k_B(p/.279368) < .010  value 0.008205 (k 0.0293682)
+PASS Y8.9 (75) slope 1-4(1-h)+rho2 > .7998  0.79982443
+PASS Y8.10 (75) min at r_inf > .0336479  0.0336479401
+PASS Y8.11 (75) at r = R107 r_inf(Q=0) equals r (Q=0 there)  0.0325775778
+
+SUMMARY 119/119 PASS  (FULL, 1.5s)
+[capped_run] peak job memory 0.08 GB, peak single process 0.08 GB, CPUs [5], wall 0.0 min

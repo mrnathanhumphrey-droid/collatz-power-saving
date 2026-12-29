@@ -1,0 +1,3 @@
+# store code, data and logs byte-for-byte so the sha256 values in VERIFICATION.md match
+code/** -text
+logs/** -text

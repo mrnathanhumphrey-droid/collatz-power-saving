@@ -1,0 +1,24 @@
+﻿[capped_run] per-core load at launch: idlest [(7, 0)], busy>50%: 3/32
+[capped_run] job memory cap 2.0 GB, pinned to 1 CPU(s) [7], below-normal priority, 1 BLAS thread/process
+gcc vr146_j2cert.exe rc 0 
+gcc vr146_j2cert_ld.exe rc 0 
+Part A double CPU 1.27s
+Part A long double CPU 5.50s
+J2(n): 20:6.954935285e-06, 21:5.514984362e-06, 22:4.408154896e-06, 23:3.553268679e-06, 24:2.884683e-06, 25:2.359761422e-06, 26:1.944351485e-06, 27:1.612657681e-06
+PASS A3 true J2(27) (double) < (2^rho2-1)2^(26 rho2) = 1.61510205289e-06  J2(27) = 1.61265768102081e-06, margin 2.444e-09
+FAIL A4 double vs long double J2(27)  1.61265768102081e-06 vs 1.61265768102386e-06
+PASS A5 D2(27) < 3 (base of R104 Lemma 1)  D2(27) = 1.01245820923
+PASS B3 W_j list = R104 (28 values)
+B check omega^(2^27) = 1, omega^(2^26) = 18446744069414584320 (want 1, 18446744069414584320)
+Part B ['CPU 31.45s']
+PASS B4 sumA = R104  got 8796016170788
+PASS B4 sumA2 = R104  got 3455041749524295070
+PASS B4 maxB = R104  got 749474005754963292
+PASS B4 S = R104  got 45155587600790177823488721248334876055625102
+PASS B4 U = R104  got 90311031347250695128010083163096770839358500
+PASS B5 nS-(n/2)U = R104  9653900644998933549937955879834249927386464256
+J_int = 0.000001612662809918089603 (R104 .000001612662809918089699)
+PASS B6 |J_true^(1/4) - J_int^(1/4)| <= .0000101 (R104 fourth-root error bound)  diff 2.833e-08
+
+SUMMARY 10/11 PASS (FULL, 0.6 min)
+[capped_run] peak job memory 1.02 GB, peak single process 1.00 GB, CPUs [7], wall 0.7 min

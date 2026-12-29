@@ -1,0 +1,31 @@
+﻿[capped_run] per-core load at launch: idlest [(5, 0)], busy>50%: 4/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [5], below-normal priority, 1 BLAS thread/process
+gcc rc 0 
+TABLES OK (8 witness sums match R109)
+  chunk 9/195  0.1s
+  chunk 18/195  0.3s
+  chunk 27/195  0.4s
+  chunk 36/195  0.5s
+  chunk 45/195  0.6s
+  chunk 54/195  0.8s
+  chunk 63/195  0.9s
+  chunk 72/195  1.0s
+  chunk 81/195  1.1s
+  chunk 90/195  1.3s
+  chunk 99/195  1.4s
+  chunk 108/195  1.5s
+  chunk 117/195  1.7s
+  chunk 126/195  1.8s
+  chunk 135/195  1.9s
+  chunk 144/195  2.0s
+  chunk 153/195  2.2s
+  chunk 162/195  2.3s
+  chunk 171/195  2.4s
+  chunk 180/195  2.5s
+  chunk 189/195  2.7s
+LAST 19 BEGIN 14 D 8192
+SUM 1462459169615957361334398412111705
+NORMALIZED 2.709658057172383881e-312
+UPDATES 606613371  CPU 2.75s  ns/update 4.54
+exit 0 0.0 min
+[capped_run] peak job memory 0.04 GB, peak single process 0.02 GB, CPUs [5], wall 0.1 min

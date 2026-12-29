@@ -1,0 +1,17 @@
+﻿[capped_run] per-core load at launch: idlest [(3, 0)], busy>50%: 4/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [3], below-normal priority, 1 BLAS thread/process
+gcc rc 0 
+PASS LAST 14 BEGIN 14 D 8192: fixed J 0.007681419184 vs exact 0.007681420811  fourth-root diff 1.57e-08 (bound 8.82e-06)
+PASS LAST 13 BEGIN 5 D 64: fixed J 0.009974108106 vs exact 0.009974109774  fourth-root diff 1.32e-08 (bound 6.22e-06)
+PASS LAST 12 BEGIN 6 D 128: fixed J 0.01297875824 vs exact 0.01297875998  fourth-root diff 1.13e-08 (bound 4.36e-06)
+PASS LAST 11 BEGIN 3 D 7: fixed J 0.01691355093 vs exact 0.0169135528  fourth-root diff 9.96e-09 (bound 3.04e-06)
+PASS LAST 10 BEGIN 10 D 8192: fixed J 0.02205919121 vs exact 0.02205919297  fourth-root diff 7.67e-09 (bound 2.10e-06)
+PASS LAST 9 BEGIN 1 D 3: fixed J 0.02876359944 vs exact 0.02876360131  fourth-root diff 6.71e-09 (bound 1.44e-06)
+PASS LAST 13 BEGIN 13 D 100: fixed J 0.00997410809 vs exact 0.009974109774  fourth-root diff 1.33e-08 (bound 6.22e-06)
+PASS LAST 13 layout independence (3 layouts) within rounding  (13, 8192):6628931853106716948394572546674404, (8, 100):6628931838449242377884028497821657, (4, 9):6628931862445675112642179527067237
+TIMING LAST 15: 28055091  CPU 0.19s  ns/update 6.74 | J 0.00593246106
+TIMING LAST 16: 42606798  CPU 0.31s  ns/update 7.21 | J 0.004597949852
+TIMING LAST 17: 86066919  CPU 0.66s  ns/update 7.70 | J 0.003578602245
+
+SUMMARY 8/8 PASS (DRY, 4.6s)
+[capped_run] peak job memory 0.48 GB, peak single process 0.48 GB, CPUs [3], wall 0.1 min
