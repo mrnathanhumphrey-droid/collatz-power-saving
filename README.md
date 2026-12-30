@@ -71,6 +71,7 @@ Every input the theorem depends on has been checked **twice, independently, at t
 - **Two complete audit passes:**
   - one audit per round of the argument;
   - then a second, separate pass over every determinant statement and every foundation, done without consulting the first.
+- **Lean 4 checks the arithmetic of the threshold:** the ledger, the two residue laws and the recurrences the certificate code runs, and every threshold side condition, for all log₂N ≥ 48,000,000. There is no `sorry`, and only the standard axioms are used (see Status below).
 - **One CPU core, a 1 GB cap,** and a dry run before every full run. All the logs are kept.
 
 Everything is in [`effective/`](effective/):
@@ -85,8 +86,14 @@ Everything is in [`effective/`](effective/):
 - **Lean 4, batches 1–3** (see [STATUS.md](STATUS.md) §E). There is no `sorry`, and only the standard axioms are used.
   - [`CollatzVerify/Effective2/`](CollatzVerify/Effective2/) covers R109 Lemmas 2–3, the cluster-step formulas (25)–(26), lifting the exponent with the order of 2 mod 3ⁿ, the waiting-time identity, and the survivor inequality.
   - [`CollatzVerify/Effective3/`](CollatzVerify/Effective3/) covers rational bounds on log₂3, h and z, the fourth-moment recurrence in full generality, and both rate inequalities behind ρ₂ and ρ₃.
-  - [`CollatzVerify/Effective4/`](CollatzVerify/Effective4/) covers the ledger: both ledger exponents, a bound on log₂(T+2) that covers every T ≥ 48,000,000, the lines I–III prefactor from its 13-factor count, and the ledger itself. Every line has at least 2 bits of margin for all T ≥ 48,000,000, so the three terms sum to at most 3/4.
-  - The certificate values themselves are checked by the reproduction code.
+  - [`CollatzVerify/Effective4/`](CollatzVerify/Effective4/) covers four things:
+    - **The ledger.** Both ledger exponents, a bound on log₂(T+2) that covers every T ≥ 48,000,000, the lines I–III prefactor from its 13-factor count, and the ledger itself. Every line has at least 2 bits of margin for all T ≥ 48,000,000, so the three terms sum to at most 3/4.
+    - **The two residue laws.** The concrete binary and ternary laws, built from their definitions. Lean proves that they satisfy the moment recurrence's hypotheses, so the four certificate numbers give D₂(n) ≤ 3·2^{ρ₂n} and D₃(n) ≤ 4·3^{ρ₃n} for every n.
+    - **The recurrences the certificate code runs.** The parity recurrence and closed form for the binary law, and the recurrence and Fourier recursion for the ternary law. So the code computes exactly the Lean laws.
+    - **Every threshold side condition.** All 53 conditions of the threshold check, for every T ≥ 48,000,000.
+  - So Lean checks all the arithmetic behind "log₂N₀ = 48,000,000 suffices". Two things stay outside it:
+    - the numerical evaluation of the four certificate numbers, which independent code reproduces bit for bit;
+    - the counting reduction and the derivations of the exponents, which are audited by hand.
 
 ## Disclosure of AI use
 

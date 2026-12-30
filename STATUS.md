@@ -1,6 +1,6 @@
 # Status
 
-*Updated 2026-12-30: §E revised (threshold now log₂N ≥ 48,000,000; Lean batch 3). Updated 2026-12-29: new §E (effective result, Lean batch 1). Earlier: updated 2026-11-30. Section 0 is revised (effective side); §6 is revised. Sections 1–5 and 7 (the H_S route) are unchanged.*
+*Updated 2026-12-30: §E revised (threshold now log₂N ≥ 48,000,000; Lean batch 3, completed later the same day with the residue laws, their recurrences and the threshold side conditions). Updated 2026-12-29: new §E (effective result, Lean batch 1). Earlier: updated 2026-11-30. Section 0 is revised (effective side); §6 is revised. Sections 1–5 and 7 (the H_S route) are unchanged.*
 
 This file is the canonical status ledger, rewritten for outside readers. It carries the same facts as `docs/notes/AUDIT_2026_11_24/LEDGER.md` and the follow-up notes of 2026-11-25 (LARGE_EPS, ROUTE_F, DCB_KAPPA §Frozen statement).
 - "Audit A1–A4" are four independent read-only audit reports, in `docs/notes/AUDIT_2026_11_24/`.
@@ -48,13 +48,13 @@ The integer certificates (J₂(27), J₃(25)) are outside Lean. They are checked
 | `RatePassages.lean` | (2^{ρ₂}−1)·2^{26ρ₂} > 1.61510205289·10⁻⁶ and (3^{.00055}−1)·3^{24·.00055} > .00061324830, proved outright; hence D₂(n) ≤ 3·2^{ρ₂n} and D₃(n) ≤ 4·3^{.00055n}, given the certificate values | R104 (8), R109 §3.7 |
 
 **Not formalised in batch 2:**
-- building the concrete binary and ternary laws, and checking that they meet the recurrence's hypotheses;
-- the certificate values themselves, which are hypotheses here;
+- building the concrete binary and ternary laws, and checking that they meet the recurrence's hypotheses (now done in batch 3);
+- the certificate values themselves, which are hypotheses here (and remain so);
 - the ledger margins, which wait for the final N₀ (now done in batch 3).
 
 Hölder is replaced by four-term AM–GM, which gives the same bound.
 
-**PROVED-LEAN (batch 3, `CollatzVerify/Effective4/`).** The same rules apply; 51 theorems in 4 files.
+**PROVED-LEAN (batch 3, `CollatzVerify/Effective4/`).** The same rules apply; see `Effective4/AxiomCheck.lean`, 226 theorems in 8 files. The first four files (51 theorems) are the ledger.
 
 | File | Statement formalised | Paper source |
 |---|---|---|
@@ -62,8 +62,12 @@ Hölder is replaced by four-term AM–GM, which gives the same bound.
 | `LogT.lean` | log₂(48,000,002) < 740/29, via kernel-checked 48,000,002²⁹ < 2⁷⁴⁰; log₂(T+2) ≤ 740/29 + (T − 48,000,000)/33,270,000 for T ≥ 48,000,000 | covers every T, not a grid |
 | `Ledger.lean` | M_disc, M_IV, M_III ≥ 2 for every real T ≥ 48,000,000 (≈ 193.9, 16,477, 9.11 at 48,000,000; M_III includes the +1 bit for alternatives I/II); hence 2^(−M_disc) + 2^(−M_IV) + 2^(−M_III) ≤ 3/4 < 1, and the counting form 64(T+2)³2^(α_D T) + 2²⁰(T+2)¹⁰2^(α_IV T) + 2·2^(−64.431)(T+2)^13.75·2^(α_new T) < 2^(.9488094 T) | the ledger |
 | `PrefactorIII.lean` | the lines I–III prefactor P_III(T), defined as the recount's 13 strata widths (with the layout integers' floors and ceilings) times its per-stratum constants; P_III(T) ≤ 2^(−64.519)(T+2)^13.75 ≤ 2^(−64.431)(T+2)^13.75 for every T ≥ 48,000,000; hence the counting form above with 2·P_III(T) in place of the clean form | R109 (74), as recounted |
+| `BinaryLaw.lean` | the binary law ν₂,ₙ on ℤ/2ⁿ: the push-forward of the parity-word weight along X = −3^{−s}A(ω); the recurrence's compatibility, generation and prefix hypotheses; D₂(n) nondecreasing; given J₂(27) < 1.61510205289·10⁻⁶ and D₂(26) ≤ 3, D₂(n) ≤ 3·2^{ρ₂n} for every n | R104 §5.1 |
+| `TernaryLaw.lean` | the ternary law ν₃,ₙ on ℤ/3ⁿ: the push-forward of the geometric gaps G ≥ 1 along X = Σ_j 3^j 2^{−(G₁+…+G_{j+1})}, proved equal to the infinite geometric sum; the three hypotheses; given J₃(25) < .000602015 and D₃(24) < 4, D₃(n) ≤ 4·3^{.00055n} for every n | R104 §5.2 |
+| `LawRecurrences.lean` | recurrence (4) for ν₂ (both parity classes, all residues) and the closed form ν₂,ₙ(x) = p^{o}(1−p)^{n−o}, with o the number of odd steps of the shortcut map in n iterations; recurrence (5) for ν₃; the Fourier recursion f_n(i) = (1−p)f_n(i−1) + p·e(2^{i−1}/3ⁿ)·f_{n−1}(i−1) that the ternary certificate code runs | R104 (4), (5) |
+| `ThresholdConds.lean` | all 53 side conditions of the threshold check (`effective/code/n0ext__n0ext_conds.py`; the 30 core conditions, re-derived by us, and 23 more), each for every natural T ≥ 48,000,000, with the layout integers' exact floors | the N₀ reductions |
 
-**Inputs batch 3 takes as hypotheses:** the counting reduction to the three lines; the formulas for α_IV and α_new (their derivations are audited, not formalised); that the 13-factor list is the right count for alternative III; and N_I + N_II ≤ N_III. One proof raises Lean's `exponentiation.threshold` option to 300 so `norm_num` can evaluate 2²⁷²; the same comparison is also kernel-checked over ℕ.
+**Inputs batch 3 takes as hypotheses:** the four certificate values, whose numerical evaluation is reproduced bit for bit by independent code (`effective/VERIFICATION.md`); the counting reduction to the three lines; the formulas for α_IV and α_new (their derivations are audited, not formalised); that the 13-factor list is the right count for alternative III; and N_I + N_II ≤ N_III. One proof raises Lean's `exponentiation.threshold` option to 300 so `norm_num` can evaluate 2²⁷²; the same comparison is also kernel-checked over ℕ.
 
 **Erratum (2026-12-29).** A sentence in `effective/audits/REAUDIT_R106_R108` §5 said the layout-IV prefactor recount stays at 2¹⁴ with the new ternary constant. With the .70-bit floor in m it needs 2¹⁵. The proof uses 2²⁰, so nothing changes. The correction is marked in place.
 

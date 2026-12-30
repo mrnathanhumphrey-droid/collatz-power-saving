@@ -2,13 +2,18 @@ import CollatzVerify.Effective4.Exponents
 import CollatzVerify.Effective4.LogT
 import CollatzVerify.Effective4.Ledger
 import CollatzVerify.Effective4.PrefactorIII
+import CollatzVerify.Effective4.BinaryLaw
+import CollatzVerify.Effective4.TernaryLaw
+import CollatzVerify.Effective4.LawRecurrences
+import CollatzVerify.Effective4.ThresholdConds
 
 /-!
 # Axiom check for `CollatzVerify.Effective4`
 
 Prints the axioms of every theorem of batch 3 (the ledger exponents, the log₂(T+2) slope
-bound, the counting ledger at T ≥ 48,000,000 and the lines I–III prefactor). Expected: only
-`propext`, `Classical.choice`, `Quot.sound` (or a subset).
+bound, the counting ledger at T ≥ 48,000,000, the lines I–III prefactor, the binary law ν₂ and the
+ternary law ν₃, and the recurrences R104 §5.1 (4) and §5.2 (5) of both laws).
+Expected: only `propext`, `Classical.choice`, `Quot.sound` (or a subset).
 -/
 
 open CollatzVerify.Effective4
@@ -64,3 +69,181 @@ open CollatzVerify.Effective4
 #print axioms PIII_le_sharp
 #print axioms PIII_le_clean
 #print axioms ledger_count_form_PIII
+#print axioms Binary.nu2_isPush
+#print axioms Binary.nu2_eq
+#print axioms Binary.sPre_le
+#print axioms Binary.sPre_append_le
+#print axioms Binary.sPre_append_add
+#print axioms Binary.Aw_append
+#print axioms Binary.pStar_mem01
+#print axioms Binary.piW_nonneg
+#print axioms Binary.piW_append
+#print axioms Binary.piW_sum
+#print axioms Binary.sum_word_append
+#print axioms Binary.isUnit_three
+#print axioms Binary.three_pow_mul_inv3
+#print axioms Binary.right_inv_unique
+#print axioms Binary.inv3_add
+#print axioms Binary.castHom_inv3
+#print axioms Binary.isUnit_Bw
+#print axioms Binary.castHom_Apre
+#print axioms Binary.two_pow_mul_val
+#print axioms Binary.X2_append
+#print axioms Binary.cast_X2_append
+#print axioms Binary.sum_push_comp
+#print axioms Binary.nu2_compat_aux
+#print axioms Binary.nu2_gen_aux
+#print axioms Binary.nu2_compat
+#print axioms Binary.nu2_gen
+#print axioms Binary.nu2_pre
+#print axioms Binary.J4_nonneg
+#print axioms Binary.D4_nonneg
+#print axioms Binary.D4_nu2_le_succ
+#print axioms Binary.D4_nu2_mono
+#print axioms Binary.D4_nu2_rec
+#print axioms Binary.D2_concrete
+#print axioms Ternary.sum_prod_fiber
+#print axioms Ternary.hasSum_pi_prod
+#print axioms Ternary.coprime_two
+#print axioms Ternary.redU_val
+#print axioms Ternary.redU_inv2
+#print axioms Ternary.pStar_pos_lt
+#print axioms Ternary.geomW_nonneg
+#print axioms Ternary.hasSum_geomW
+#print axioms Ternary.ind_nonneg
+#print axioms Ternary.summable_ind
+#print axioms Ternary.hasSum_mu1
+#print axioms Ternary.mu1_nonneg
+#print axioms Ternary.sum_mu1
+#print axioms Ternary.mu1_sum
+#print axioms Ternary.mu1_reduce
+#print axioms Ternary.Xsrc_eq
+#print axioms Ternary.nu3_isPush
+#print axioms Ternary.nu3_eq
+#print axioms Ternary.nu3_eq'
+#print axioms Ternary.nu3_hasSum_aux
+#print axioms Ternary.nu3_hasSum
+#print axioms Ternary.nu3_tsum
+#print axioms Ternary.piU_nonneg
+#print axioms Ternary.piU_append
+#print axioms Ternary.piU_sum
+#print axioms Ternary.sum_tuple_append
+#print axioms Ternary.sum_redU
+#print axioms Ternary.pPre_append_le
+#print axioms Ternary.pPre_append_add
+#print axioms Ternary.Xu_append
+#print axioms Ternary.map_pPre
+#print axioms Ternary.map_Xu
+#print axioms Ternary.vals_append
+#print axioms Ternary.pPre_vals
+#print axioms Ternary.isUnit_Bw
+#print axioms Ternary.cast_Xu
+#print axioms Ternary.three_pow_self
+#print axioms Ternary.three_pow_mul_val
+#print axioms Ternary.Xu_split
+#print axioms Ternary.sum_push_comp
+#print axioms Ternary.nu3_compat_aux
+#print axioms Ternary.nu3_gen_aux
+#print axioms Ternary.nu3_compat
+#print axioms Ternary.nu3_gen
+#print axioms Ternary.nu3_pre
+#print axioms Ternary.D4_nu3_le_succ
+#print axioms Ternary.D4_nu3_mono
+#print axioms Ternary.D4_nu3_rec
+#print axioms Ternary.D3_concrete
+
+#print axioms Binary.sum_word_one
+#print axioms Binary.sPre_w1
+#print axioms Binary.Aw_w1
+#print axioms Binary.piW_w1_false
+#print axioms Binary.piW_w1_true
+#print axioms Binary.X2_cons_false
+#print axioms Binary.X2_cons_true
+#print axioms Binary.cast_two_mul_iff
+#print axioms Binary.mod_two_of_cast_eq
+#print axioms Binary.nu2_one_add
+#print axioms Binary.nu2_even_core
+#print axioms Binary.nu2_odd_core
+#print axioms Binary.nu2_rec_even
+#print axioms Binary.nu2_rec_odd
+#print axioms Binary.o_succ_head
+#print axioms Binary.o_mod
+#print axioms Binary.oddSteps_rep
+#print axioms Binary.nu2_closed_nat
+#print axioms Binary.nu2_closed
+#print axioms Ternary.twoU_val
+#print axioms Ternary.inv2_one_inv
+#print axioms Ternary.mu1_step
+#print axioms Ternary.sum_tuple_one
+#print axioms Ternary.piU_t1
+#print axioms Ternary.Xu_cons
+#print axioms Ternary.nu3_split
+#print axioms Ternary.nu3_twoStep
+#print axioms Ternary.one_add_three_mul_iff
+#print axioms Ternary.nu3_natCast_congr
+#print axioms Ternary.Rm_eq
+#print axioms Ternary.nu3_rec
+#print axioms Ternary.psi_three_mul
+#print axioms Ternary.sum_two_mul
+#print axioms Ternary.fhat_Rm
+#print axioms Ternary.fhat_nu3_two_mul
+#print axioms Ternary.fhat_nu3_pow
+#print axioms Ternary.fT_rec
+
+-- step 5: tier-C threshold conditions (ThresholdConds)
+#print axioms mIV_bds
+#print axioms B2_cast
+#print axioms B2_bds
+#print axioms cond_E1'
+#print axioms cond_E2_54C
+#print axioms cond_e'
+#print axioms cond_f'
+#print axioms cond_floorU
+#print axioms cond_U_sweep
+#print axioms cond_floorE
+#print axioms cond_floorEplus
+#print axioms cond_floorE_thm8
+#print axioms cond_B_allow
+#print axioms cond_C_allow
+#print axioms cond_B_band
+#print axioms cond_c_IV
+#print axioms cond_c_dir
+#print axioms cond_d
+#print axioms cond_f_indep
+#print axioms cond_g
+#print axioms cond_52C
+#print axioms cond_52B
+#print axioms cond_37a
+#print axioms cond_86a
+#print axioms cond_26
+#print axioms cond_11_04
+#print axioms cond_71
+#print axioms cond_U_mD
+#print axioms cond_U_beta
+#print axioms cond_E_mD
+#print axioms cond_E_beta
+#print axioms cond_Eplus_mD
+#print axioms cond_Eplus_beta
+#print axioms cond_s1_pos
+#print axioms cond_floorU_direct
+#print axioms cond_c_cons
+#print axioms cond_e_tierB
+#print axioms cond_f_tierB
+#print axioms cond_g_cons
+#print axioms cond_82
+#print axioms cond_83_lower
+#print axioms cond_83_upper
+#print axioms cond_85
+#print axioms cond_85_41
+#print axioms cond_86b
+#print axioms cond_IV_WB
+#print axioms cond_U_Kxg
+#print axioms cond_U_beta_lower
+#print axioms cond_L6_beta_lower
+#print axioms cond_L6_beta_upper
+#print axioms cond_EEp_beta_lower
+#print axioms cond_thm8_E_mD
+#print axioms cond_thm8_E_beta
+#print axioms cond_t_2549
+#print axioms cond_y_04989
+#print axioms cond_used_bands

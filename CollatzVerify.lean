@@ -18,4 +18,8 @@ import CollatzVerify.Effective4.Exponents
 import CollatzVerify.Effective4.LogT
 import CollatzVerify.Effective4.Ledger
 import CollatzVerify.Effective4.PrefactorIII
+import CollatzVerify.Effective4.BinaryLaw
+import CollatzVerify.Effective4.TernaryLaw
+import CollatzVerify.Effective4.LawRecurrences
+import CollatzVerify.Effective4.ThresholdConds
 import CollatzVerify.Effective4.AxiomCheck
