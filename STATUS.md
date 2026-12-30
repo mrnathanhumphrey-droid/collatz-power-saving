@@ -38,6 +38,24 @@ This file is the canonical status ledger, rewritten for outside readers. It carr
 
 The integer certificates (J₂(27), J₃(25)) are outside Lean. They are checked by the reproduction code in `effective/`.
 
+**PROVED-LEAN (batch 2, `CollatzVerify/Effective3/`).** The same rules apply; see `Effective3/AxiomCheck.lean`, 30 theorems.
+
+| File | Statement formalised | Paper source |
+|---|---|---|
+| `Log3Bounds.lean` | 16785921/10590737 < log₂3 < 301994/190537 (width 5·10⁻¹³), via kernel-checked 2^a < 3^b; bounds for log 2 and p = 1/log₂3 | constants |
+| `EntropyBounds.lean` | bounds for h = H₂(p) (width 2·10⁻¹¹), z, κ and r; H₂(.63241) < .948803641 | constants, the discard exponent |
+| `MomentRecurrence.lean` | the fourth-moment recurrence in full generality: J(n) = D(n) − D(n−1); D(n) ≤ D(n−1) + J(w)·D(n−w) under the generation hypothesis; the rate lemma | R104 Lemma 1, R109 (18) |
+| `RatePassages.lean` | (2^{ρ₂}−1)·2^{26ρ₂} > 1.61510205289·10⁻⁶ and (3^{.00055}−1)·3^{24·.00055} > .00061324830, proved outright; hence D₂(n) ≤ 3·2^{ρ₂n} and D₃(n) ≤ 4·3^{.00055n}, given the certificate values | R104 (8), R109 §3.7 |
+
+**Not formalised in batch 2:**
+- building the concrete binary and ternary laws, and checking that they meet the recurrence's hypotheses;
+- the certificate values themselves, which are hypotheses here;
+- the ledger margins, which wait for the final N₀.
+
+Hölder is replaced by four-term AM–GM, which gives the same bound.
+
+**Erratum (2026-12-29).** A sentence in `effective/audits/REAUDIT_R106_R108` §5 said the layout-IV prefactor recount stays at 2¹⁴ with the new ternary constant. With the .70-bit floor in m it needs 2¹⁵. The proof uses 2²⁰, so nothing changes. The correction is marked in place.
+
 ---
 
 ## 0. Update 2026-11-29: the second route (Takagi port) and the effective side

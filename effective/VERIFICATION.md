@@ -91,7 +91,7 @@ All other code and data files are byte-identical to the audited copies.
 
 ## Audits
 
-The audit files were scrubbed for publication: internal paths, workflow approvals and personal names were removed, and references to the AI system's round texts now read "not in this repository; available on request". The mathematics, verdicts and numbers are unchanged. Hashes cited inside an audit refer to the unscrubbed working copies; the table gives both.
+The audit files were scrubbed for publication: internal paths, workflow approvals and personal names were removed, and references to the AI system's round texts now read "not in this repository; available on request". The mathematics, verdicts and numbers are unchanged, except for one erratum of 2026-12-29 (the 2¹⁴ prefactor recount under the new ternary constant needs 2¹⁵; the chain's 2²⁰ is unaffected), marked in place. Hashes cited inside an audit refer to the unscrubbed working copies; the table gives both.
 
 | Audit | sha256 (working copy) | sha256 (this repo) |
 |---|---|---|
@@ -102,5 +102,5 @@ The audit files were scrubbed for publication: internal paths, workflow approval
 | AUDIT_ASTRA_R108_2026_12_28.md | 42550ff7f6116a3c4a9f0d72a9ab1b70eb53897cd469a5b8631f70e260864efd | 6269e89c17fcbb4fa40edae67422c11fbe4aed20177f89aa25a467484d6c6b3f |
 | AUDIT_ASTRA_R109_2026_12_28.md | 1dfeca9eefc36dc72fbaa6e2c01172d57a35de86ca4e7f09076aef46ed162027 | 402561db5be1e73b111a833039f7c296116b94551141154c86a93d5102245d10 |
 | AUDIT_ASTRA_R110_2026_12_29.md | e481b8911f3c38147ed9fdf4d8dd145d501be5774f7d2e784ab05f15f5d65a01 | b305a020449777e7ed6b424c2f5340bebc9734968eff47abe8738f4116b37245 |
-| REAUDIT_R106_R108_2026_12_29.md | 5f68f355ca8f34bd46e59ec004c89fd6523c0de2512ae104d1a58e65e84ff3f5 | d844e181f19112d5981c05323cfaabf2341090500df6e04216c72c4492e62d60 |
-| REAUDIT_FOUNDATIONS_2026_12_29.md | 1fafcb7902e2280138f9ac2619985a501ce6a11f3a99e0e506e8bf12d6763bf5 | 10050ba21e19ef7a5eb605d2d30bb94880d8af5e020f589ce85cc89c216cb665 |
+| REAUDIT_R106_R108_2026_12_29.md | 5f68f355ca8f34bd46e59ec004c89fd6523c0de2512ae104d1a58e65e84ff3f5 | c66fed0e518816df2ffa0d42f7f236c8dbda2bf7a8dea33f4bdbad2eef5b8e37 |
+| REAUDIT_FOUNDATIONS_2026_12_29.md | 1fafcb7902e2280138f9ac2619985a501ce6a11f3a99e0e506e8bf12d6763bf5 | f6194a9a5ae27ad1fe251e46d1131896e54e3a20f108bb8af96e46b70bf609e8 |

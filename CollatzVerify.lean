@@ -9,3 +9,8 @@ import CollatzVerify.Effective2.ClusterStep
 import CollatzVerify.Effective2.TernaryProjection
 import CollatzVerify.Effective2.Survivor
 import CollatzVerify.Effective2.AxiomCheck
+import CollatzVerify.Effective3.Log3Bounds
+import CollatzVerify.Effective3.EntropyBounds
+import CollatzVerify.Effective3.MomentRecurrence
+import CollatzVerify.Effective3.RatePassages
+import CollatzVerify.Effective3.AxiomCheck

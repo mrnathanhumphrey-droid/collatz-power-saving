@@ -80,7 +80,7 @@ Items already checked twice: B4 (vr146), B8 (the R109 audit plus our audit of R1
   - The congruences hold mod 2^t (3^r is a unit) and mod 3^r (2^t is a unit).
   - The tilted weights factor.
   - The quadruples satisfying both relations form a subset of the product of the two collision sets.
-  - So the energy is ≤ 2^{−t}D₂(t)·3^{−r}D₃(r), giving 9·2^{−W+ρ₂t+ρ₃Lr}. With R109's D₃, the constant is 12 (re-audit §5: 11,519 < 2¹⁴).
+  - So the energy is ≤ 2^{−t}D₂(t)·3^{−r}D₃(r), giving 9·2^{−W+ρ₂t+ρ₃Lr}. With R109's D₃, the constant is 12 (re-audit §5: the product is 11,519; with the .70-bit floor in m that needs 2¹⁵, not 2¹⁴ — erratum 2026-12-29; the chain's 2²⁰ is unaffected).
 - **Edge cases:** t = 0 and r = 0.
 - **Use.** The sieve uses the restricted degree, and an energy bound with the restriction dropped.
 - **Earlier audit.** Compared with the R104 audit §3b: agrees.

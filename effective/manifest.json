@@ -38,12 +38,12 @@
   {
    "file": "REAUDIT_R106_R108_2026_12_29.md",
    "orig_sha256": "5f68f355ca8f34bd46e59ec004c89fd6523c0de2512ae104d1a58e65e84ff3f5",
-   "repo_sha256": "d844e181f19112d5981c05323cfaabf2341090500df6e04216c72c4492e62d60"
+   "repo_sha256": "c66fed0e518816df2ffa0d42f7f236c8dbda2bf7a8dea33f4bdbad2eef5b8e37"
   },
   {
    "file": "REAUDIT_FOUNDATIONS_2026_12_29.md",
    "orig_sha256": "1fafcb7902e2280138f9ac2619985a501ce6a11f3a99e0e506e8bf12d6763bf5",
-   "repo_sha256": "10050ba21e19ef7a5eb605d2d30bb94880d8af5e020f589ce85cc89c216cb665"
+   "repo_sha256": "f6194a9a5ae27ad1fe251e46d1131896e54e3a20f108bb8af96e46b70bf609e8"
   }
  ],
  "code": [
