@@ -3,3 +3,9 @@ import CollatzVerify.StoppingAudit.Sanity
 import CollatzVerify.Effective.AxiomCheck
 import CollatzVerify.EffectiveAudit.Witness
 import CollatzVerify.EffectiveAudit.Semantics
+import CollatzVerify.Effective2.LTE
+import CollatzVerify.Effective2.MixedProgression
+import CollatzVerify.Effective2.ClusterStep
+import CollatzVerify.Effective2.TernaryProjection
+import CollatzVerify.Effective2.Survivor
+import CollatzVerify.Effective2.AxiomCheck

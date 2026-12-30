@@ -71,7 +71,7 @@ Everything is in [`effective/`](effective/):
 
 - **The proof is not yet written as one self-contained document.** It is spread across the round texts (not in this repository, available on request) and the audits here. An announcement note and a full proof in LaTeX are in preparation.
 - **No independent human expert has checked it yet.** Questions, objections and errors are very welcome. Please open an issue.
-- **A Lean 4 formalisation** of the finite and combinatorial parts is planned. The certificates themselves are checked by the reproduction code.
+- **Lean 4, batch 1, done** ([`CollatzVerify/Effective2/`](CollatzVerify/Effective2/), see [STATUS.md](STATUS.md) §E). It covers R109 Lemmas 2–3, the cluster-step formulas (25)–(26), lifting the exponent with the order of 2 mod 3ⁿ, the waiting-time identity, and the survivor inequality. There is no `sorry`, and only the standard axioms are used. The finite ledgers and the moment recurrence come next. The certificates themselves are checked by the reproduction code.
 
 ## Disclosure of AI use
 

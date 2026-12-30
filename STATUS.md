@@ -1,6 +1,6 @@
 # Status
 
-*Updated 2026-11-30. Section 0 is revised (effective side); §6 is revised. Sections 1–5 and 7 (the H_S route) are unchanged.*
+*Updated 2026-12-29: new §E (effective result, Lean batch 1). Earlier: updated 2026-11-30. Section 0 is revised (effective side); §6 is revised. Sections 1–5 and 7 (the H_S route) are unchanged.*
 
 This file is the canonical status ledger, rewritten for outside readers. It carries the same facts as `docs/notes/AUDIT_2026_11_24/LEDGER.md` and the follow-up notes of 2026-11-25 (LARGE_EPS, ROUTE_F, DCB_KAPPA §Frozen statement).
 - "Audit A1–A4" are four independent read-only audit reports, in `docs/notes/AUDIT_2026_11_24/`.
@@ -15,6 +15,28 @@ This file is the canonical status ledger, rewritten for outside readers. It carr
 | SKETCH | argument outlined; the missing rigour is named |
 | OPEN | hypothesis, not proved |
 | CITED | published theorem, used and not re-proved |
+
+---
+
+## E. Update 2026-12-29: the effective result, and Lean batch 1
+
+**The effective result** is on the front page ([README.md](README.md)): N^0.9488094 for η ≥ 1/26 from log₂N ≥ 114,400,000, with C = 1. Its verification record is in [`effective/`](effective/).
+
+**PROVED-LEAN (batch 1, `CollatzVerify/Effective2/`).** No `sorry`, no `native_decide`, and only the three standard axioms; see `Effective2/AxiomCheck.lean`, 27 theorems.
+
+| File | Statement formalised | Paper source |
+|---|---|---|
+| `LTE.lean` | v₂(9^m − 1) = 3 + v₂(m); v₃((−2)^m − 1) = 1 + v₃(m); ord(2 mod 3ⁿ) = 2·3ⁿ⁻¹; 2^{3ⁿ⁻¹} = −1 mod 3ⁿ | used in R106 Lemma 4 and R109 §3.2 |
+| `MixedProgression.lean` | mixed binary–ternary progression injectivity, with exact capacity 3^{(b−t)₊}·2^d | R109 Lemma 3 |
+| `ClusterStep.lean` | smallest cluster step 2^{(M−B)₊}·3^{(s−C)₊} (iff-divisibility form), its valuations, and a counterexample showing primitivity is needed | R109 (25)–(26) |
+| `TernaryProjection.lean` | A_I injective, A_I ≤ 2u·3^b (sharper: 3A ≤ 2b·3^b), fibres mod 3^b ≤ 2u+1; the waiting-time identity in ℤ and mod 3^b; gap injectivity | R109 Lemma 2 parts 1–3; R104 (15) |
+| `Survivor.lean` | survivors satisfy s_j ≥ p(j−1) and are retained words, built on `Stopping.lemma_1_1` | R104 (10) |
+
+**Restatements and items not formalised:**
+- the survivor side condition is 2j ≤ 3n, which is cruder than the paper's but has huge room here;
+- not formalised: R109 Lemma 3's product-sum sentence, and Lemma 2 parts 4–5 (geometric domination, (21)–(22)).
+
+The integer certificates (J₂(27), J₃(25)) are outside Lean. They are checked by the reproduction code in `effective/`.
 
 ---
 
