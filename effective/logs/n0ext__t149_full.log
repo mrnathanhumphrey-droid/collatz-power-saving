@@ -1,0 +1,50 @@
+﻿[capped_run] per-core load at launch: idlest [(6, 0)], busy>50%: 6/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [6], below-normal priority, 1 BLAS thread/process
+vr149 R106 D6 check  mode=FULL  dps=40  grid=4000
+
+== W1 tangent witness table
+PASS C E  got -0.34934859680606  Astra -.349348596806
+PASS C mu0  got 0.21049740209596  Astra .210497402096
+PASS C B0  got 0.23530595387922  Astra .235305953879
+PASS C Q  got 3.1605583597436e-5  Astra .000031605584
+PASS C k  got 0.025607508064026  Astra .025607508064
+PASS C f  got 0.018386190789971  Astra .018386190790
+PASS C fp  got 0.037397051726245  Astra .037397051726
+PASS C ic  got -0.0084648923494728  Astra -.008464892350
+PASS C f' formula = numerical difference  diff 4.06e-29
+PASS C rounding: slope 0.0373954 <= f'; intercept -0.008465 <= exact
+  C: I0 0.2099253623188  J0 4.205797101449  V(1) 0.55289969381
+PASS B E  got -0.092692089477143  Astra -.092692089477
+PASS B mu0  got 0.54358800083774  Astra .543588000838
+PASS B B0  got 0.19886453519874  Astra .198864535199
+PASS B Q  got 5.1528597965272e-6  Astra .000005152860
+PASS B k  got 0.029179266020967  Astra .029179266021
+PASS B f  got 0.007995118889745  Astra .007995118890
+PASS B fp  got 0.037395439816837  Astra .037395439817
+PASS B ic  got -0.0022512316200684  Astra -.002251231620
+PASS B f' formula = numerical difference  diff 1.82e-28
+PASS B rounding: slope 0.0373954 <= f'; intercept -0.0022513 <= exact
+  B: I0 0.2049479439567  J0 4.945544554455  V(1) 0.54811468647
+
+== W2 tangent below f on x in [.01, 1.1]; convexity; k decreasing
+PASS C f(x) >= .0373954x -0.008465 on grid  min gap 1.29353e-6 at x = 0.717955
+PASS C convex (second differences > 0)  min 7.935e-10
+PASS C k decreasing on [0.9, 4.21]; sup k = k(0.9) < .05  k(lo) 0.031560983  k(hi) 0.013359272
+PASS B f(x) >= .0373954x -0.0022513 on grid  min gap 7.93331e-8 at x = 0.274052
+PASS B convex (second differences > 0)  min 5.563e-10
+PASS B k decreasing on [0.59, 13.0]; sup k = k(0.59) < .05  k(lo) 0.040391707  k(hi) 0.014979927
+
+== W3 beta endpoint validity at T = 1.1e8
+PASS C: (1.071T+1)/(c1-1000) <= 1.0711/t for t in [.0975, 1.1]  least margin 1.2457e-6 at t = 0.0975
+PASS B: .633T/(B2-1000) <= .6332/y for y in [.0499, 1.1]  least margin 0.00017706 at y = 1.1
+
+== W4 explicit finite allowance over the variable bands (vr148 Z4 formulas)
+  n0red copy: DMIN used {'B': '2000000.0', 'C': '10000000.0'}
+PASS B allowance over beta in [0.59, 13.0] < 4000  A1 0.53 A2 156.4 A3 0.064 A4 1278.3 A5 2.81 -> 1438.1
+PASS C allowance over beta in [0.9, 4.21] < 4000  A1 0.53 A2 66.4 A3 0.060 A4 521.0 A5 3.17 -> 591.1
+PASS (58) with Astra's 4000/D: 100 + 4000/J_C + 4000/J_B + 1 < 2000  1860.877
+PASS (58) with our allowances and 1000*sup k: < 2000  504.28573  (1000 sup k = 71.9527)
+PASS (12): .0373954*.99406 - .0084650 - .0022513 = .026456971324  0.026456971324
+
+SUMMARY 33/33 PASS  (FULL, 3.3s)
+[capped_run] peak job memory 0.03 GB, peak single process 0.03 GB, CPUs [6], wall 0.1 min

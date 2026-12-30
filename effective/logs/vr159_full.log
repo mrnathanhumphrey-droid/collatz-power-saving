@@ -1,0 +1,16 @@
+﻿[capped_run] per-core load at launch: idlest [(6, 0)], busy>50%: 2/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [6], below-normal priority, 1 BLAS thread/process
+vr159 N0-extension check  mode=FULL
+PASS our lg P_III at T=80911989 vs recount 296.68 (within 2 bits)  296.6834
+PASS our lg P_III at T=82000000 vs recount 296.95 (within 2 bits)  296.9484
+PASS our lg P_III at T=114400000 vs recount 303.55 (within 2 bits)  303.5537
+PASS recount clean form 2^-64.431 (T+2)^13.75 >= our P_III on T in [4.6e7, 1.24e8]  least gap 0.095926 bits at T=46000000
+PASS our least T0 = 46398900 (subagent, exact P without the +1 bit: 46,225,100)  binding below it: ['L I-III recounted', 'L union']
+   smallest margins at T0: L union 2.90341e-6; L I-III recounted 4.18875e-6; U m/D 7.63259e-6; U beta upper 7.11735e-5; E m/D 0.000215091; E+ beta 0.00110296
+PASS scan [T0, T0+300000) passes  first failure None
+PASS public candidate 47000000: all conditions hold; I-III margin 3.45827 bits
+PASS public candidate 48000000: all conditions hold; I-III margin 9.21863 bits
+PASS I-III ledger margin increasing above T0 (derivative 5.7271e-6)
+
+SUMMARY 9/9 PASS  (FULL, 15.7s)
+[capped_run] peak job memory 0.02 GB, peak single process 0.02 GB, CPUs [6], wall 0.3 min

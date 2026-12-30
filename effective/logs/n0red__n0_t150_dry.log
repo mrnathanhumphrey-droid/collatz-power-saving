@@ -1,0 +1,69 @@
+﻿[capped_run] per-core load at launch: idlest [(11, 0)], busy>50%: 6/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [11], below-normal priority, 1 BLAS thread/process
+vr150 R107 D5 check mode=DRY  dps=25  grid=400
+
+== W1 tangent witness table
+PASS C V1  got 0.5528996938054864  Astra .552899693805486
+PASS C E  got -0.3718465792213795  Astra -.371846579221379
+PASS C mu0  got 0.1813777558950521  Astra .181377755895052
+PASS C B0  got 0.2342719363193119  Astra .234271936319312
+PASS C Q  got 3.295347758638342e-5  Astra .0000329534775864
+PASS C I0  got 0.2099253623188406  Astra .209925362318841
+PASS C J0  got 4.205797101449275  Astra 4.205797101449275
+PASS C k  got 0.02585368386112854  Astra .025853683861129
+PASS C fp  got 0.03764250607049624  Astra .037642506070496
+PASS C ic  got -0.008393641413069805  Astra -.008393641413070
+PASS C f' formula = numerical difference  diff 3.28e-19
+PASS C rounding: slope 0.0376401 <= f'; intercept -0.00839365 <= exact
+  C: I0 0.2099253623188  J0 4.205797101449  V(1) 0.55289969381
+PASS B V1  got 0.5481146864686469  Astra .548114686468647
+PASS B E  got -0.128350969100112  Astra -.128350969100112
+PASS B mu0  got 0.500983720755074  Astra .500983720755074
+PASS B B0  got 0.1976537455623399  Astra .197653745562340
+PASS B Q  got 5.469372582178654e-6  Astra .0000054693725822
+PASS B I0  got 0.2049479439566999  Astra .204947943956700
+PASS B J0  got 4.945544554455446  Astra 4.945544554455446
+PASS B k  got 0.02942415435143366  Astra .029424154351434
+PASS B fp  got 0.03764011704397989  Astra .037640117043980
+PASS B ic  got -0.002316901479298036  Astra -.002316901479298
+PASS B f' formula = numerical difference  diff 1.73e-18
+PASS B rounding: slope 0.0376401 <= f'; intercept -0.00231691 <= exact
+  B: I0 0.2049479439567  J0 4.945544554455  V(1) 0.54811468647
+
+== W2 tangent below f on x in [.01, 1.1]; convexity; k decreasing
+PASS C f(x) >= .0376401x -0.00839365 on grid  min gap 1.73333e-6 at x = 0.71305
+PASS C convex (second differences > 0)  min 7.953e-8
+PASS C k decreasing on [0.9, 4.21]; sup k = k(0.9) < .05  k(lo) 0.031560983  k(hi) 0.013359272
+PASS B f(x) >= .0376401x -0.00231691 on grid  min gap 1.69721e-8 at x = 0.2825
+PASS B convex (second differences > 0)  min 5.576e-8
+PASS B k decreasing on [0.59, 13.0]; sup k = k(0.59) < .05  k(lo) 0.040391707  k(hi) 0.014979927
+
+== W3 beta endpoint validity at T = 1.1e8
+PASS C: (1.0401T+1)/(c1-1000) <= 1.0402/t for t in [.2549, 1.1]  least margin 8.3086e-5 at t = 1.1
+PASS B: .63241T/(B2-1000) <= .63255/y for y in [.04989, 1.1]  least margin 0.00012252 at y = 1.1
+PASS R107 ratio (1.0401+1/T)/(1-1000/(.2549T)) < 1.040138  1.040137105
+PASS R107 ratio .63241/(1-1000/(.04989T)) < .632526  0.6325252582
+PASS (53) at layout IV: y >= .084-.032632 > .04989 and t >= .745-cut gives .255 > .2549
+
+== W4 explicit finite allowance over the variable bands (vr148 Z4 formulas)
+  n0red copy: DMIN used {'B': '3500000.0', 'C': '18000000.0'}
+PASS B allowance over beta in [0.59, 13.0] < 2000 (R107 (55))  A1 0.53 A2 156.4 A3 0.064 A4 1278.3 A5 2.81 -> 1438.1
+PASS C allowance over beta in [0.9, 4.21] < 2000 (R107 (55))  A1 0.53 A2 66.4 A3 0.060 A4 521.0 A5 3.17 -> 591.1
+PASS used bands inside the allowance bands: 1.0402/.2549 <= 4.21, .63255/.04989 <= 13  C 4.08082  B 12.6789
+PASS (60) with R107's 2000/D and 50-bit D-replacements: < 1000  985.93852
+PASS (60) with our allowances and 1000*sup k: < 1000  509.28261  (1000 sup k = 71.9527)
+PASS 1 - .0376401 = .9623599
+PASS (61) layout I at T = 1.1e+8: t+y > .99284  0.992840983
+PASS (61) layout II at T = 1.1e+8: t+y > .99298  0.9929864587
+PASS (61) layout III at T = 1.1e+8: t+y > .99404  0.9940473923
+PASS (61) layout IV at T = 1.1e+8: t+y > .99406  0.9940650573
+PASS (61) layout I at T = 1.144e+8: t+y > .99284  0.9928413463
+PASS (61) layout II at T = 1.144e+8: t+y > .99298  0.992986822
+PASS (61) layout III at T = 1.144e+8: t+y > .99404  0.9940477557
+PASS (61) layout IV at T = 1.144e+8: t+y > .99406  0.9940654206
+PASS (61) layout IV exact expression > .99406505 at T = 1.1e8  0.994065057252
+PASS intercepts sum: .00839365 + .00231691 = .01071056
+PASS R110/R109 aside: .0376401*.99406 - .01071056 = .026705957806  0.026705957806
+
+SUMMARY 52/52 PASS  (DRY, 0.4s)
+[capped_run] peak job memory 0.02 GB, peak single process 0.02 GB, CPUs [11], wall 0.0 min

@@ -1,0 +1,37 @@
+﻿[capped_run] per-core load at launch: idlest [(5, 0)], busy>50%: 7/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [5], below-normal priority, 1 BLAS thread/process
+vr157 tier-B threshold check  mode=FULL
+PASS alpha_IV with rho3 = .00055 = .94846034085  0.948460340853254
+
+== conditions at T0 = 114400000 and at tier-B T0' = 87957781 (value > 0 means it holds)
+  L1 discards                               T0: 572.5407575             T0': 421.3930783             T0'-1: 421.3930726
+  L1 layout IV                              T0: 39644.67127             T0': 30418.56491             T0'-1: 30418.56456
+  L1 alt I-III                              T0: 198.4813988             T0': 41.18160885             T0'-1: 41.18160293
+  L1 union 1 - sum 2^-M                     T0: 1.0                     T0': 1.0                     T0'-1: 1.0
+  E1 (54) B                                 T0: 2.1754304e+10           T0': 8795.7781               T0'-1: 8795.778
+  E2 (54) C                                 T0: 2.146996051e+11         T0': 1.05766436e+11          T0'-1: 1.057664325e+11
+  E3 (61)                                   T0: 5.420578371e-6          T0': 2.689965766e-6          T0'-1: 2.689965632e-6
+  E4 U floor (X >= T - m + 1)               T0: 40000000.0              T0': 14574000.0              T0'-1: 14574000.0
+  E4 E floor (X >= .782T)                   T0: 34460000.0              T0': 13782000.0              T0'-1: 13782000.0
+  E4 E+ floor (X >= .745T)                  T0: 30228000.0              T0': 10528000.0              T0'-1: 10528000.0
+  E5 U m/D < .03847                         T0: 8.125333263e-6          T0': 8.024260766e-6          T0'-1: 8.024260761e-6
+  E5 U (K-x-g)/D < .0843                    T0: 0.0002992657278         T0': 0.0002990449855         T0'-1: 0.0002990449855
+  E5 U beta < .6305 (Thm 6 full range)      T0: 7.936314374e-5          T0': 7.768327339e-5          T0'-1: 7.768327331e-5
+  E5 E m/D < .0494                          T0: 0.0002158971963         T0': 0.0002157319157         T0'-1: 0.0002157319157
+  E5 E beta < .81                           T0: 0.001282520193          T0': 0.00127980254           T0'-1: 0.00127980254
+  E5 E+ m/D < .04705                        T0: 0.001277650862          T0': 0.001277489407          T0'-1: 0.001277489407
+  E5 E+ beta < .85                          T0: 0.001117556643          T0': 0.001114562341          T0'-1: 0.001114562341
+  E6 (f) tolerance                          T0: 27361.78304             T0': 20566.92602             T0'-1: 20566.92576
+  E6 R110 (c) surplus                       T0: 10995627.0              T0': 8454103.681             T0'-1: 8454103.47
+  E6 R110 (d) surplus                       T0: 809618.0                T0': 622475.604              T0'-1: 622475.52
+PASS every condition holds at T0 = 114,400,000
+PASS every condition holds at T0' = 87,957,781
+PASS our own least T (downward scan from 87,957,781) is within 1,000 of the subagent's  least T = 87957774 (subagent 87,957,781); first failure below it: ['E1 (54) B']
+PASS exact check on T in [T0', T0' + 200000) (every 50-th T)  first failure None
+PASS E1 closed form: B2 >= 632.55/.00014 = 4,518,214.3  4518214.28571
+PASS L1 discards margin increasing for T >= T0' (derivative 5.70997e-6 > 0)
+PASS L1 layout IV margin increasing for T >= T0' (derivative 0.000348895 > 0)
+PASS L1 alt I-III margin increasing for T >= T0' (derivative 5.91583e-6 > 0)
+
+SUMMARY 9/9 PASS  (FULL, 0.9s)
+[capped_run] peak job memory 0.02 GB, peak single process 0.02 GB, CPUs [5], wall 0.0 min

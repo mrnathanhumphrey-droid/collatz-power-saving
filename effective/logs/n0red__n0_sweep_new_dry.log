@@ -1,0 +1,11 @@
+﻿[capped_run] per-core load at launch: idlest [(9, 2)], busy>50%: 8/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [9], below-normal priority, 1 BLAS thread/process
+n0_sweep  mode=DRY  X in [77800000, 110000009] step 97
+rounding ambiguities: 0
+m   minimum 621.49 at X = 77867997   PASS
+v   minimum 33684.32998 at X = 77800970   PASS
+lo  minimum 949017 at X = 77800000   PASS
+hi  minimum 1423296 at X = 77800970   PASS
+
+SUMMARY PASS  (331959 values of X, DRY, 0.5s)
+[capped_run] peak job memory 0.01 GB, peak single process 0.01 GB, CPUs [9], wall 0.0 min

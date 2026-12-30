@@ -1,0 +1,28 @@
+﻿[capped_run] per-core load at launch: idlest [(3, 0)], busy>50%: 5/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [3], below-normal priority, 1 BLAS thread/process
+vr157b tier-B coverage of R110 links  mode=DRY
+PASS (c) IV height slack 1.0401T-(T+.0065T+m_IV)  T0: 110740.0 (R110 prints 110740) | T0': 85143.4416 | threshold ~ 100000
+PASS (c) direction .218T-m-.0065T-d0-m_IV-3  T0: 14563867.0 (R110 prints 14563867) | T0': 11197595.6815 | threshold ~ 100000
+PASS (c) conservative .218T-3m-.0065T-3  T0: 10995627.0 (R110 prints 10995627) | T0': 8454103.6815 | threshold ~ 100000
+PASS (d) .084T-2m-2  T0: 809618.0 (R110 prints 809618) | T0': 622475.604 | threshold ~ 100000
+PASS (e) .00025697T-2000  T0: 27397.368 (R110 prints 27397.368) | T0': 20602.5109836 | threshold ~ 7783010
+PASS (f) same direction .00025697T-2034-L  T0: 27361.7830375 (R110 prints 27361.78) | T0': 20566.9260211 | threshold ~ 7921489
+PASS (f) independent l-3m-.0065T-2  T0: 928428.0 (R110 prints 928428) | T0': 713819.4235 | threshold ~ 100000
+PASS (g) .218T-l-m-.021LT-3  T0: 1859493.08827 (R110 prints 1859493.08) | T0': 1429688.78284 | threshold ~ 100000
+PASS (g) .218T-3m-.021LT-3  T0: 7931513.08827 (R110 prints 7931513.08) | T0': 6098223.78284 | threshold ~ 100000
+PASS §5.2 C (1.0711-1.0401)T-1585(1.0711)/(.255-2/T)  T0: 3539742.37797 (R110 prints 3539742) | T0': 2720033.58884 | threshold ~ 214770
+PASS §5.2 B (.6332-.63241)T-1000(.6332)/(.051368-1/T)  T0: 78049.2575192 (R110 prints 78049) | T0': 57159.9038786 | threshold ~ 15603489
+PASS §8 (37a) (.03847-1/26)X-38.47 at X=T-m  T0: 892.299315385 | T0': 677.162863846 | threshold ~ 4728301
+PASS §8 .0843(X-1000)-.083866X at X=T-m  T0: 47655.70434 | T0': 36621.160162 | threshold ~ 201996
+PASS §8.5 X/26-16-d0 at X=T-m  T0: 2732113.61538 (R110 prints 2732113) | T0': 2100614.65385 | threshold ~ 100000
+PASS §8.5 (41) .005T-L-4  T0: 571994.415037 (R110 prints 571994.41) | T0': 439783.320037 | threshold ~ 100000
+PASS §8.6 (.083866*25/26-.079)T-1  T0: 187659.0 (R110 prints 187659) | T0': 144283.590756 | threshold ~ 100000
+PASS §8.6 .0074171634687X-14-L at X=T-m  T0: 815872.470766 (R110 prints 815872) | T0': 627289.48005 | threshold ~ 100000
+PASS (26) a_u slack .0065T-(1-p)(.0131T+32+L)  T0: 190484.170682 (R110 prints 190484) | T0': 146453.122482 | threshold ~ 100000
+PASS §11 .04 allowance (.04-.0065-.021L)T-2  T0: 24684.0882675 (R110 prints 24684) | T0': 18978.1883355 | threshold ~ 100000
+PASS §15 (71) .072T-(.042L+.0131(1-p))T-(1-p)(32+L)-3  T0: 68253.3472169 (R110 prints 68253) | T0': 52473.827653 | threshold ~ 100000
+PASS IV W_B > m_IV: floor(.084T)-m_IV-1-m_IV  T0: 2143399 | T0': 1647976 | threshold ~ 100000
+PASS all R110 linear links hold at T0' = 87,957,781 with thresholds below it
+
+SUMMARY 40/40 PASS  (DRY, 0.0s)
+[capped_run] peak job memory 0.02 GB, peak single process 0.02 GB, CPUs [3], wall 0.0 min

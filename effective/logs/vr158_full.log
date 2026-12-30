@@ -1,0 +1,15 @@
+﻿[capped_run] per-core load at launch: idlest [(8, 0)], busy>50%: 7/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [8], below-normal priority, 1 BLAS thread/process
+vr158 tier-C check  mode=FULL
+PASS least T with every condition (alpha_new outward .948803222): 80987222 (subagent 80987222)  binding below it: ['L1 alt I-III', 'L1 union 1-sum']
+   at T = 80987222: alt I-III margin 1.5114e-6 bits; union 1-sum 1.04762e-6; (e') 18258.796; E1' 2.14886e+11; s' 0.9938771354
+PASS least T with every condition (alpha_new exact .948803221734369): 80983572 (subagent 80983572)  binding below it: ['L1 alt I-III', 'L1 union 1-sum']
+   at T = 80983572: alt I-III margin 3.89486e-6 bits; union 1-sum 2.6997e-6; (e') 18258.251; E1' 2.14863e+11; s' 0.9938771348
+PASS every T in [Tc, Tc+100000) passes (outward alpha_new)  first failure None
+PASS ledger discards increasing at Tc (derivative 5.7057e-6)
+PASS ledger IV increasing at Tc (derivative 0.00034888)
+PASS ledger alt I-III increasing at Tc (derivative 5.893e-6)
+PASS (61') pieces: .00839365 + .0022513 = .01064495; max(.9623599, .9626046) = .9626046
+
+SUMMARY 7/7 PASS  (FULL, 21.9s)
+[capped_run] peak job memory 0.02 GB, peak single process 0.02 GB, CPUs [8], wall 0.4 min

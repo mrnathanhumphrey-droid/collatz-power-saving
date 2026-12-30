@@ -63,3 +63,10 @@ The audits, code and logs in `effective/` were copied from the private working f
 - **Code:** byte-identical, except the first comment line of `vr145_run.py` and `vr146_run.py`, which named a local tool. `vr139_r104_check.py` keeps an internal folder name in its first comment line, so that it stays byte-identical to its audited hash; that folder name is not personal information.
 - **Logs:** byte-identical. `effective/.gitattributes` stores code and logs byte-for-byte (`-text`), so the hashes in `effective/VERIFICATION.md` match the repository.
 - **Not published:** the round texts themselves, and the compiled `.exe` files.
+
+## 2026-12-30: the N₀-reduction additions to `effective/`
+
+The two audits of the threshold reductions (`REAUDIT_N0_TIERB`, `REAUDIT_RECOUNT74`), their scripts and their logs were added by a second script in the same way.
+- **Audits:** references to the computation passes that the audits check now read "the n0red / n0ext / recount74 pass" or "the first pass". Private working-folder paths now point to `effective/code/`. A pointer to private write-up notes now reads "planned for the full proof". Two decision headers lost a first name. The script asserts that no first name, machine path, private folder name or local tool name remains.
+- **Code and logs:** byte-identical to the audited copies. Their comments and output lines still use the word "subagent" for the first pass, and the logs keep the launcher's resource lines, as in the 2026-12-29 bundle. Script and log names carry a prefix for the pass that produced them; `effective/VERIFICATION.md` maps the bare log names used in the audit text.
+- **Not published:** progress notes of the passes, the exponent-push exploration (not audited), and local Lean launchers.

@@ -1,0 +1,147 @@
+﻿[capped_run] per-core load at launch: idlest [(4, 0)], busy>50%: 5/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [4], below-normal priority, 1 BLAS thread/process
+n0ext_conds  mode=DRY  dps=30  floors {'U': 40000000.0, 'E': 30000000.0, 'Ep': 30000000.0, 'B': 10000.0, 'C': 10000.0}  sweep X >= 44000000  clean-form Tmin 46000000
+clean form for T >= 46000000: P(T) <= 2^-64.4314174 (T+2)^13.75 ; used A = -64.431
+PASS exact recount <= 2^-64.431 (T+2)^13.75 on 57 heights in [46000000, 1e11]  max(lg exact - lg clean) = -0.0952137
+
+== own thresholds (least T with the continuous monotone bound > 0; exact form checked at that T and above in the scans)
+  (listed in decreasing threshold)
+  U rescaled X=T-m+1 inside swept range                                          45759999
+  floor U rescaled D=1000floor((T-m+1)/1000) >= DminU                            41601038
+  E2 R107 (54) C endpoint                                                        40802165
+  floor E+ (.745T) >= DminE+                                                     40269799
+  floor U direct D=1000floor(T/1000) >= DminU                                    40001000
+  floor E (.782T) >= DminE                                                       38364451
+  floor E Thm 8 (X=T-m) >= DminE                                                 31201041
+  E1' R106 B endpoint (B2>=801,519)                                              15603489
+  S5.2 B                                                                         15603489
+  (f') same - 34 - L                                                             8277446
+  (e') (coef)T - 2000 - 2 d0                                                     8135454
+  (f) tier-B form                                                                7921489
+  (e) tier-B form .00025697T-2000                                                7783010
+  E5 U beta upper (Thm 6)                                                        7525902
+  (37a) at X=T-m                                                                 4728313
+  E5 U m/D (D>T-1000)                                                            4546455
+  E5 E+ beta                                                                     1011905
+  E5 E beta                                                                      801981
+  E5 E m/D                                                                       291857
+  E5 U (K-x-g)/D                                                                 281001
+  S5.2 C                                                                         214770
+  B tangent floor B2-999 >= DminB                                                214142
+  S8.2 .0843(X-1000)-.083866X at X=T-m                                           202010
+  (61') s' > 0                                                                   100000
+  B band .6332/y <= 13                                                           100000
+  C tangent floor (trits) c1/L-999 >= DminC                                      100000
+  (c) IV height                                                                  100000
+  (c) direction                                                                  100000
+  (c) conservative                                                               100000
+  (d)                                                                            100000
+  (f) independent                                                                100000
+  (g)                                                                            100000
+  (g) conservative                                                               100000
+  S8.3 lower band [p(1+1/26-.084)-.59]X-14p                                      100000
+  S8.3 upper band .6305(X-1000)-p((1+1/26-.084)X+1)-.010X                        100000
+  S8.5 X/26-16-d0 at X=T-m                                                       100000
+  S8.5 (41) .005T-L-4                                                            100000
+  S8.6 a                                                                         100000
+  S8.6 b .0074171634687X-14-L                                                    100000
+  (26)                                                                           100000
+  S11 .04 allowance                                                              100000
+  (71)                                                                           100000
+  IV W_B > m_IV                                                                  100000
+  E5 U beta lower (Thm 6, r>=.0341)                                              100000
+  R107 L6 latest cut beta lower (IV, x>=(1.032632-.084)T-14)                     100000
+  R107 L6 latest cut beta upper                                                  100000
+  E5 E/E+ beta lower .60 (s_T>=p(T-1), D<=T)                                     100000
+  E5 E+ m/D (m<=.0341T)                                                          100000
+  Thm 8 E m/D at X=T-m                                                           100000
+  Thm 8 E beta at X=T-m                                                          100000
+  R107 (53)/R110 (17) t: .255-2/T > .2549                                        100000
+  R107 (53)/R110 (17) y: .051368-1/T > .04989                                    100000
+  used bands in allowance bands (C 1.0402/.2549<=4.21, B .6332/.04989<=13)       100000
+  INFO (not a tier-C condition) R107 (54) B, tier-B form (replaced by E1' in tier C)           threshold 87957608
+  INFO (not a tier-C condition) R107 (61) row I (R107 layout I, not in chain)                  threshold 99632516
+  INFO (not a tier-C condition) R107 (61) row II                                               threshold 65331731
+  INFO (not a tier-C condition) R107 (61) row III                                              threshold 61709334
+  INFO (not a tier-C condition) R107 (12) .99230 (N-R107-d: do not use)                        threshold 107092639
+  INFO (not a tier-C condition) R106 own C endpoint at t=.0975, B1<=1.071T+1 (vr149 W3)        threshold 109866411
+  INFO (not a tier-C condition) R107 ratio bound 1.040138 (intermediate)                       threshold 107409810
+  INFO (not a tier-C condition) R107 ratio bound .632526 (intermediate)                        threshold <=1e4
+
+== least T0
+PASS every continuous condition holds at T0 and is monotone (own thresholds <= T0)
+PASS rigorous T0 (clean ledger line + continuous bounds) = 46241662; ledger-clean threshold 46241662, largest other threshold 45759999 (U rescaled X=T-m+1 inside swept range)  clean-form Tmin 46000000
+   at T0: discards 183.9256, IV 15866.45, I-III(clean) 6.361711e-7, perturbation 44498874.0 bits; 1-sum 4.4096e-7 ; at T0-1: I-III(clean) -5.11284e-6
+PASS ledger discards line increasing for T >= T0 (derivative 5.6656e-6)
+PASS ledger IV line increasing for T >= T0 (derivative 0.00034875)
+PASS ledger I-III clean line increasing for T >= T0 (derivative 5.749e-6)
+PASS ledger with exact recount P(T): bisection least T = 46225100 (recount74: 46,225,100)
+PASS R109 prefactor 2^80(T+2)^16: least T = 80987222 (vr158: 80,987,222)  binding there: ['Mn', 'U']
+PASS every T in [T0, T0+2000): all exact conditions + exact-P ledger  first failure None
+   below T0: 2000 of the 2000 heights in [T0-2000, T0) also pass with exact P; largest failing height there: None
+PASS coarse scan T in [T0, 80987222) step 99991: every exact condition and the exact ledger hold  first failure None
+PASS continuous bounds never exceed the exact forms on the scan (they are lower bounds)  violation None
+
+== margins at T0 = 46241662 (exact forms), smallest relative first
+  E1' R106 B endpoint (B2>=801,519)                                              exact 5.749352e+10     cont 5.7493144e+10    own thr 15603489
+  E2 R107 (54) C endpoint                                                        exact 6.4140506e+9     cont 6.4140506e+9     own thr 40802165
+  (61') s' > 0                                                                   exact 0.9938675        cont 0.9938675        own thr 100000
+  (e') (coef)T - 2000 - 2 d0                                                     exact 9551.4446        cont 9549.9002        own thr 8135454
+  (f') same - 34 - L                                                             exact 9515.8596        cont 9514.3152        own thr 8277446
+  B band .6332/y <= 13                                                           exact 0.67330791       cont 0.67325443       own thr 100000
+  floor U rescaled D=1000floor((T-m+1)/1000) >= DminU                            exact 4463000.0        cont 4462138.5        own thr 41601038
+  floor U direct D=1000floor(T/1000) >= DminU                                    exact 6241000.0        cont 6240663.0        own thr 40001000
+  U rescaled X=T-m+1 inside swept range                                          exact 463145           cont 463137.54        own thr 45759999
+  floor E (.782T) >= DminE                                                       exact 6160000.0        cont 6159979.7        own thr 38364451
+  floor E Thm 8 (X=T-m) >= DminE                                                 exact 14463000.0       cont 14462137.0       own thr 31201041
+  floor E+ (.745T) >= DminE+                                                     exact 4450000.0        cont 4449038.2        own thr 40269799
+  B tangent floor B2-999 >= DminB                                                exact 2364352.0        cont 2364341.7        own thr 214142
+  C tangent floor (trits) c1/L-999 >= DminC                                      exact 7428686.0        cont 7428686.0        own thr 100000
+  (c) IV height                                                                  exact 44771.843        cont 44761.929        own thr 100000
+  (c) direction                                                                  exact 5886877.5        cont 5886859.4        own thr 100000
+  (c) conservative                                                               exact 4444554.5        cont 4444532.1        own thr 100000
+  (d)                                                                            exact 327261.61        cont 327246.68        own thr 100000
+  (e) tier-B form .00025697T-2000                                                exact 9882.7199        cont 9882.7199        own thr 7783010
+  (f) tier-B form                                                                exact 9847.1349        cont 9847.1349        own thr 7921489
+  (f) independent                                                                exact 375289.2         cont 375265.87        own thr 100000
+  (g)                                                                            exact 751628.01        cont 751620.49        own thr 100000
+  (g) conservative                                                               exact 3206008.0        cont 3205985.6        own thr 100000
+  S5.2 C                                                                         exact 1426833.9        cont 1426833.9        own thr 214770
+  S5.2 B                                                                         exact 24204.167        cont 24204.167        own thr 15603489
+  (37a) at X=T-m                                                                 exact 337.7566         cont 337.75654        own thr 4728313
+  S8.2 .0843(X-1000)-.083866X at X=T-m                                           exact 19212.704        cont 19212.701        own thr 202010
+  S8.3 lower band [p(1+1/26-.084)-.59]X-14p                                      exact 542360.75        cont 542360.65        own thr 100000
+  S8.3 upper band .6305(X-1000)-p((1+1/26-.084)X+1)-.010X                        exact 813125.18        cont 813125.05        own thr 100000
+  S8.5 X/26-16-d0 at X=T-m                                                       exact 1104339.9        cont 1104338.9        own thr 100000
+  S8.5 (41) .005T-L-4                                                            exact 231202.73        cont 231202.73        own thr 100000
+  S8.6 a                                                                         exact 75853.111        cont 75853.111        own thr 100000
+  S8.6 b .0074171634687X-14-L                                                    exact 329774.82        cont 329774.77        own thr 100000
+  (26)                                                                           exact 76988.285        cont 76988.285        own thr 100000
+  S11 .04 allowance                                                              exact 9976.3719        cont 9976.3719        own thr 100000
+  (71)                                                                           exact 27579.536        cont 27579.536        own thr 100000
+  IV W_B > m_IV                                                                  exact 866402           cont 866381.78        own thr 100000
+  E5 U m/D (D>T-1000)                                                            exact 7.6297697e-6     cont 7.6297697e-6     own thr 4546455
+  E5 U (K-x-g)/D                                                                 exact 0.00029818342    cont 0.00029818342    own thr 281001
+  E5 U beta upper (Thm 6)                                                        exact 7.1126654e-5     cont 7.1126654e-5     own thr 7525902
+  E5 U beta lower (Thm 6, r>=.0341)                                              exact 0.0094461542     cont 0.0094461542     own thr 100000
+  R107 L6 latest cut beta lower (IV, x>=(1.032632-.084)T-14)                     exact 0.0085199493     cont 0.0085199493     own thr 100000
+  R107 L6 latest cut beta upper                                                  exact 0.01004021       cont 0.01004021       own thr 100000
+  E5 E m/D                                                                       exact 0.00021508681    cont 0.00021508681    own thr 291857
+  E5 E beta                                                                      exact 0.0012691954     cont 0.0012691954     own thr 801981
+  E5 E/E+ beta lower .60 (s_T>=p(T-1), D<=T)                                     exact 0.03092974       cont 0.03092974       own thr 100000
+  E5 E+ m/D (m<=.0341T)                                                          exact 0.0012768592     cont 0.0012768592     own thr 100000
+  E5 E+ beta                                                                     exact 0.0011028754     cont 0.0011028754     own thr 1011905
+  Thm 8 E m/D at X=T-m                                                           exact 0.0093991004     cont 0.0093991004     own thr 100000
+  Thm 8 E beta at X=T-m                                                          exact 0.15227881       cont 0.15227881       own thr 100000
+  R107 (53)/R110 (17) t: .255-2/T > .2549                                        exact 9.9956749e-5     cont 9.9956749e-5     own thr 100000
+  R107 (53)/R110 (17) y: .051368-1/T > .04989                                    exact 0.0014779784     cont 0.0014779784     own thr 100000
+  used bands in allowance bands (C 1.0402/.2549<=4.21, B .6332/.04989<=13)       exact 0.12918399       cont 0.12918399       own thr 100000
+  ledger (exact P) at T0: discards 183.9256 IV 15866.45 I-III 0.09522349 pert 44498874.0 1-sum 0.0638728
+  T=46225100: I-III clean -0.09521325 / exact 4.541547e-7 bits; discards 183.8318; IV 15860.67
+  T=50000000: I-III clean 21.66891 / exact 21.76415 bits; discards 205.2323; IV 17177.2
+  T=60000000: I-III clean 79.83219 / exact 79.92746 bits; discards 262.035; IV 20665.16
+  T=70000000: I-III clean 138.5543 / exact 138.6496 bits; discards 318.9595; IV 24153.53
+  T=80000000: I-III clean 197.6854 / exact 197.7807 bits; discards 375.9733; IV 27642.2
+
+SUMMARY 11/11 PASS  (DRY, 2.6s)
+[capped_run] peak job memory 0.02 GB, peak single process 0.02 GB, CPUs [4], wall 0.0 min

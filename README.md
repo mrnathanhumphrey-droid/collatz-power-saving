@@ -6,12 +6,12 @@ Let T be the Collatz shortcut map, T(n) = n/2 for even n and (3n+1)/2 for odd n.
 
 ## The result
 
-> **Theorem.** For every η ≥ 1/26 and every N with log₂N ≥ 114,400,000,
+> **Theorem.** For every η ≥ 1/26 and every N with log₂N ≥ 48,000,000,
 >
 > #{ n ∈ [N, 2N) : σ(n) > (1+η)·log₂N } ≤ N^0.9488094.
 
 - **What it improves.** The Terras–Lagarias density argument gives the exponent 1 − r = H₂(1/log₂3) = 0.9499555… for this count. The theorem saves δ* = 1.146·10⁻³ below that.
-- **What is new is effectiveness.** The threshold is explicit (N₀ = 2^114,400,000) and so is the constant (C = 1). An earlier version of this saving, recorded in this repository, had an ineffective N₀ coming from a p-adic Subspace-type theorem.
+- **What is new is effectiveness.** The threshold is explicit (N₀ = 2^48,000,000) and so is the constant (C = 1). An earlier version of this saving, recorded in this repository, had an ineffective N₀ coming from a p-adic Subspace-type theorem.
 - **Classical tools only:**
   - Fourier analysis of parity words over 2-adic and 3-adic residues;
   - integer-certified fourth moments of the two residue laws;
@@ -30,25 +30,36 @@ Let T be the Collatz shortcut map, T(n) = n/2 for even n and (3n+1)/2 for odd n.
 Words with a "clean cut" in some layout
   ⇒  fourth moments  D₂(n) ≤ 3·2^(0.00000233 n),  D₃(n) ≤ 4·3^(0.00055 n)   (integer certificates)
   +  degree-sensitive large sieve with separation 2^(−W)
-  ⇒  counted at exponent ≤ 0.948806677 (layout IV) or 0.948803222 (shifted layout III)
+  ⇒  counted at exponent ≤ 0.948460341 (layout IV) or 0.948803222 (shifted layout III)
 
 Words with no clean cut in any layout
   ⇒  small-height rational approximations: 3^s ≈ U/V 2-adically, 2^B ≈ −e/X 3-adically
   ⇒  excluded by interpolation determinants (explicit certified surplus)
      or forced into an alternative layout that accepts them
 
-Ledger: every alternative fits under N^0.9488094; the binding margin is 23.8 bits at layout IV.
+Ledger: every alternative fits under N^0.9488094; the binding margin is 9.2 bits, on lines I–III.
 ```
 
 | Quantity | Value |
 |---|---|
 | Target exponent | 0.9488094 (δ* = 1.14614·10⁻³) |
-| Threshold | log₂N₀ = 114,400,000 |
+| Threshold | log₂N₀ = 48,000,000 (proved from 46,398,900) |
 | Constant | C = 1 |
 | Depth parameter | η ≥ 1/26 |
 | Binary moment rate | ρ₂ = 0.00000233, from J₂(27) on a 2²⁷-point convolution |
 | Ternary moment rate | ρ₃ = 0.00055, from J₃(25) at level 3²⁵ |
-| Least margin | 23.8 bits (layout IV) |
+| Least margin | 9.2 bits at log₂N = 48,000,000 (lines I–III); layout IV ≈ 16,480 bits, discards ≈ 194 bits |
+
+**Threshold history.** The first public version used log₂N₀ = 114,400,000. Three audited reductions brought it down, with the exponent and the constant unchanged:
+
+| Step | log₂N₀ | What changed |
+|---|---|---|
+| First version | 114,400,000 | set by a literal floor in one template theorem, not by the ledger |
+| Tier B | 87,957,781 | templates re-certified at lower floors; the sharper ternary rate ρ₃ used in layout IV |
+| Tier C | 80,987,222 | a sharper tangent step inside one exclusion inequality |
+| Recount | 46,398,900 | the lines I–III prefactor recounted, 2⁸⁰(T+2)¹⁶ → 2^(−64.431)(T+2)^13.75, with all template floors extended |
+
+The theorem is stated from 48,000,000, which leaves 9.2 bits of margin over the proved 46,398,900.
 
 ## How it was checked
 
@@ -64,17 +75,18 @@ Every input the theorem depends on has been checked **twice, independently, at t
 
 Everything is in [`effective/`](effective/):
 - [`effective/VERIFICATION.md`](effective/VERIFICATION.md): every script, what it checks, its sha256, its logs, and how to rerun it.
-- [`effective/audits/`](effective/audits/): the round audits (R104–R110) and the two second-pass audits. Start with [`REAUDIT_R106_R108`](effective/audits/REAUDIT_R106_R108_2026_12_29.md) and [`REAUDIT_FOUNDATIONS`](effective/audits/REAUDIT_FOUNDATIONS_2026_12_29.md); each ends with a summary table.
+- [`effective/audits/`](effective/audits/): the round audits (R104–R110) and the two second-pass audits. Start with [`REAUDIT_R106_R108`](effective/audits/REAUDIT_R106_R108_2026_12_29.md) and [`REAUDIT_FOUNDATIONS`](effective/audits/REAUDIT_FOUNDATIONS_2026_12_29.md); each ends with a summary table. The threshold reductions are audited in [`REAUDIT_N0_TIERB`](effective/audits/REAUDIT_N0_TIERB_2026_12_29.md) (tiers B and C) and [`REAUDIT_RECOUNT74`](effective/audits/REAUDIT_RECOUNT74_2026_12_29.md) (the prefactor recount and the extension to 46,398,900).
 - [`effective/code/`](effective/code/) and [`effective/logs/`](effective/logs/).
 
 ## Status
 
 - **The proof is not yet written as one self-contained document.** It is spread across the round texts (not in this repository, available on request) and the audits here. An announcement note and a full proof in LaTeX are in preparation.
 - **No independent human expert has checked it yet.** Questions, objections and errors are very welcome. Please open an issue.
-- **Lean 4, batches 1 and 2, done** (see [STATUS.md](STATUS.md) §E). There is no `sorry`, and only the standard axioms are used.
+- **Lean 4, batches 1–3** (see [STATUS.md](STATUS.md) §E). There is no `sorry`, and only the standard axioms are used.
   - [`CollatzVerify/Effective2/`](CollatzVerify/Effective2/) covers R109 Lemmas 2–3, the cluster-step formulas (25)–(26), lifting the exponent with the order of 2 mod 3ⁿ, the waiting-time identity, and the survivor inequality.
   - [`CollatzVerify/Effective3/`](CollatzVerify/Effective3/) covers rational bounds on log₂3, h and z, the fourth-moment recurrence in full generality, and both rate inequalities behind ρ₂ and ρ₃.
-  - The certificate values themselves are checked by the reproduction code, and the ledger margins come next.
+  - [`CollatzVerify/Effective4/`](CollatzVerify/Effective4/) covers the ledger: both ledger exponents, a bound on log₂(T+2) that covers every T ≥ 48,000,000, the lines I–III prefactor from its 13-factor count, and the ledger itself. Every line has at least 2 bits of margin for all T ≥ 48,000,000, so the three terms sum to at most 3/4.
+  - The certificate values themselves are checked by the reproduction code.
 
 ## Disclosure of AI use
 

@@ -1,0 +1,251 @@
+﻿[capped_run] per-core load at launch: idlest [(29, 2)], busy>50%: 7/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [29], below-normal priority, 1 BLAS thread/process
+n0_ledger  mode=FULL  window=6000
+
+== S1 terms using the ternary moment rate
+PASS S1.0 h, z, L match note/01 to 20 digits
+  ternary charge rho3*L*.63241/4: old 0.0004841582418975  new 0.0001378225935736
+  alpha_IV old 0.94880667650157  new 0.94846034085325  drop 0.0003463356
+PASS S1.1 alpha_IV(old) = .9488066765 (vr151 X1)  0.94880667650157
+PASS S1.2 alpha_IV(new) = .9484603 (vr151 X2)  0.94846034085325
+  constant product old 9283.3899 (lg 13.1804), new 11518.890 (lg 13.4917); floor cost 14(1-h) = 0.70062 bits
+PASS S1.3 constant products 9283.39 / 11518.89 (RA §5 X3)
+PASS S1.4 new product incl. floor: lg(11519)+.70 = 14.19233 > 14, < 15 -> honest recount prefactor 2^15 (2^14 recount fails with constant 4)
+PASS S1.4b old product incl. floor < 14 (the 2^14 recount held only with constant 3)  13.88105
+PASS S1.5 alpha_new (R109 (73)) already uses .00055 = .948803221734369  0.9488032217343692
+PASS S1.6 alpha_I,II (R110 11.2) already uses .00055 = .948803203094  0.9488032030943692
+  (for reference only, NOT in the chain) alpha_new with old rho3 would be 0.94914955738269
+PASS S1.7 H2(.63241) = .948803640827858 (rho-free)  0.9488036408278580
+PASS S1.8 rho3 > rho2 still (R107 (30) discards -(rho3-rho2)L(nA+nB))
+
+== S2 ledger  M_i(T) = (theta - alpha_i)T - lg(prefactor_i);  need sum 2^-M_i < 1
+  T=110000000  M_disc 547.37015  M_IV(old,2^20) 12.455543  M_IV(new,2^20) 38109.376  M_new 172.20236
+  T=114400000  M_disc 572.54075  M_IV(old,2^20) 23.873101  M_IV(new,2^20) 39644.671  M_new 198.48139
+PASS S2.1 R109 outward ledger reproduced at T0: 572.52 / 23.81 / 198.45
+PASS S2.2 outward IV(old) at T0 = 23.816082 (vr151 X5 / RA §5); exact-alpha value printed  outward 23.816081635 exact 23.873101138
+  ledger exact, IV new rho3, 2^20              least T with sum<1: 80983572   (sum at T 0.999997; M_new 0.000003, M_IV 27985.34)
+  ledger R109-outward, IV new rho3, 2^20       least T with sum<1: 80987222   (sum at T 0.999998; M_new 0.000001, M_IV 27981.82)
+  ledger exact, IV OLD rho3, 2^20              least T with sum<1: 105189778   (sum at T 0.999999; M_new 143.5156, M_IV 0.000001)
+  ledger exact, IV OLD rho3, 2^14 recount      least T with sum<1: 102868525   (sum at T 0.999999; M_new 129.6894, M_IV 0.000001)
+  M_disc > 0 from T = 13373194
+  M_IVold > 0 from T = 105189778
+  M_IVnew > 0 from T = 607721
+  M_new > 0 from T = 80983572
+PASS S2.3 every M_i increasing for T >= 1e7 (derivative > 0)
+PASS S3.0 par(T0) = R110 §2 table
+
+== S3 conditions: 70
+PASS S3.1 uniform bounds g <= exact f on random T in [5e7,2e8]  violations 0
+  [Aa] U direct: X=T >= Dmin_U=100000000                                      thr 100000000   (exact)  f(T0)=14400000
+  [Aa] U rescaled: X >= T-m+1 >= Dmin_U=100000000                             thr 103999995   (exact)  f(T0)=10000011
+  [Aa] E at x1: X=K-x1 >= Dmin_E=80000000                                     thr 102301790   (exact)  f(T0)=9460800
+  [Aa] E+ at IV first cut: X >= Dmin_E+=80000000                              thr 107382549   (exact)  f(T0)=5228000
+  [Aa] E in R106 Thm8: X=T-m >= Dmin_E=80000000                               thr 83199994    (exact)  f(T0)=30000010
+  [A] vr149/150 W4 DMIN_B=5000000: B2 >= floor(.084T)-mIV                    thr 97336810    (exact)  f(T0)=876500
+  [A] vr149/150 W4 DMIN_C=28000000: c1 >= .255T-2                            thr 109803930   (exact)  f(T0)=1171998.000
+  [BC] U direct: X=T >= Dmin_U=70000000                                       thr 70000000    (exact)  f(T0)=44400000
+  [BC] U rescaled: X >= T-m+1 >= Dmin_U=70000000                              thr 72799985    (exact)  f(T0)=40000011
+  [BC] E at x1: X=K-x1 >= Dmin_E=55000000                                     thr 70332480    (exact)  f(T0)=34460800
+  [BC] E+ at IV first cut: X >= Dmin_E+=55000000                              thr 73825503    (exact)  f(T0)=30228000
+  [BC] E in R106 Thm8: X=T-m >= Dmin_E=55000000                               thr 57199988    (exact)  f(T0)=55000010
+  [aBC] vr149/150 W4 DMIN_B=3500000: B2 >= floor(.084T)-mIV                    thr 68135667    (exact)  f(T0)=2376500
+  [aBC] vr149/150 W4 DMIN_C=18000000: c1 >= .255T-2                            thr 70588244    (exact)  f(T0)=11171998.000
+  [R] R106 Thm6 statement T >= 1.1e8 (literal)                               thr 110000000   (exact)  f(T0)=4400000
+  [R] U rescaled as stated: X >= 1.1e8-1000                                  thr 114398947   (exact)  f(T0)=1011
+  [AaBC] U direct m/D < .03847                                                  thr 4535909     (exact threshold <= this (window 6000 exhausted))  f(T0)=978.00000
+  [AaBC] U direct (K-x)/D < .0843                                               thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=34320.0000
+  [AaBC] U band low at IV last cut: p(x-1) >= .59D                              thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=974704.48078
+  [AaBC] U band high at x_e: px+.021T <= .6305D                                 thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=835334.14492
+  [AaBC] E m/D < .0494                                                          thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=19334.0000
+  [AaBC] E band high .63241T <= .81D                                            thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=114896.00000
+  [AaBC] E band low p(T-1) >= .60D                                              thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=18502363.177
+  [AaBC] E+ m_IV/D < .04705                                                     thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=276877.40000
+  [AaBC] E+ band high .63241T <= .85D                                           thr 1009395     (exact)  f(T0)=96096.00000
+  [AaBC] E Thm8 m/D < .0494 at X=T-m                                            thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=1034010.0000
+  [AaBC] rescaled U (37a) (.03847-1/26)X-38.47                                  thr 4728300     (exact)  f(T0)=892.29932384
+  [AaBC] rescaled U (37b) .000434X-84.3                                         thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=47655.704774
+  [AaBC] rescaled U band low                                                    thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=1341791.4592
+  [AaBC] rescaled U band high                                                   thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=2012568.9123
+  [AaBC] rescaled U numerator case 1: X/26-16-d0                                thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=2732113.6538
+  [AaBC] rescaled U (41) .005T-L-4                                              thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=571994.41503
+  [AaBC] rescaled U denominator case 1                                          thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=187659.00000
+  [AaBC] rescaled U denominator case 2 (bracket .0074171634687)                 thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=815872.47818
+  [AaBC] R107 (54) C, chain form (R110 §5.2, B1<=1.0401T, 1585-bit rounding)    thr 64655577    (exact)  f(T0)=4974.4426939
+  [R] R107 (54) C, printed ratio at t=.2549                                  thr 40818161    (exact)  f(T0)=0.0000643219
+  [AaB] R107 (54) B, chain form (IV y>=.051368-1/T)                            thr 87957781    (exact)  f(T0)=3701.9113136
+  [R] R107 (54) B, printed ratio at y=.04989                                 thr 90563526    (exact)  f(T0)=0.0000291756
+  [AaBC] R106 (11) C, chain form                                                thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=3539742.3779
+  [R] R106 (11) C, printed generic band t>=.0975, lambda<1.071T              thr 109866411   (exact)  f(T0)=0.0000039632
+  [AaBC] R106 (11) B, chain form                                                thr 15603489    (exact)  f(T0)=78049.257519
+  [R] R106 (11) B, printed .0499T >= 3.17e6                                  thr 63527055    (exact)  f(T0)=2538560.0000
+  [AaBC] (53) t: .255-2/T > .2549                                               thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=0.0000999825
+  [AaBC] (53) y: .051368-1/T > .04989                                           thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=0.0014779912
+  [AaB] (61) IV: (1-.032632-.01071056-1000/T)/.9623599 > .99406                thr 71644498    (exact)  f(T0)=0.0000054205
+  [C] (61') mixed tangents: coef12' - .0262 > 0                              thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=0.0002502731
+  [AaB] (f) same-direction .00025697T-2034-L                                   thr 7921489     (exact)  f(T0)=27361.783037
+  [C] (f') same-direction with (61'): (coef12'-.0262)T-2034-L                thr 8277446     (exact)  f(T0)=26595.661100
+  [AaB] §14.2 tolerance .000256971324T-34-L minus c0=2000                      thr 7921448     (exact)  f(T0)=27361.934503
+  [AaB] (e) .00025697T-2000                                                    thr 7783010     (exact)  f(T0)=27397.368000
+  [AaBC] (c) conservative .218T-3m-.0065T-3                                     thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=10995627.000
+  [AaBC] (c) IV height 1.0401T-(T+.0065T+mIV)                                   thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=110740.0000
+  [AaBC] (d) .084T-2m-2                                                         thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=809618.000
+  [AaBC] (f) independent l-3m-.0065T-2                                          thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=928428.0000
+  [AaBC] (g) .218T-l-m-.021LT-3                                                 thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=1859493.0882
+  [AaBC] (g) .218T-3m-.021LT-3                                                  thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=7931513.0882
+  [AaBC] (i) Lb-d0-32 >= 0 (and < L)                                            thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=0.3872943942
+  [AaBC] (26) .0065T-(1-p)(.0131T+32+L)                                         thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=190484.17068
+  [AaBC] (71) .072T-(.071403T+(1-p)(32+L)+3)                                    thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=68253.347216
+  [AaBC] .04 allowance (.04-.0065-.021L)T-2                                     thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=24684.088267
+  [AaBC] R109 §2 left common .096115T-3                                         thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=10995553.000
+  [AaBC] R109 §2 right common T-x_max-m-1                                       thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=809619
+  [AaBC] R109 §13.1 L0 indep .008115T-3                                         thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=928353.00000
+  [AaBC] R109 §13.2 A' indep .016254T-3                                         thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=1859454.6000
+  [AaBC] R109 §1 F2 case 1 .00164T-1                                            thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=187615.00000
+  [AaBC] W2 block B' longer than m: T-x*-m                                      thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=237620
+  [AaBC] W2 u <= Lb+1 < m                                                       thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=2901316.6127
+  [AaBC] IV W_B > m_IV: .084T-2mIV-1 (Lemma 2 collinearity)                     thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=2143399.000
+  [AaBC] IV first cut > m (link (c))                                            thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=28505110
+  [AaBC] x1 < x_e (alternative I cut range)                                     thr 1000000     (exact threshold <= this (window 6000 exhausted))  f(T0)=79851200
+PASS S3.2 every threshold determined
+
+== S4 tiers (exponent .9488094 unchanged; ledger = exact, IV new rho3, prefactor 2^20(T+2)^10)
+  Tier A: T0' = 109803930   binding: vr149/150 W4 DMIN_C=28000000: c1 >= .255T-2 (thr 109803930); ledger thr 80983572
+PASS S4.A all tier-A conditions and the ledger hold at T0'=109803930
+      next: vr149/150 W4 DMIN_C=28000000: c1 >= .255T-2                        thr 109803930  margin at T0' 0.150
+      next: E+ at IV first cut: X >= Dmin_E+=80000000                          thr 107382549  margin at T0' 1803928
+      next: U rescaled: X >= T-m+1 >= Dmin_U=100000000                         thr 103999995  margin at T0' 5580705
+      next: E at x1: X=K-x1 >= Dmin_E=80000000                                 thr 102301790  margin at T0' 5866674
+      next: U direct: X=T >= Dmin_U=100000000                                  thr 100000000  margin at T0' 9803930
+      next: vr149/150 W4 DMIN_B=5000000: B2 >= floor(.084T)-mIV                thr 97336810  margin at T0' 640412
+      ledger at T0': M_disc 546.24867  M_IV(new) 38040.9625  M_new 171.03217  sum 3.2672700
+      layout parameters: m 4223226 mIV 3583118 XU 105580705 XE 85866674 XE+ 81803928 B2min 5640412 c1min 28000000.150
+  Tier a: T0' = 107382549   binding: E+ at IV first cut: X >= Dmin_E+=80000000 (thr 107382549); ledger thr 80983572
+PASS S4.a all tier-a conditions and the ledger hold at T0'=107382549
+      next: E+ at IV first cut: X >= Dmin_E+=80000000                          thr 107382549  margin at T0' 0
+      next: U rescaled: X >= T-m+1 >= Dmin_U=100000000                         thr 103999995  margin at T0' 3252452
+      next: E at x1: X=K-x1 >= Dmin_E=80000000                                 thr 102301790  margin at T0' 3973154
+      next: U direct: X=T >= Dmin_U=100000000                                  thr 100000000  margin at T0' 7382549
+      next: R107 (54) B, chain form (IV y>=.051368-1/T)                        thr 87957781  margin at T0' 2719.4680367
+      next: E in R106 Thm8: X=T-m >= Dmin_E=80000000                           thr 83199994  margin at T0' 23252451
+      ledger at T0': M_disc 532.40003  M_IV(new) 37196.0790  M_new 156.58696  sum 7.2883194
+      layout parameters: m 4130098 mIV 3504102 XU 103252452 XE 83973154 XE+ 80000000 B2min 5516032 c1min 27382547.995
+  Tier B: T0' = 87957781   binding: R107 (54) B, chain form (IV y>=.051368-1/T) (thr 87957781); ledger thr 80983572
+PASS S4.B all tier-B conditions and the ledger hold at T0'=87957781
+      next: R107 (54) B, chain form (IV y>=.051368-1/T)                        thr 87957781  margin at T0' 0.0000236941
+      next: E+ at IV first cut: X >= Dmin_E+=55000000                          thr 73825503  margin at T0' 10528547
+      next: U rescaled: X >= T-m+1 >= Dmin_U=70000000                          thr 72799985  margin at T0' 14574794
+      next: (61) IV: (1-.032632-.01071056-1000/T)/.9623599 > .99406            thr 71644498  margin at T0' 0.0000026899
+      next: vr149/150 W4 DMIN_C=18000000: c1 >= .255T-2                        thr 70588244  margin at T0' 4429232.155
+      next: E at x1: X=K-x1 >= Dmin_E=55000000                                 thr 70332480  margin at T0' 13782985
+      ledger at T0': M_disc 421.39307  M_IV(new) 30418.5649  M_new 41.181608  sum 4.0095946
+      layout parameters: m 3382988 mIV 2870238 XU 84574794 XE 68782985 XE+ 65528547 B2min 4518215 c1min 22429232.155
+  Tier C: T0' = 80983572   binding: LEDGER sum<1 (thr 73825503); ledger thr 80983572
+PASS S4.C all tier-C conditions and the ledger hold at T0'=80983572
+      next: E+ at IV first cut: X >= Dmin_E+=55000000                          thr 73825503  margin at T0' 5332762
+      next: U rescaled: X >= T-m+1 >= Dmin_U=70000000                          thr 72799985  margin at T0' 7868825
+      next: vr149/150 W4 DMIN_C=18000000: c1 >= .255T-2                        thr 70588244  margin at T0' 2650808.860
+      next: E at x1: X=K-x1 >= Dmin_E=55000000                                 thr 70332480  margin at T0' 8329154
+      next: U direct: X=T >= Dmin_U=70000000                                   thr 70000000  margin at T0' 10983572
+      next: vr149/150 W4 DMIN_B=3500000: B2 >= floor(.084T)-mIV                thr 68135667  margin at T0' 659966
+      ledger at T0': M_disc 381.58495  M_IV(new) 27985.3452  M_new 0.0000038  sum 0.9999973
+      layout parameters: m 3114748 mIV 2642654 XU 77868825 XE 63329154 XE+ 60332762 B2min 4159966 c1min 20650808.860
+
+  reference-only (literal statements, not needed by the chain):
+    R106 Thm6 statement T >= 1.1e8 (literal)                           thr 110000000; at A -196070; at C -29016428
+    U rescaled as stated: X >= 1.1e8-1000                              thr 114398947; at A -4418295; at C -32130175
+    R107 (54) C, printed ratio at t=.2549                              thr 40818161; at A 0.0000628285; at C 0.0000495993
+    R107 (54) B, printed ratio at y=.04989                             thr 90563526; at A 0.0000245359; at C -0.000016565
+    R106 (11) C, printed generic band t>=.0975, lambda<1.071T          thr 109866411; at A -5.690697320; at C -0.000035669
+    R106 (11) B, printed .0499T >= 3.17e6                              thr 63527055; at A 2309216.1070; at C 871080.2428
+  (61') value at T0: 0.9938808818, coef12' 0.026450273129; at tier C: 0.9938771348
+
+== S5 margin table (bits unless ratio) at T0 and the tiers
+  condition                                                                          T0              A0              A1               B               C
+  ledger M_disc                                                            572.54075753    546.24867130    532.40003170    421.39307828    381.58495388
+  ledger M_IV (old rho3, 2^20)                                             23.873101138    11.947285347    5.6743593517    -44.35020127    -62.15262921
+  ledger M_IV (new rho3, 2^20)                                             39644.671269    38040.962570    37196.079085    30418.564906    27985.345282
+  ledger M_IV (new rho3, 2^15 recount)                                     39649.671269    38045.962570    37201.079085    30423.564906    27990.345282
+  ledger M_new (alts I-III)                                                198.48139877    171.03217522    156.58696235    41.181608827    0.0000038948
+  ledger sum 2^-M                                                            1.7830e-60      3.2673e-52      7.2883e-48      4.0096e-13      1.0000e+00
+  [Aa ] U direct: X=T >= Dmin_U=100000000                                      14400000         9803930         7382549       -12042219       -19016428
+  [Aa ] U rescaled: X >= T-m+1 >= Dmin_U=100000000                             10000011         5580705         3252452       -15425206       -22131175
+  [Aa ] E at x1: X=K-x1 >= Dmin_E=80000000                                      9460800         5866674         3973154       -11217015       -16670846
+  [Aa ] E+ at IV first cut: X >= Dmin_E+=80000000                               5228000         1803928               0       -14471453       -19667238
+  [Aa ] E in R106 Thm8: X=T-m >= Dmin_E=80000000                               30000010        25580704        23252451         4574793        -2131176
+  [A  ] vr149/150 W4 DMIN_B=5000000: B2 >= floor(.084T)-mIV                      876500          640412          516032         -481785         -840034
+  [A  ] vr149/150 W4 DMIN_C=28000000: c1 >= .255T-2                         1171998.000           0.150     -617452.005    -5570767.845    -7349191.140
+  [BC ] U direct: X=T >= Dmin_U=70000000                                       44400000        39803930        37382549        17957781        10983572
+  [BC ] U rescaled: X >= T-m+1 >= Dmin_U=70000000                              40000011        35580705        33252452        14574794         7868825
+  [BC ] E at x1: X=K-x1 >= Dmin_E=55000000                                     34460800        30866674        28973154        13782985         8329154
+  [BC ] E+ at IV first cut: X >= Dmin_E+=55000000                              30228000        26803928        25000000        10528547         5332762
+  [BC ] E in R106 Thm8: X=T-m >= Dmin_E=55000000                               55000010        50580704        48252451        29574793        22868824
+  [aBC] vr149/150 W4 DMIN_B=3500000: B2 >= floor(.084T)-mIV                     2376500         2140412         2016032         1018215          659966
+  [aBC] vr149/150 W4 DMIN_C=18000000: c1 >= .255T-2                        11171998.000    10000000.150     9382547.995     4429232.155     2650808.860
+  [R  ] R106 Thm6 statement T >= 1.1e8 (literal)                                4400000         -196070        -2617451       -22042219       -29016428
+  [R  ] U rescaled as stated: X >= 1.1e8-1000                                      1011        -4418295        -6746548       -25424206       -32130175
+  [AaBC] U direct m/D < .03847                                                 978.00000       895.41000       887.54000       717.79000       668.01000
+  [AaBC] U direct (K-x)/D < .0843                                             34320.0000      32862.9000      32168.6000      26322.1000      24246.9000
+  [AaBC] U band low at IV last cut: p(x-1) >= .59D                          974704.48078    936092.11194    915235.83706    749874.18355    690328.17112
+  [AaBC] U band high at x_e: px+.021T <= .6305D                             835334.14492    801183.04442    783741.50099    641761.05336    590969.53486
+  [AaBC] E m/D < .0494                                                        19334.0000      18554.4000      18168.2000      14842.8000      13704.6000
+  [AaBC] E band high .63241T <= .81D                                        114896.00000    110356.62870    108332.18691     88039.71779     81669.23148
+  [AaBC] E band low p(T-1) >= .60D                                          18502363.177    17758965.865    17367044.547    14225980.460    13097544.494
+  [AaBC] E+ m_IV/D < .04705                                                 276877.40000    265713.15000    259898.00000    212854.40000    195966.60000
+  [AaBC] E+ band high .63241T <= .85D                                        96096.00000     91446.62870     90202.18691     73419.71779     67379.23148
+  [AaBC] E Thm8 m/D < .0494 at X=T-m                                        1034010.0000     992426.0000     970550.8000     794967.6000     731931.2000
+  [AaBC] rescaled U (37a) (.03847-1/26)X-38.47                              892.29932384    854.90519615    835.20459384    677.16287230    620.42005769
+  [AaBC] rescaled U (37b) .000434X-84.3                                     47655.704774    45737.725970    44727.264168    36621.160596    33710.770050
+  [AaBC] rescaled U band low                                                1341791.4592    1287883.9547    1259483.4980    1031650.0029    949849.36418
+  [AaBC] rescaled U band high                                               2012568.9123    1931687.5837    1889076.3240    1547241.2501    1424509.8343
+  [AaBC] rescaled U numerator case 1: X/26-16-d0                            2732113.6538    2622349.3461    2564521.1538    2100614.6923    1934054.8076
+  [AaBC] rescaled U (41) .005T-L-4                                          571994.41503    549014.06503    536907.16003    439783.32003    404912.27503
+  [AaBC] rescaled U denominator case 1                                      187659.00000    180119.67748    176147.68134    144283.59075    132843.20560
+  [AaBC] rescaled U denominator case 2 (bracket .0074171634687)             815872.47818    783093.76316    765824.73007    627289.48747    577550.21918
+  [AaBC] R107 (54) C, chain form (R110 §5.2, B1<=1.0401T, 1585-bit roundi   4974.4426939    4514.8356754    4272.6975650    2330.2206607    1632.7997110
+  [R  ] R107 (54) C, printed ratio at t=.2549                              0.0000643219    0.0000628285    0.0000619903    0.0000535958    0.0000495993
+  [AaB] R107 (54) B, chain form (IV y>=.051368-1/T)                        3701.9113136    3058.4614259    2719.4680367    0.0000236941    -976.3894710
+  [R  ] R107 (54) B, printed ratio at y=.04989                             0.0000291756    0.0000245359    0.0000219318    -0.000004148    -0.000016565
+  [AaBC] R106 (11) C, chain form                                            3539742.3779    3397264.2079    3322201.3969    2720033.5888    2503833.1097
+  [R  ] R106 (11) C, printed generic band t>=.0975, lambda<1.071T          0.0000039632    -5.690697320    -0.000002313    -0.000024911    -0.000035669
+  [AaBC] R106 (11) B, chain form                                            78049.257519    74418.362131    72505.471092    57159.903878    51650.278533
+  [R  ] R106 (11) B, printed .0499T >= 3.17e6                              2538560.0000    2309216.1070    2188389.1951    1219093.2719     871080.2428
+  [AaBC] (53) t: .255-2/T > .2549                                           0.0000999825    0.0000999817    0.0000999813    0.0000999772    0.0000999753
+  [AaBC] (53) y: .051368-1/T > .04989                                       0.0014779912    0.0014779908    0.0014779906    0.0014779886    0.0014779876
+  [AaB] (61) IV: (1-.032632-.01071056-1000/T)/.9623599 > .99406            0.0000054205    0.0000050403    0.0000048269    0.0000026899    0.0000016725
+  [C  ] (61') mixed tangents: coef12' - .0262 > 0                          0.0002502731    0.0002502589    0.0002502509    0.0002501710    0.0002501330
+  [AaB] (f) same-direction .00025697T-2034-L                               27361.783037    26180.730929    25558.508654    20566.926021    18774.763534
+  [C  ] (f') same-direction with (61'): (coef12'-.0262)T-2034-L            26595.661100    25443.827535    24836.998677    19968.904897    18221.079468
+  [AaB] §14.2 tolerance .000256971324T-34-L minus c0=2000                  27361.934503    26180.876310    25558.650828    20567.042477    18774.870756
+  [AaB] (e) .00025697T-2000                                                27397.368000    26216.315892    25594.093616    20602.510983    18810.348496
+  [AaBC] (c) conservative .218T-3m-.0065T-3                                 10995627.000    10553850.195    10321112.113    8454103.6815    7783778.4780
+  [AaBC] (c) IV height 1.0401T-(T+.0065T+mIV)                                110740.0000     106294.0480     103951.6464      85143.4416      78394.0192
+  [AaBC] (d) .084T-2m-2                                                       809618.000      777076.120      759936.116      622475.604      573122.048
+  [AaBC] (f) independent l-3m-.0065T-2                                       928428.0000     891104.4550     871448.4315     713819.4235     657224.7820
+  [AaBC] (g) .218T-l-m-.021LT-3                                             1859493.0882    1784780.3988    1745420.1006    1429688.7828    1316329.2753
+  [AaBC] (g) .218T-3m-.021LT-3                                              7931513.0882    7612838.3988    7444955.1006    6098223.7828    5614697.2753
+  [AaBC] (i) Lb-d0-32 >= 0 (and < L)                                        0.3872943942    1.4167794997    1.5622525672    0.8327617855    0.8393327159
+  [AaBC] (26) .0065T-(1-p)(.0131T+32+L)                                     190484.17068    182830.88788    178798.85322    146453.12248    134839.81073
+  [AaBC] (71) .072T-(.071403T+(1-p)(32+L)+3)                                68253.347216    65510.620652    64065.650059    52473.827652    48311.935364
+  [AaBC] .04 allowance (.04-.0065-.021L)T-2                                 24684.088267    23692.313881    23169.810166    18978.188335    17473.241316
+  [AaBC] R109 §2 left common .096115T-3                                     10995553.000    10553801.731    10321070.697    8454059.1208    7783733.0227
+  [AaBC] R109 §2 right common T-x_max-m-1                                         809619          777077          759937          622476          573123
+  [AaBC] R109 §13.1 L0 indep .008115T-3                                     928353.00000    891055.89195    871406.38513    713774.39281    657178.68678
+  [AaBC] R109 §13.2 A' indep .016254T-3                                     1859454.6000    1784750.0782    1745392.9514    1429662.7723    1316303.9792
+  [AaBC] R109 §1 F2 case 1 .00164T-1                                        187615.00000    180077.44520    176106.38036    144249.76084    132812.05808
+  [AaBC] W2 block B' longer than m: T-x*-m                                        237620          228058          223025          182688          168206
+  [AaBC] W2 u <= Lb+1 < m                                                   2901316.6127    2784760.5832    2723352.4377    2230708.1672    2053830.1606
+  [AaBC] IV W_B > m_IV: .084T-2mIV-1 (Lemma 2 collinearity)                  2143399.000     2057293.120     2011929.116     1647976.604     1517311.048
+  [AaBC] IV first cut > m (link (c))                                            28505110        27359894        26756553        21916484        20178716
+  [AaBC] x1 < x_e (alternative I cut range)                                     79851200        76643144        74953020        61394532        56526534
+
+== S6 best exponent at T0 = 114400000 (sum 2^-M < 1)
+  least theta with sum<1: 0.94880766502273
+  theta needed by disc   alone: 0.94880439527309
+  theta needed by IVnew  alone: 0.94846285567072
+  theta needed by new    alone: 0.94880766502273
+  7-digit exponent: 0.9488077 -> margins M_disc 378.06075 M_IV 39450.1912 M_new 4.0013987 sum 0.0624394
+PASS S6.1 the 7-digit exponent works at T0
+  (for comparison, with OLD layout IV: least theta 0.94880919131904)
+
+SUMMARY 21/21 PASS  (FULL, 2.2s)
+[capped_run] peak job memory 0.01 GB, peak single process 0.01 GB, CPUs [29], wall 0.0 min

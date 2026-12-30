@@ -1,6 +1,6 @@
 # Status
 
-*Updated 2026-12-29: new §E (effective result, Lean batch 1). Earlier: updated 2026-11-30. Section 0 is revised (effective side); §6 is revised. Sections 1–5 and 7 (the H_S route) are unchanged.*
+*Updated 2026-12-30: §E revised (threshold now log₂N ≥ 48,000,000; Lean batch 3). Updated 2026-12-29: new §E (effective result, Lean batch 1). Earlier: updated 2026-11-30. Section 0 is revised (effective side); §6 is revised. Sections 1–5 and 7 (the H_S route) are unchanged.*
 
 This file is the canonical status ledger, rewritten for outside readers. It carries the same facts as `docs/notes/AUDIT_2026_11_24/LEDGER.md` and the follow-up notes of 2026-11-25 (LARGE_EPS, ROUTE_F, DCB_KAPPA §Frozen statement).
 - "Audit A1–A4" are four independent read-only audit reports, in `docs/notes/AUDIT_2026_11_24/`.
@@ -18,9 +18,9 @@ This file is the canonical status ledger, rewritten for outside readers. It carr
 
 ---
 
-## E. Update 2026-12-29: the effective result, and Lean batch 1
+## E. Update 2026-12-29 (revised 2026-12-30): the effective result, and Lean batches 1–3
 
-**The effective result** is on the front page ([README.md](README.md)): N^0.9488094 for η ≥ 1/26 from log₂N ≥ 114,400,000, with C = 1. Its verification record is in [`effective/`](effective/).
+**The effective result** is on the front page ([README.md](README.md)): N^0.9488094 for η ≥ 1/26 from log₂N ≥ 48,000,000, with C = 1. The audited proof holds from 46,398,900; 48,000,000 is stated for margin. The first version (2026-12-29) used 114,400,000; the README's threshold history lists the three audited reductions. Its verification record is in [`effective/`](effective/).
 
 **PROVED-LEAN (batch 1, `CollatzVerify/Effective2/`).** No `sorry`, no `native_decide`, and only the three standard axioms; see `Effective2/AxiomCheck.lean`, 27 theorems.
 
@@ -50,9 +50,20 @@ The integer certificates (J₂(27), J₃(25)) are outside Lean. They are checked
 **Not formalised in batch 2:**
 - building the concrete binary and ternary laws, and checking that they meet the recurrence's hypotheses;
 - the certificate values themselves, which are hypotheses here;
-- the ledger margins, which wait for the final N₀.
+- the ledger margins, which wait for the final N₀ (now done in batch 3).
 
 Hölder is replaced by four-term AM–GM, which gives the same bound.
+
+**PROVED-LEAN (batch 3, `CollatzVerify/Effective4/`).** The same rules apply; 51 theorems in 4 files.
+
+| File | Statement formalised | Paper source |
+|---|---|---|
+| `Exponents.lean` | .9484603 < α_IV < .9484604 and .948803221 < α_new < .948803222 from their formulas in h and log₂3; the gaps to .9488094: > 5.759·10⁻⁶ (discards), > 3.49·10⁻⁴ (layout IV), > 6.178·10⁻⁶ (lines I–III) | R109 §15 (73); the layout-IV exponent with ρ₃ = .00055 |
+| `LogT.lean` | log₂(48,000,002) < 740/29, via kernel-checked 48,000,002²⁹ < 2⁷⁴⁰; log₂(T+2) ≤ 740/29 + (T − 48,000,000)/33,270,000 for T ≥ 48,000,000 | covers every T, not a grid |
+| `Ledger.lean` | M_disc, M_IV, M_III ≥ 2 for every real T ≥ 48,000,000 (≈ 193.9, 16,477, 9.11 at 48,000,000; M_III includes the +1 bit for alternatives I/II); hence 2^(−M_disc) + 2^(−M_IV) + 2^(−M_III) ≤ 3/4 < 1, and the counting form 64(T+2)³2^(α_D T) + 2²⁰(T+2)¹⁰2^(α_IV T) + 2·2^(−64.431)(T+2)^13.75·2^(α_new T) < 2^(.9488094 T) | the ledger |
+| `PrefactorIII.lean` | the lines I–III prefactor P_III(T), defined as the recount's 13 strata widths (with the layout integers' floors and ceilings) times its per-stratum constants; P_III(T) ≤ 2^(−64.519)(T+2)^13.75 ≤ 2^(−64.431)(T+2)^13.75 for every T ≥ 48,000,000; hence the counting form above with 2·P_III(T) in place of the clean form | R109 (74), as recounted |
+
+**Inputs batch 3 takes as hypotheses:** the counting reduction to the three lines; the formulas for α_IV and α_new (their derivations are audited, not formalised); that the 13-factor list is the right count for alternative III; and N_I + N_II ≤ N_III. One proof raises Lean's `exponentiation.threshold` option to 300 so `norm_num` can evaluate 2²⁷²; the same comparison is also kernel-checked over ℕ.
 
 **Erratum (2026-12-29).** A sentence in `effective/audits/REAUDIT_R106_R108` §5 said the layout-IV prefactor recount stays at 2¹⁴ with the new ternary constant. With the .70-bit floor in m it needs 2¹⁵. The proof uses 2²⁰, so nothing changes. The correction is marked in place.
 

@@ -1,0 +1,156 @@
+﻿[capped_run] per-core load at launch: idlest [(3, 0)], busy>50%: 8/32
+[capped_run] job memory cap 1.0 GB, pinned to 1 CPU(s) [3], below-normal priority, 1 BLAS thread/process
+recount74  mode=DRY  dps=30
+PASS alpha_new from (72)-(73) = .948803221734369..  0.948803221734369205
+PASS kappa = .02502194515583468..  0.0250219451558346826
+
+== T = 80911989  (m=3111990, d0=1059947, b=668773, l=10518558, x*=77631932, x_e=77227372, cuts in I=56476570)
+  alt III: 13 parameters, lg #strata = 264.0202
+      u (prefix end, b<=u<=Lb+1)                                 391209.1265  lg 18.5776
+      L0 min position (u..l)                                       9849786.0  lg 23.2317
+      L0 min count (a<=a_u)                                      246825.8468  lg 17.9131
+      s_l                                                          1699153.4  lg 20.6964
+      s_x*                                                         1699153.4  lg 20.6964
+      A' min position (l..x*)                                     67113375.0  lg 26.0001
+      A' min count (a<=a_l)                                        1699153.4  lg 20.6964
+      B' min position (x*..T)                                      3280058.0  lg 21.6453
+      B' min count (a<=a_T)                                      119771.3137  lg 16.8699
+      s_T                                                        119771.3137  lg 16.8699
+      s_K                                                         1268314.23  lg 20.2745
+      terminal count s_{K-a-d}                                    1268314.23  lg 20.2745
+      terminal count s_{K-a}                                      1268314.23  lg 20.2745
+  alt I: 11 parameters, lg #strata = 227.78138
+      cut x and the two min positions: sum_x (x-m+1)(T-x+1)   6.770015287e+22  lg 75.8416
+      s_m                                                        331825.2093  lg 18.3401
+      s_x                                                          1699153.4  lg 20.6964
+      s_T                                                        119771.3137  lg 16.8699
+      s_K                                                         1268314.23  lg 20.2745
+      A min count (a<=a_m)                                       331825.2093  lg 18.3401
+      B min count (a<=a_T)                                       119771.3137  lg 16.8699
+      terminal count 1                                            1268314.23  lg 20.2745
+      terminal count 2                                            1268314.23  lg 20.2745
+  alt II: 10 parameters, lg #strata = 199.89615
+      two min positions at x_e                                2.730868743e+14  lg 47.9564
+      s_m                                                        331825.2093  lg 18.3401
+      s_x                                                          1699153.4  lg 20.6964
+      s_T                                                        119771.3137  lg 16.8699
+      s_K                                                         1268314.23  lg 20.2745
+      A min count (a<=a_m)                                       331825.2093  lg 18.3401
+      B min count (a<=a_T)                                       119771.3137  lg 16.8699
+      terminal count 1                                            1268314.23  lg 20.2745
+      terminal count 2                                            1268314.23  lg 20.2745
+  per-stratum constant III: lg 30.96328  [pi^2 3.303, 2^{z/L} 0.48808, 4^{1/4}3^{1/2} 1.2925, (12(1+8piT))^{3/4} 25.87973]; floors 1.7006 bits
+  per-stratum constant I/II: lg 30.06704
+  lg P_recount = 296.684109   (III share 296.684109, I+II share 259.549042)   vs lg 2^80(T+2)^16 = 500.317603   saving 203.6335 bits
+  variant B (unaudited sharpening of the sieve constant): lg P = 293.200984 (extra saving 3.4831 bits)
+  perturbation (41) total over III strata: lg = -1092658.25  (vs main lg 2^{.9488094T} = 76770055.7359)
+PASS T=80911989: recount below R109 (74)
+
+== T = 82000000  (m=3153836, d0=1074200, b=677765, l=10660000, x*=78675836, x_e=78265836, cuts in I=57236001)
+  alt III: 13 parameters, lg #strata = 264.27072
+      u (prefix end, b<=u<=Lb+1)                                 396469.1093  lg 18.5968
+      L0 min position (u..l)                                       9982236.0  lg 23.2509
+      L0 min count (a<=a_u)                                      250144.5265  lg 17.9324
+      s_l                                                        1722001.631  lg 20.7157
+      s_x*                                                       1722001.631  lg 20.7157
+      A' min position (l..x*)                                     68015837.0  lg 26.0194
+      A' min count (a<=a_l)                                      1722001.631  lg 20.7157
+      B' min position (x*..T)                                      3324165.0  lg 21.6646
+      B' min count (a<=a_T)                                      121381.8381  lg 16.8892
+      s_T                                                        121381.8381  lg 16.8892
+      s_K                                                        1285368.868  lg 20.2938
+      terminal count s_{K-a-d}                                   1285368.868  lg 20.2938
+      terminal count s_{K-a}                                     1285368.868  lg 20.2938
+  alt I: 11 parameters, lg #strata = 227.99335
+      cut x and the two min positions: sum_x (x-m+1)(T-x+1)   7.046810251e+22  lg 75.8994
+      s_m                                                        336287.1896  lg 18.3593
+      s_x                                                        1722001.631  lg 20.7157
+      s_T                                                        121381.8381  lg 16.8892
+      s_K                                                        1285368.868  lg 20.2938
+      A min count (a<=a_m)                                       336287.1896  lg 18.3593
+      B min count (a<=a_T)                                       121381.8381  lg 16.8892
+      terminal count 1                                           1285368.868  lg 20.2938
+      terminal count 2                                           1285368.868  lg 20.2938
+  alt II: 10 parameters, lg #strata = 200.08886
+      two min positions at x_e                                2.804806052e+14  lg 47.9949
+      s_m                                                        336287.1896  lg 18.3593
+      s_x                                                        1722001.631  lg 20.7157
+      s_T                                                        121381.8381  lg 16.8892
+      s_K                                                        1285368.868  lg 20.2938
+      A min count (a<=a_m)                                       336287.1896  lg 18.3593
+      B min count (a<=a_T)                                       121381.8381  lg 16.8892
+      terminal count 1                                           1285368.868  lg 20.2938
+      terminal count 2                                           1285368.868  lg 20.2938
+  per-stratum constant III: lg 30.97774  [pi^2 3.303, 2^{z/L} 0.48808, 4^{1/4}3^{1/2} 1.2925, (12(1+8piT))^{3/4} 25.89418]; floors 1.7006 bits
+  per-stratum constant I/II: lg 30.08149
+  lg P_recount = 296.949073   (III share 296.949073, I+II share 259.775468)   vs lg 2^80(T+2)^16 = 500.62593   saving 203.6769 bits
+  variant B (unaudited sharpening of the sieve constant): lg P = 293.465947 (extra saving 3.4831 bits)
+  perturbation (41) total over III strata: lg = -1107355.08  (vs main lg 2^{.9488094T} = 77802370.8)
+PASS T=82000000: recount below R109 (74)
+
+== T = 114400000  (m=4399990, d0=1498640, b=945557, l=14872000, x*=109762390, x_e=109190390, cuts in I=79851201)
+  alt III: 13 parameters, lg #strata = 270.51576
+      u (prefix end, b<=u<=Lb+1)                                 553117.3873  lg 19.0772
+      L0 min position (u..l)                                      13926444.0  lg 23.7313
+      L0 min count (a<=a_u)                                      348978.5859  lg 18.4128
+      s_l                                                        2402401.631  lg 21.196
+      s_x*                                                       2402401.631  lg 21.196
+      A' min position (l..x*)                                     94890391.0  lg 26.4998
+      A' min count (a<=a_l)                                      2402401.631  lg 21.196
+      B' min position (x*..T)                                      4637611.0  lg 22.145
+      B' min count (a<=a_T)                                      169341.8224  lg 17.3696
+      s_T                                                        169341.8224  lg 17.3696
+      s_K                                                        1793247.216  lg 20.7741
+      terminal count s_{K-a-d}                                   1793247.216  lg 20.7741
+      terminal count s_{K-a}                                     1793247.216  lg 20.7741
+  alt I: 11 parameters, lg #strata = 233.27764
+      cut x and the two min positions: sum_x (x-m+1)(T-x+1)   1.913502507e+23  lg 77.3406
+      s_m                                                        469160.9957  lg 18.8397
+      s_x                                                        2402401.631  lg 21.196
+      s_T                                                        169341.8224  lg 17.3696
+      s_K                                                        1793247.216  lg 20.7741
+      A min count (a<=a_m)                                       469160.9957  lg 18.8397
+      B min count (a<=a_T)                                       169341.8224  lg 17.3696
+      terminal count 1                                           1793247.216  lg 20.7741
+      terminal count 2                                           1793247.216  lg 20.7741
+  alt II: 10 parameters, lg #strata = 204.89276
+      two min positions at x_e                                5.459172257e+14  lg 48.9557
+      s_m                                                        469160.9957  lg 18.8397
+      s_x                                                        2402401.631  lg 21.196
+      s_T                                                        169341.8224  lg 17.3696
+      s_K                                                        1793247.216  lg 20.7741
+      A min count (a<=a_m)                                       469160.9957  lg 18.8397
+      B min count (a<=a_T)                                       169341.8224  lg 17.3696
+      terminal count 1                                           1793247.216  lg 20.7741
+      terminal count 2                                           1793247.216  lg 20.7741
+  per-stratum constant III: lg 31.33803  [pi^2 3.303, 2^{z/L} 0.48808, 4^{1/4}3^{1/2} 1.2925, (12(1+8piT))^{3/4} 26.25448]; floors 1.7006 bits
+  per-stratum constant I/II: lg 30.44179
+  lg P_recount = 303.554413   (III share 303.554413, I+II share 265.420052)   vs lg 2^80(T+2)^16 = 508.312189   saving 204.7578 bits
+  variant B (unaudited sharpening of the sieve constant): lg P = 300.071287 (extra saving 3.4831 bits)
+  perturbation (41) total over III strata: lg = -1544998.4  (vs main lg 2^{.9488094T} = 108543795.36)
+PASS T=114400000: recount below R109 (74)
+
+clean form, T >= 7e7:  P(T) <= 2^-64.431516 (T+2)^13.75   [III coefficient lg -64.431516, I share x3.083e-11, II share x3.865e-20]
+PASS exact recount <= 2^-64 (T+2)^13.75 on 6 sample heights  max(lg exact - lg clean) = -0.52631
+PASS least T0, full tier-C set, recounted prefactor, alpha_new outward .948803222: 80911990  failing at T0-1: ['U rescaled X inside sweep (>= 77,800,000)']
+   at T0: alt I-III margin 203.19016 bits; union 1-sum 1.0; perturbation margin 77862715.0 bits; least other margin ('7.98618e-6', 'E5 U m/D')
+PASS least T0, full tier-C set, recounted prefactor, alpha_new exact: 80911990  failing at T0-1: ['U rescaled X inside sweep (>= 77,800,000)']
+   at T0: alt I-III margin 203.21166 bits; union 1-sum 1.0; perturbation margin 77862715.0 bits; least other margin ('7.98618e-6', 'E5 U m/D')
+PASS every T in [T0, T0+2000) passes  first failure None
+PASS clean I-III ledger line increasing for T >= T0 (derivative 5.9328e-6)
+PASS clean-form I-III margin at T0 positive: 202.66383 bits
+PASS ledger-only least T (all four ledger lines + union), recounted: 46225100
+PASS least T without the sweep-coverage line: 73826846  failing at T-1: ['floor E+ (.745T) >= 5.5e7']
+PASS control: R109 2^80(T+2)^16 line gives T0 = 80987222 (vr158: 80987222)
+T=80911989 least exponent  out: recount 0.94880688875 (R109 line 0.94880940548; variant B 0.9488068457) | exact: recount 0.94880688849 (R109 line 0.94880940521; variant B 0.94880684544)
+   margins at .9488094 (outward alpha_new): discards 381.1765, IV 27960.37, I-III 203.1902, perturbation 77862714.0 bits; 1-sum 1.0
+   at the least exponent 0.94880688875: discards 177.986, IV 27757.2, I-III 1.18917e-12 bits; 1-sum 8.243e-13
+T=82000000 least exponent  out: recount 0.94880684333 (R109 line 0.94880932719; variant B 0.94880680085) | exact: recount 0.94880684306 (R109 line 0.94880932693; variant B 0.94880680059)
+   margins at .9488094 (outward alpha_new): discards 387.3848, IV 28339.96, I-III 209.6469, perturbation 78909725.9 bits; 1-sum 1.0
+   at the least exponent 0.94880684333: discards 177.738, IV 28130.3, I-III 9.74554e-14 bits; 1-sum 6.755e-14
+T=114400000 least exponent  out: recount 0.94880587545 (R109 line 0.94880766529; variant B 0.948805845) | exact: recount 0.94880587518 (R109 line 0.94880766502; variant B 0.94880584474)
+   margins at .9488094 (outward alpha_new): discards 572.5408, IV 39644.67, I-III 403.2088, perturbation 110088794.0 bits; 1-sum 1.0
+   at the least exponent 0.94880587545: discards 169.332, IV 39241.5, I-III 1.5087e-12 bits; 1-sum 1.046e-12
+
+SUMMARY 14/14 PASS  (DRY, 1.5s)
+[capped_run] peak job memory 0.02 GB, peak single process 0.02 GB, CPUs [3], wall 0.0 min

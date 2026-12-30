@@ -31,6 +31,23 @@ Every script here is our own code. No code supplied by the AI system that propos
 | vr154_r109_thm1_check.py | Foundations B6: Theorem 1 recursions, half period, (18), rounding and rate arithmetic | REAUDIT_FOUNDATIONS §3 | 1 s | `vr154_r109_thm1_check.py` 76eef7ae652e2f5306ce22c5bc84787be77c3338834078ed0a1fbe040544be6a |
 | vr155_r109_s4to8_check.py | Foundations B7: Lemmas 2-4, cluster coordinates, binary charge | REAUDIT_FOUNDATIONS §4 | 5 s | `vr155_r109_s4to8_check.py` a4b989d33181d13096f926c91988676a909020569251aab23c4cb8d6ddfefc78 |
 | vr156_r109_accounting_base_check.py | Foundations B9 + B1: moment accounting, strata prefactor, base reduction on real trajectories | REAUDIT_FOUNDATIONS §5-§6 | 1 s | `vr156_r109_accounting_base_check.py` acd80e29daca7647e526aa2c20c8af8632c741efd6699a79eaf91602d64be24c |
+| vr157_tierB_check.py | Tier B (lg N0 87,957,781): every T-dependent condition re-derived from the proof statements; least T by exact search | REAUDIT_N0_TIERB §§1-4 | seconds | `vr157_tierB_check.py` fcaf64042be6a59e824d28f5c56e97b7e204f33963cc27f816c46dbb51967d91 |
+| vr157b_links_check.py | Tier B: all 21 linear R110 links in their printed form | REAUDIT_N0_TIERB §6 | seconds | `vr157b_links_check.py` 0e4c5d0ae4e569f85d9858304b074a64580afbd57d01461dc4359fcfeeb25264 |
+| vr158_tierC_check.py | Tier C (80,987,222): step (61') tangents and every tier-C condition | REAUDIT_N0_TIERB §8 | seconds | `vr158_tierC_check.py` ba6da77a3d00f870724a911e5c6d40283fbc18ddb4132cb0a273da5aa9175536 |
+| vr159_n0ext_check.py | Extension (46,398,900): our own implementation of the recounted I-III prefactor, extended floors, sweep coverage, R110 links | REAUDIT_RECOUNT74, N0-extension section | 16 s | `vr159_n0ext_check.py` cb21a2d1096365b8c74cf2974e44e976b5a30cd3bd4b6c5e711530b2ce86b73c |
+| n0red__n0_ledger.py | First pass, tier B: full linear-condition ledger (21 groups) | REAUDIT_N0_TIERB §5 | seconds | `n0red__n0_ledger.py` 81e7dd3d7bade33836684ff5c1eac7349d57b1ad1f5ee41ecfc2162eabea7abe |
+| n0red__n0_sweep.py | Template-U sweep over every X in a range (rounding-exact) | REAUDIT_N0_TIERB §5; REAUDIT_RECOUNT74 | minutes | `n0red__n0_sweep.py` 6c11c661ac717086eb42419ec29d701605b0c8377f7dbb64be3787814ac7f85c |
+| n0red__n0_t148.py | Template re-certification at lower D floors (171 cases) | REAUDIT_N0_TIERB §5; REAUDIT_RECOUNT74 | seconds | `n0red__n0_t148.py` b7d8d38bde27e3c2e7a44219d452f73d6f25e2614d078253d92bc559cac49dec |
+| n0red__n0_t149.py | R106 B-tangent allowance at a floor (33 cases) | REAUDIT_N0_TIERB §5; REAUDIT_RECOUNT74 | seconds | `n0red__n0_t149.py` 37583d4cffc8ad4f15e85be8ffd3325134599159a45abb4cb4793b6f6aca9c34 |
+| n0red__n0_t150.py | R107 C-tangent allowance at a floor (52 cases) | REAUDIT_N0_TIERB §5; REAUDIT_RECOUNT74 | seconds | `n0red__n0_t150.py` d47868719330f112f7cbf4a520f14ea4e86151164388d891a939cfd6c6e2c771 |
+| n0ext__n0_sweep.py | Same bytes as n0red__n0_sweep.py (copy used by the extension pass) | REAUDIT_RECOUNT74 | minutes | `n0ext__n0_sweep.py` 6c11c661ac717086eb42419ec29d701605b0c8377f7dbb64be3787814ac7f85c |
+| n0ext__n0_t148.py | Same bytes as n0red__n0_t148.py | REAUDIT_RECOUNT74 | seconds | `n0ext__n0_t148.py` b7d8d38bde27e3c2e7a44219d452f73d6f25e2614d078253d92bc559cac49dec |
+| n0ext__n0_t149.py | Same bytes as n0red__n0_t149.py | REAUDIT_RECOUNT74 | seconds | `n0ext__n0_t149.py` 37583d4cffc8ad4f15e85be8ffd3325134599159a45abb4cb4793b6f6aca9c34 |
+| n0ext__n0_t150.py | Same bytes as n0red__n0_t150.py | REAUDIT_RECOUNT74 | seconds | `n0ext__n0_t150.py` d47868719330f112f7cbf4a520f14ea4e86151164388d891a939cfd6c6e2c771 |
+| n0ext__n0ext_conds.py | First pass, extension: full condition list with the recounted prefactor; least T0 | REAUDIT_RECOUNT74, N0-extension section | seconds | `n0ext__n0ext_conds.py` ca7798a6faad2a63e31e358f7bcb0f2a8db118030067cd0f2eba9c3d985bd701 |
+| recount74__recount74.py | First pass, recount of the R109 (74) prefactor of alternatives I-III | REAUDIT_RECOUNT74 | 37 s | `recount74__recount74.py` f036e5af79f76d3bf2d4a9a31c7833df91653ead701b9fa815490b82b206647d |
+
+**N0-reduction scripts (2026-12-29/30).** The vr157-vr159 scripts are our own audit checks. The `n0red__`, `n0ext__` and `recount74__` scripts are the first-pass computations those audits checked; the prefix names the pass, and the audits rerun them. All are byte-identical to the audited copies. Logs whose audit text gives a bare name carry the same prefix here (for example `audit_t148_full.log` is `n0red__audit_t148_full.log`; `audit_recount74_full.log` is `recount74__audit_recount74_full.log`). `n0red__n0_t148.py` takes its floors as `"--dmin=U=7e7,E=5.5e7,E+=5.5e7"`.
 
 ### Files changed for publication
 
@@ -88,6 +105,49 @@ All other code and data files are byte-identical to the audited copies.
 | vr155_full_2026_12_29.log | f9c0869aa94ccd57d4d0553bdc66383b9b99f5e37df45129dc2d586db78e1f7a |
 | vr156_dry_2026_12_29.log | cc6845812e6cc52483c4bf0d05611a39c3a73924c088b713a6b4a4c14246e8de |
 | vr156_full_2026_12_29.log | ede2134781be1ad303e22bb512d02e83fa3e53e303ddc3cd8362bb1230071410 |
+| audit2_sweep_ext.log | 4c923cfab4d3c7f7841bc2d71702c077754dabba3ac2467030b03c0c4142e73f |
+| audit2_t148.log | b4ac16b2b00015b83166b82049d3d331d372bbd434548639997c5f393754910d |
+| audit2_t149.log | 5da106087877bee5574f0201d401cfcecf6771a66b2a225c9e7ca4f6aa22ce5f |
+| audit2_t150.log | e1b944825ba72e1bd8a326c088ed08e91d9c8883c00de70ce81d5abaaaf92324 |
+| n0ext__n0ext_conds_dry.log | 711c5722f5ea5886cdc1c6be8c6a508d1f5a6281bc122c5dd10ae0c25115a741 |
+| n0ext__n0ext_conds_full.log | 65b20d6e61f762b9decb2aa91ad6c71710909a0224648a8060b789c89866ee50 |
+| n0ext__sweep_ext_dry.log | 9ee4c1ad27f79756304075f9007f1d1006c70c833646ce10ad073976c859094c |
+| n0ext__sweep_ext_full.log | 01f32f6f5db388ffc4ff10d59fbabeca9dc2d9dd554e6514278dd71f9a7afe01 |
+| n0ext__t148_belowlowest_full.log | c66805c3c611acf260c56c4407452605e843375d3a1e8d89640971907e5f8782 |
+| n0ext__t148_floorsA_dry.log | 5b487a93b74e13b139842682bcff576554319342df8f9b13acd5ca59ee81861f |
+| n0ext__t148_floorsA_full.log | b07c0ff626f441f76489ef4ccdf1b8aac12a402f6029635ccee043f7a59ade9c |
+| n0ext__t148_lowest_full.log | e401cf87d057ca12895ec11bd180541de3d2d836c6ab860586a7d20a034feeab |
+| n0ext__t149_dry.log | e8cbdbfdced084fff3cfc21670773c0c475794110632bd40447b119ac84f3307 |
+| n0ext__t149_full.log | 5cdf4fa433e446c7197a6106514ea13afe4c58fddedf917cd35d6ae34b54dd1a |
+| n0ext__t149_low_full.log | 6ad85f6c180e25b1deef6ccc70c2987b9b6f300bbcf65e5cf8ff7613b6d2bc75 |
+| n0ext__t150_dry.log | 8c47269f0058544ff747a409d77310899167f11c84140a8384ac1f8e46c51962 |
+| n0ext__t150_full.log | 4b3a2e9716c43480af03366b567ab3d32a4d274d31e425f7ad0d0c4e0b0f0e53 |
+| n0ext__t150_low_full.log | da178403f385a62f902477beccaa33cfdd318929b6286d4bf1e034f529ce63a5 |
+| n0red__audit_sweep_new_full.log | 38bc6e2920c0758e336000f6ff6658199db75f0dd4a53dfc57955b257b25658f |
+| n0red__audit_t148_full.log | 2ea83a7cf0ed6e67552f17a80ce7905e8b7bfb6fe4920b096f05cab7c3213263 |
+| n0red__n0_ledger_dry.log | 74856824dd6462afebfd3d477d7ec965fe002d657970d95e9305bbbc33e31f54 |
+| n0red__n0_ledger_full.log | e4e3257dda3b5040ba451b0e73583945682374be9f944a633eb8e15f2d783f9d |
+| n0red__n0_sweep_new_dry.log | 5dbaa3d784e582a134f42fe612067fb1c0333ce8678a971e4d9eff87e101599a |
+| n0red__n0_sweep_new_full.log | 1008c401d1275c29a3e0429da6a9e6d1ffa34977b379a33c2453a73ab13f11b3 |
+| n0red__n0_sweep_val_dry.log | 6b990783180a55add17886399ee5586f4167a95bd476ac4f3b4399ce7b73f485 |
+| n0red__n0_sweep_val_full.log | fafc382988dc18cf4b71d5e94b0339bdb7afb9583b28d44395f565c4d5ba1c9d |
+| n0red__n0_t148_dry.log | 078a2eec41c0c667a6783bd19bf70ad7ef0a9f6e43f4ed986931cfb1ac14d401 |
+| n0red__n0_t148_full.log | bc0827e15ac07f40a833bb1162629fae562a85b10364f79afb87102c799ff9ae |
+| n0red__n0_t149_dry.log | 31e6eb44da94ac16e8619846230dd7870af0be595d7f86a63a775f98ec37b2f6 |
+| n0red__n0_t149_full.log | 1c17120cec99d2c71a417e985488015d2953c0ad94259056dcae7bfea4b4afb8 |
+| n0red__n0_t150_dry.log | 4080a741d2688ad51eb3be4bb7e492f0bef1407cfe8370a7bddf00c53f84a3aa |
+| n0red__n0_t150_full.log | 386112eeeaa45abbf3f4d5f09f5aeffccefbaeeba363d44c2493979750eaf01e |
+| recount74__audit_recount74_full.log | 565e87f68aba10fd043a215a6e6c63fc9c12ad3666116baa225757923965ee9e |
+| recount74__recount74_dry.log | 3cb5e3b945d450afcbc669cf98a241b5e4900e3dc870ce12146645938c66ab9f |
+| recount74__recount74_full.log | f62b62cd731f6c9e32c767f91dbc48af21653d23127c462d4492d0d78ab303b7 |
+| vr157_dry.log | f4aacd921539e7d66302742e0f8ed57ab3cdd0d1a17c13f3d77f92bfd3f15ccf |
+| vr157_full.log | b235c64f30769661fbd7c7d61a0fa1fd49ab01b8f29ac6bc4d33f4fb81642e92 |
+| vr157b_dry.log | 4776bb1329533ceb8acd8bfce2a4fcd4ff30c657e21ed1f1e724271b0e5378a8 |
+| vr157b_full.log | 60af068dc8aaae8bc86a8780e4ac16d30f11b72961c19662edf3d2674bd0cea4 |
+| vr158_dry.log | 3af082aefecc93a0df7ed9d5ed3f5dd17c7bab817ba50fddd185ae552291b5cc |
+| vr158_full.log | 8f7047243d6ec4b965b2455cf25fb130f4ad8e7e32161c2927a56b99048c1ce0 |
+| vr159_dry.log | de684da26067c11cc0089ab6e85065265d8b0078ed07413e7c98758ef0de0eef |
+| vr159_full.log | 46bb976eeedea198b7fe50a95f5489092981300a44e5e4adbd0842c61775e6ba |
 
 ## Audits
 
@@ -104,3 +164,5 @@ The audit files were scrubbed for publication: internal paths, workflow approval
 | AUDIT_ASTRA_R110_2026_12_29.md | e481b8911f3c38147ed9fdf4d8dd145d501be5774f7d2e784ab05f15f5d65a01 | b305a020449777e7ed6b424c2f5340bebc9734968eff47abe8738f4116b37245 |
 | REAUDIT_R106_R108_2026_12_29.md | 5f68f355ca8f34bd46e59ec004c89fd6523c0de2512ae104d1a58e65e84ff3f5 | c66fed0e518816df2ffa0d42f7f236c8dbda2bf7a8dea33f4bdbad2eef5b8e37 |
 | REAUDIT_FOUNDATIONS_2026_12_29.md | 1fafcb7902e2280138f9ac2619985a501ce6a11f3a99e0e506e8bf12d6763bf5 | f6194a9a5ae27ad1fe251e46d1131896e54e3a20f108bb8af96e46b70bf609e8 |
+| REAUDIT_N0_TIERB_2026_12_29.md | 76a919eec67cc2db25e0d838e4d0b96388cac560d5afc229debdfc4922ea16da | 9aa2a5d95bebd2c0f80055f2db1f7a25f6b765e4725f5f3753699d3ff6ad89ca |
+| REAUDIT_RECOUNT74_2026_12_29.md | 51aba7afbbc26369ebb09a8a5298fa6606fcb77e711332ae596b3e053fd7ea6c | 0a6f38904bccc84631f368206011bc0f951bec930630ea6ac3a370d06b71f807 |
